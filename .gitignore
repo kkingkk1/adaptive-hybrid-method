@@ -1,0 +1,81 @@
+# =========================
+# Maven / Java build output
+# =========================
+target/
+out/
+build/
+*.class
+*.jar
+*.war
+*.ear
+
+# =========================
+# Logs / temp files
+# =========================
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# =========================
+# OS generated files
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# =========================
+# IDE / editor local files
+# =========================
+.idea/
+*.iml
+
+# VS Code: ignore all by default, keep shared config files
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+
+# =========================
+# Local AI / assistant state
+# =========================
+.serena/
+.claude/
+.codepilot-uploads/
+
+# =========================
+# Runtime / crash dumps
+# =========================
+hs_err_pid*
+replay_pid*
+
+# =========================
+# Local experiment artifacts
+# =========================
+outputs/
+result/
+
+# Legacy single-parent tuning notes kept on disk, not in fresh MFEA root history
+scripts/parse_lshade_*.ps1
+scripts/run_lshade_*.ps1
+scripts/run_pso_*.ps1
+vault/Plan/2026-05-19-*
+vault/Plan/2026-05-22-alns-hyperparam-speed-plan.md
+vault/Plan/algorithm-optimization-analysis.md
+vault/Plan/archive/
+vault/Plan/component-library-optimization.md
+vault/Plan/speedup-master-plan.md
+vault/Results/Reports/2026-05-16-*
+vault/Results/Reports/2026-05-17-*
+vault/Results/Reports/2026-05-18-*
+vault/Results/Reports/2026-05-19-*
+vault/Results/Reports/2026-05-22-alns-hyperparam-speed-id135.md
+# Local historical tuning Evidence preserved outside fresh MFEA history
+vault/Results/Evidence/2026-05-18-ga-parameter-impact-id1/
+vault/Results/Evidence/2026-05-19-abc-711-full-budget-default-vs-fixed/
+vault/Results/Evidence/2026-05-19-abc-711-fullbudget-nrun5-cross-scene/
+vault/Results/Evidence/2026-05-19-abc-711-numnoimp-defaultphi-budget60/
+vault/Results/Evidence/2026-05-19-abc-711-numnoimp50-defaultphi-fullbudget/
