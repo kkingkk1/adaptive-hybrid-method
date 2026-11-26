@@ -23,6 +23,7 @@ public final class GreedyInsertion extends AbstractInsertionStrategy {
   private static final double WINDOW_TIME_SCALE = 1.0e-3;
   private static final double WINDOW_NOISE_SCALE = 1.0e-2;
   private static final int START_INDEX_ESTIMATE_SCAN_LIMIT = 4;
+  private static final int FIRST_INTERIOR_ATTITUDE_INDEX = 1;
 
   public static final class WindowPreferenceStats {
     private long calls;
@@ -309,9 +310,9 @@ public final class GreedyInsertion extends AbstractInsertionStrategy {
       triedWindows++;
       if (!window.canAccommodateTask(taskDuration)) continue;
 
-      int maxStartIndex = window.getAttitudeRecordCount() - 1 - taskDuration;
+      int maxStartIndex = lastInteriorStartIndex(window, taskDuration);
       double[] recordTimes = window.getAttitudeRecordTimesUnsafe();
-      for (int i = 1; i <= maxStartIndex; i++) {
+      for (int i = FIRST_INTERIOR_ATTITUDE_INDEX; i <= maxStartIndex; i++) {
         AttitudeRecord candidateStart = null;
         AttitudeRecord candidateEnd = null;
         double startTime;
@@ -461,9 +462,9 @@ public final class GreedyInsertion extends AbstractInsertionStrategy {
       triedWindows++;
       if (!window.canAccommodateTask(taskDuration)) continue;
 
-      int maxStartIndex = window.getAttitudeRecordCount() - 1 - taskDuration;
+      int maxStartIndex = lastInteriorStartIndex(window, taskDuration);
       double[] recordTimes = window.getAttitudeRecordTimesUnsafe();
-      for (int i = 1; i <= maxStartIndex; i++) {
+      for (int i = FIRST_INTERIOR_ATTITUDE_INDEX; i <= maxStartIndex; i++) {
         AttitudeRecord candidateStart = null;
         AttitudeRecord candidateEnd = null;
         double startTime;
@@ -614,8 +615,8 @@ public final class GreedyInsertion extends AbstractInsertionStrategy {
       if (!window.canAccommodateTask(taskDuration)) {
         continue;
       }
-      AttitudeRecord candidateStart = window.getAttitudeRecord(1);
-      AttitudeRecord candidateEnd = window.getAttitudeRecord(1 + taskDuration);
+      AttitudeRecord candidateStart = window.getAttitudeRecord(FIRST_INTERIOR_ATTITUDE_INDEX);
+      AttitudeRecord candidateEnd = window.getAttitudeRecord(FIRST_INTERIOR_ATTITUDE_INDEX + taskDuration);
       ScheduledTask newTask = createScheduledTask(
         task,
         window,
@@ -634,6 +635,11 @@ public final class GreedyInsertion extends AbstractInsertionStrategy {
 
     recordWindowPreferenceStats(stats, candidateWindowCount, triedWindows, chosenRank);
     return null;
+  }
+
+  private static int lastInteriorStartIndex(TimeWindow window, int taskDuration) {
+    // The end record must be at or before the penultimate sample.
+    return window.getAttitudeRecordCount() - 2 - taskDuration;
   }
 
   private ScheduledTask createScheduledTask(

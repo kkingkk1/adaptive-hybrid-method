@@ -1,0 +1,349 @@
+{
+  "experiment_id": "planutils-prefilter-multiseed-20261125",
+  "comparison": "after minus before",
+  "sources": {
+    "git_head": "4cb391b6f8edef97b547f35165067f49eb56fb21",
+    "snapshot_before": "D:\\Temp\\autohyb-prefilter-before-azl2xglp.rjm",
+    "snapshot_after": "D:\\Temp\\autohyb-prefilter-after-sqscjqdc.2jq",
+    "planutils_before_sha256": "a498f7636914157e27a56287648b96599725c4b846eea6f68c6eb4abf3c2157b",
+    "planutils_after_sha256": "d895f1df36ed2aeda78974dd2fd4e75e3ce88742a1d35049ac1a8c3fcd2c910c",
+    "seed_table_sha256": "3cbbdd92cdeb2646ca7fa52a6d51e0ba472fcd74576e4f1416b23d7cf559d1d6",
+    "tuning_sha256": "9b3079a8ca10d3784d16f6f8d3cf575a4f0cf62efeec47ed06d1d4df741213e4",
+    "java_version": [
+      "openjdk version \"21.0.4\" 2024-07-16 LTS",
+      "OpenJDK Runtime Environment (Red_Hat-21.0.4.0+7-1) (build 21.0.4+7-LTS)",
+      "OpenJDK 64-Bit Server VM (Red_Hat-21.0.4.0+7-1) (build 21.0.4+7-LTS, mixed mode, sharing)"
+    ],
+    "verified_source_files": 152
+  },
+  "seed_source": "native290002",
+  "per_run": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "conditions": {
+    "config": [
+      2,
+      9,
+      0,
+      0,
+      0,
+      2
+    ],
+    "deterministic": true,
+    "insertion": "GREEDY",
+    "n_run_per_jvm": 1,
+    "deltaFastRefine": true,
+    "localRefineHotStartBudget": true,
+    "runtime": "early preflight serial, thereafter up to two separate benchmark JVMs per pair; runtime is descriptive"
+  },
+  "manual_preflight_reuse": {
+    "scene": "4000-40-0-0-6",
+    "per_run": 0,
+    "versions": [
+      "before",
+      "after"
+    ]
+  },
+  "seed_preflight": {
+    "path": "outputs/planutils-prefilter-multiseed-20261125/preflight.json",
+    "sha256": "2298766f3b2ace03201435901d565bfdf94e20fc333b5cdbceea58e4ab671d4e"
+  },
+  "commands": {
+    "path": "outputs/planutils-prefilter-multiseed-20261125/commands.jsonl",
+    "sha256": "e0052810e233fbdc7980ff21537313a2e1370c2945913506857acdf298a569c5"
+  },
+  "raw_run_index": {
+    "path": "outputs/planutils-prefilter-multiseed-20261125/runs.json",
+    "sha256": "df182decc3d8cc1824cc59dbff6833d5b21d76188b76687cbfff05f2ab390620"
+  },
+  "data": {
+    "path": "vault/Results/Evidence/planutils-prefilter-multiseed-20261125/data.csv",
+    "sha256": "f26db4491bcc34c45d152408e8dd1fbbeaae6a5716df881f3867e06f12b82423"
+  },
+  "raw": [
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 0,
+      "version": "before",
+      "seed": "1162391149189821",
+      "log": {
+        "path": "outputs/planutils-prefilter-ab-20261125_174830/before-run.log",
+        "sha256": "61e8b43d9b98b8da64f3651c9fabb2195effb492df08374dab7757ee73f31ab7"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-ab-20261125_174830/before.properties",
+        "sha256": "147628832eeea5e62ab84edefbbce4348ce5c714cd29322fb451a5ce9c2f6480"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 0,
+      "version": "after",
+      "seed": "1162391149189821",
+      "log": {
+        "path": "outputs/planutils-prefilter-ab-20261125_174830/after-run.log",
+        "sha256": "d9429cedb250404fb474e475ee97b680fea5772f75e1ae7909f79fad7260df61"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-ab-20261125_174830/after.properties",
+        "sha256": "fec7c31350db07d6a6c5ee89d35cee68535c0aec52c4dfb1aa26cad811c74e8e"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 1,
+      "version": "after",
+      "seed": "1162391149189822",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r1.after.log",
+        "sha256": "a048af63f453a95ade95ad9eb0ee0b594c7d2ac24aac04d140244cbdf99f417f"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r1.after.properties",
+        "sha256": "a96388ec1e201b1ce66067336c019c3e9b42ef319cd0a1e19bee2f036f8dc6bf"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 1,
+      "version": "before",
+      "seed": "1162391149189822",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r1.before.log",
+        "sha256": "315487db4753bea6ebf223ab098f1c6f56782c48f91902411d100701f5ece63a"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r1.before.properties",
+        "sha256": "3c1e02780f1c8982fe59888df70beeee6326f7228daf59acaec4b8954c74c851"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 2,
+      "version": "before",
+      "seed": "1162391149189823",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r2.before.log",
+        "sha256": "329eb2f8d8736872676324076de3d260e8081fa1aac79846eaabbff362d98fca"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r2.before.properties",
+        "sha256": "f7961a601747c175a343a267e59f20d5b657ae0cf0368368ad08224f7c13f5d2"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 2,
+      "version": "after",
+      "seed": "1162391149189823",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r2.after.log",
+        "sha256": "3889ba71f014ab99282c8180417472e96edfd80599a066f171d157ae3d06fdc3"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r2.after.properties",
+        "sha256": "8ccba604331afdf83b26cb3f88ee426a96bd1763d894337f3b2400d6a123ca69"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 3,
+      "version": "after",
+      "seed": "1162391149189824",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r3.after.log",
+        "sha256": "d40003f6ccf735b38b9ae9e609d00b2400663592bffebf0e74523a47f8908773"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r3.after.properties",
+        "sha256": "4983dbe118ceecd6aa3f4015d1c50c856104678e9d4923a1f2428832be10dba3"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 3,
+      "version": "before",
+      "seed": "1162391149189824",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r3.before.log",
+        "sha256": "6af22b99d9de162eca34588835782b44f37420063a797fe7497c6b45ece9d909"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r3.before.properties",
+        "sha256": "5690636f3228fc168e0922ae0ed733eadc995e94700624011632b953784a2e4c"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 4,
+      "version": "before",
+      "seed": "1162391149189825",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r4.before.log",
+        "sha256": "2b57a0c0abb4112d1c959c848798b5c2d8034a8dd4c5f3cef605c7ee222a76fd"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r4.before.properties",
+        "sha256": "ec87735225405f37fa271449fe086cd5d5126aeafdac04a8c48724ecfc2faf24"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 4,
+      "version": "after",
+      "seed": "1162391149189825",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r4.after.log",
+        "sha256": "86b65cc28caee1725deae132dee885b809a06d05f28a9ed4e241279319a07538"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/4000-40-0-0-6.r4.after.properties",
+        "sha256": "74e8167dd97dfb9e9c8a39a066880a4d93631828d9f5e07321e1245fbc59697b"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 0,
+      "version": "before",
+      "seed": "1333574634188463",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r0.before.log",
+        "sha256": "f9f1012cdf61d2a6a3ebcc4de9df3ec5ad9cfa353e5d9c2799102943c5c42039"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r0.before.properties",
+        "sha256": "fdace63ab81ba95ebf7b4df827315a8202fc1c160a7d57556ccc35d1c679c697"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 0,
+      "version": "after",
+      "seed": "1333574634188463",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r0.after.log",
+        "sha256": "4f7cf447f613eba35a8be5e9c5e26979e2a0d51087c5f8a6ba5a8c70d7f961d9"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r0.after.properties",
+        "sha256": "6a2e4b29906919dab3d581b6fed3dbe43585de09b35897dde57067fbb89c9e2b"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 1,
+      "version": "after",
+      "seed": "1333574634188464",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r1.after.log",
+        "sha256": "540c2cf822bacbee88afe325a58120b9723a77207832e0fb61c12303687fb173"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r1.after.properties",
+        "sha256": "287b07d9bfe53601d06380fbc5ae4be9d13ea8bee9a3c7ba9c6625c641b766d3"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 1,
+      "version": "before",
+      "seed": "1333574634188464",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r1.before.log",
+        "sha256": "b827fc879a7df2766558feebb842e9a8ec13bcff268a4b6e645a558178bba1d1"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r1.before.properties",
+        "sha256": "98e549fb962d915f1339613816189bb69b66907d1e4112187310eb289e2942e1"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 2,
+      "version": "before",
+      "seed": "1333574634188465",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r2.before.log",
+        "sha256": "7c4e29948e45e8c8b2aa9a5c2a375a4d4fa0f5951684c68de3289f5f92b5b721"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r2.before.properties",
+        "sha256": "f3c6fa79fb6010484cbb29e8a06f3924d91809716a03e09dd560820f094dcc33"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 2,
+      "version": "after",
+      "seed": "1333574634188465",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r2.after.log",
+        "sha256": "b5788a02dfd89582243aa04d52d7e608e0bff21d0cb026e3ce0bbc2d19af9e71"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r2.after.properties",
+        "sha256": "885bc85d96fc53c57180b2619a511116f97c9cc539e9a1b1814b3a7aa47e34cc"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 3,
+      "version": "after",
+      "seed": "1333574634188466",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r3.after.log",
+        "sha256": "85d65b67f77e7e171518b09586a087a9ca536ae8cb6eaa02f7b049ce54d52640"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r3.after.properties",
+        "sha256": "ed4afe56a1399fbf088ad0738886b4d633dc9dda702033cf4e9d5a52afe41534"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 3,
+      "version": "before",
+      "seed": "1333574634188466",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r3.before.log",
+        "sha256": "543b4b7db48aed7d2e1f584ead2520ed2108719b85abdc80acddeec601443e44"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r3.before.properties",
+        "sha256": "f4112e40b79c8077aa42cc1dd526536d1977ef1ad257c611fbe891ad41e7554b"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 4,
+      "version": "before",
+      "seed": "1333574634188467",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r4.before.log",
+        "sha256": "eb10752df496c030b42ce06ebd9c5989b923bf4c13299d7a304ead7a6966e08a"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r4.before.properties",
+        "sha256": "f1b19731a7b659be6c7a7f408b4623aa27b14b6c274c078052a3091669460ce2"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "per_run": 4,
+      "version": "after",
+      "seed": "1333574634188467",
+      "log": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r4.after.log",
+        "sha256": "3aeedf08b4a1f13ff5c9d45ddf1cb23fd99d5a7b908cc85477f9d55744b96ba6"
+      },
+      "result": {
+        "path": "outputs/planutils-prefilter-multiseed-20261125/10000-100-0-6-12.r4.after.properties",
+        "sha256": "1ca315204e53798dae7fe633fb8103e3d0b76479670c0ba9e8e38c2112c27258"
+      }
+    }
+  ]
+}

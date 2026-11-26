@@ -1,6 +1,6 @@
 # Adaptive Hybrid Method 全局地图
 
-> 最后更新：2026-11-24
+> 最后更新：2026-11-26
 
 ## 项目概述
 
@@ -11,9 +11,12 @@
 - 当前搜索空间为 6D 纯语义编码：`{parent1,parent2,update1,update2,operationOrder,survivor}`。
 - `de.*`、`hybcec.insertionMode`、父算法内部参数和 speedup 开关都是运行时配置，不进入 6D 基因。
 - 默认固定基线为 `{2,9,0,0,0,2}`；单配置复现实验从 `main.RunSingleHybridConfig.main()` 进入，默认开启 `autohyb.deterministic=true` 复现实验模式。
+- 固定混合入口按每次最终排程的已排任务优先级之和输出收益。多次运行对各次整数收益求平均与最高值。
+- 固定混合入口按运行索引记录实际 seed 序列。基线差值比较要求该序列及运行上下文一致。
 - G2/G3 是 update policy，G4 是 operation-order policy，G5 是 survivor policy。
+- 父算法选择实验通过 `hybcec.parentSelection` 显式启用。支持 EDA/GA 和加入 DE/rand/1 的候选池，共用 FULL/FULL、GREEDY、全局 Top-N 和单星逐个体额度。入口与诊断见 [core 模块](src/main/java/core/AGENTS.md)。
 - 单算法入口使用独立 1D `algorithmIndex`，由动态重分配层直接调用 `SingleAlgorithmOptimizer`；不复用 6D 混合基因或 HybCec OA1-only 模式。
-- `vault/01-Plan.md` 记录继承自 AutoHyb 的默认配置、MFEA 计划和阶段结论。历史原始日志保存在原项目。
+- [自适应混合方法主计划](vault/Plan/自适应混合方法主计划.md) 记录后续路线。[项目进展](vault/项目进展.md) 汇总已试方案、效果和证据入口。继承的原始运行日志保存在原项目。
 - 防回退边界和恢复条件见 `vault/Knowledge/Removed-Mechanisms.md`。
 
 本文件只维护 agent 工作所需的项目语义、入口、数据流、模块依赖和回环规则。不要把实验流水账、参数表格或统计细节写进本文件。
@@ -35,19 +38,18 @@
 
 ## 计划文档工作流
 
-- 不生成 `vault/Daily/` 或按日期堆积的工作日志。实验现场放在 `outputs/<experiment-id>/`；可复核结论放入 `vault/Results/Evidence/` 和 `vault/Results/Reports/`；项目级决策更新到 `vault/01-Plan.md`，机制与删除边界更新到 `vault/Knowledge/`。
-- `vault/01-Plan.md` 只放项目级目标、当前任务、关键决策和阶段结论；阶段结论压成 1-2 行，并链接到人读报告或证据包。
+- 实验现场放在 `outputs/<experiment-id>/`，可复核结果放入 `vault/Results/Evidence/` 和 `vault/Results/Reports/`，机制与删除边界写入 `vault/Knowledge/`。不生成 `vault/Daily/` 或按日期堆积的工作日志。
+- 项目只有一份主计划，位于 `vault/Plan/自适应混合方法主计划.md`。分阶段实施和专项验收使用 `vault/Plan/` 下的配套计划。已试方案、比较效果和适用范围压缩后写入 `vault/项目进展.md`，并链接报告或证据包。
 - `vault/Results/Evidence/<experiment-id>/` 是 agent、审计和复分析入口。默认只建 `evidence.md`、`data.csv` 和 `manifest.json`；有图才建 `figures/`。`evidence.md` 记录问题、方法、完整结论、统计边界和文件说明；`data.csv` 是本次分析实际使用的 canonical 结果表；`manifest.json` 记录 Git HEAD、参数、seed、命令、来源路径和 SHA256。
 - 不预建 `source/`、`derived/`、`stats-appendix.md` 或图表目录。只有数据确有多表、或论文/审稿需要完整统计附录时，才增加对应文件。
 - `vault/Results/Reports/` 是给人读的简练报告。只写研究问题、3-5 条发现、限制、决策和下一步，并链接同名 `Evidence` 包；不重复长统计合同、逐次运行审计、命令和 artifact 清单。
-- `vault/Plan/` 放新的 MFEA 测试方案、搜索方案、分支实验计划，以及计划模式、CCG、Claude 计划模式生成的 plan 文档。
 - `outputs/<experiment-id>/` 是本地运行现场，保存日志、命令、stdout/stderr、JFR、PID、进度和恢复文件，继续忽略提交。分析所需的 canonical 结果表默认复制为 `Evidence/data.csv`；表过大时不复制，在 `manifest.json` 记录其 `outputs/` 路径和 SHA256。
 - `vault/00-Hub.md` 只在方向性里程碑、项目索引或顶层入口变化时同步。
-- 消融完成后，按 `outputs → Evidence → Reports → vault/01-Plan.md` 生成和链接产物。若结果改变项目主线，再把压缩结论同步到 `vault/01-Plan.md` 的“关键设计决策”或“阶段结论索引”。
-- 已删除、废弃或防回退机制统一写入 `vault/Knowledge/Removed-Mechanisms.md`，包含删除对象、当前行为、证据入口和恢复条件；`vault/01-Plan.md` 只保留项目级影响和该文档链接，不展开删除细节。
+- 消融完成后，按 `outputs → Evidence → Reports → 项目进展` 生成和链接产物。结果改变后续路线时，同步主计划。
+- 已删除、废弃或防回退机制统一写入 `vault/Knowledge/Removed-Mechanisms.md`，包含删除对象、当前行为、证据入口和恢复条件。《项目进展》保留实际效果及证据入口。
 - `vault/Plan/` 中任一计划完成、废弃、阻塞或转 deferred 时，必须在同一轮同步相关文档：
   1. 更新该 plan 文件的 `status`、结果和决策；
-  2. 更新 `vault/01-Plan.md` 的 Plan 状态总表、当前任务勾选和必要的阶段结论入口；
+  2. 更新主计划受影响的阶段和后续任务。有已完成的实验时，在《项目进展》中补入方案、效果与证据入口。
   3. 若有实验结果，确认对应 `vault/Results/Evidence/` 已有轻量证据包，并在 `vault/Results/Reports/` 有链接该证据包的人读报告；
   4. 若改变稳定机制、默认参数、删除边界或恢复条件，同步 `vault/Knowledge/` 相关 canonical note；
   5. 只有方向性里程碑、顶层入口或项目索引变化时才同步 `vault/00-Hub.md`。
@@ -84,13 +86,18 @@
 
 ## 根目录结构
 
-当前 Auto-Hybrid 共用调度路径使用两项等价加速：delta fast refine 邻接交换原地重放快照并回滚，GREEDY 仅在前缀调度逐项相同时跳过后缀；GREEDY 窗口扫描复用只读秒数缓存，先做时间间隔剪枝，再读取姿态记录。现有配置、seed 和接受条件不变。接口与独占缓冲约定见 `main/utils/model/operator` 模块地图。
+当前 Auto-Hybrid 共用调度路径有三项等价加速。邻接交换原地重放快照并回滚，GREEDY 仅在前缀逐项相同时跳过后缀。GREEDY 有限插入在候选位置之间复用已解码的共同前缀。GREEDY 窗口扫描复用只读秒数缓存，先做时间间隔剪枝，再读取姿态记录。接口与独占缓冲约定见 `main/utils/model/operator` 模块地图。
+
+GREEDY 只从窗口内部选择观测起止姿态，候选范围为第二条至倒数第二条。窗口边界见 [operator 模块](src/main/java/operator/AGENTS.md)。
+
+重分配的邻接交换在各规模场景都按局部半径试排。`coord.reassignmentPruningEnabled` 独立控制目标星未提分时提前结束多星试排，默认关闭。见 [main 模块](src/main/java/main/AGENTS.md)。
 
 ```text
 adaptive-hybrid-method/
 ├── pom.xml / tuning.properties
 ├── vault/
-│   ├── Plan/          ← MFEA 搜索计划和测试方案
+│   ├── 项目进展.md    ← 已试方案与观测效果
+│   ├── Plan/          ← 唯一主计划及阶段、专项计划
 │   ├── Results/       ← Evidence（agent/审计）与 Reports（人读）
 │   └── Knowledge/     ← 架构、来源清单和防回退知识
 ├── src/main/java/
@@ -121,21 +128,22 @@ main → core / strategy / algorithm → operator → common → model/utils
 
 ```text
 ScenePathResolver（`autohyb.sceneRoot` → `AUTOHYB_SCENE_ROOT` → 当前/相邻 `Scene`）
-  → DataLoader → Initialize（任务-卫星分配）
+  → DataLoader → Initialize（自动设计、单配置和单算法入口的初始任务分配均用策略 8）
   → 自动设计路径：MainMFEAMOPHOA（外层 MFEA，int[nPop][6]）
     → HybridInitial（优先读取 EliteConfigArchive 实例归档，缺失/损坏时回退到默认 4 组精英种子）
- → EvaluationHyb（只接收当前 6D 配置，默认 `GREEDY` 插入策略与 `de.fSchedule=SIGMOID,de.fMax=0.10,de.fMin=0.01,de.crossoverRate=0.3,de.boundaryPolicy=RANDOM_REINIT`；可通过 `-Dhybcec.insertionMode=...` 和 `de.*` 覆盖运行时插入 / DE 参数；Hybrid seed 按 `sceneDir` basename 读取根目录 seed 表，默认 source `native290002` → `scene-seeds-native290002.properties`，可用 `-Devaluation.seedTable.source=native270342|native200042|native410000` 切换到对应内置表，也可用 `-Devaluation.seedTable.path=...` 指定完整表；`native200042` 的前五个表项固定映射原始 native290002 seed ID `13,17,21,24,25`；`perRun=0..19` 对应 seed ID `10..29`，与配置、预算及 `evaluation.runIndexBase/runSeedBase` 无关，`evaluation.perRunStart` 选择表索引；当前 MFEA 选定的四个 `-train` basename 已有显式 `native290002` 行；`RunSingleHybridConfig` 直跑默认开启 `evaluation.runSeedLog`，输出 source、表文件名、场景、`perRun`、seed ID 和实际 seed，可用 `-Devaluation.runSeedLog=false` 关闭；MFEA fitness 直接使用优化后调度收益，不再用 baseline 兜底；`PlanUtils` 里可对选定任务开启窗口偏好路径；`ParallelPolicy` 在外层评估活跃时禁用 `PlanUtils` 的 common-pool 向量并行）
-      → TaskAllocationCoordinator.scheduleWithReassignment()（刷新 best 后，小规模任务立即完整校准；大规模中间校准按 `CALIBRATION_INTERVAL` 与最后一轮触发；末尾 final calibration 保留；`autohyb.deterministic=true` 时多卫星快照仍并行评估，但读取固定 `SatelliteState` 快照并按 satellite id 固定顺序提交结果）
-        → reassignUnscheduledTasks()（由 ReassignmentOrchestrator 编排优先级迁移循环与任务束后处理；由 AssignmentDeltaEvaluator 处理试探移动和增量评估；由 ReassignmentMoveEvaluator 外观类转发替换、交换、任务束移动到对应子评估器；delta fast refine 的 limited insertion 默认对齐 8D，使用基础候选位置，以及 replacement/swap 原任务位置附近的锚点候选）
-        → buildPopulationWithInheritance()（重分配阶段可注入跨卫星共享任务排序模板）
+ → EvaluationHyb（只接收当前 6D 配置，默认 `GREEDY` 插入策略与 `de.fSchedule=SIGMOID,de.fMax=0.10,de.fMin=0.01,de.crossoverRate=0.3,de.boundaryPolicy=RANDOM_REINIT`；可通过 `-Dhybcec.insertionMode=...` 和 `de.*` 覆盖运行时插入 / DE 参数；Hybrid seed 按 `sceneDir` basename 读取根目录 seed 表，默认 source `native290002` → `scene-seeds-native290002.properties`，可用 `-Devaluation.seedTable.source=native270342|native200042` 切换到对应内置表，也可用 `-Devaluation.seedTable.path=...` 指定完整表；`native200042` 的前五个表项固定映射原始 native290002 seed ID `13,17,21,24,25`；`perRun=0..19` 对应 seed ID `10..29`，与配置、预算及 `evaluation.runIndexBase/runSeedBase` 无关，`evaluation.perRunStart` 选择表索引；当前 MFEA 选定的四个 `-train` basename 已有显式 `native290002` 行；`RunSingleHybridConfig` 直跑默认开启 `evaluation.runSeedLog`，输出 source、表文件名、场景、`perRun`、seed ID 和实际 seed，可用 `-Devaluation.runSeedLog=false` 关闭；MFEA fitness 直接使用优化后调度收益，不再用 baseline 兜底；`PlanUtils` 里可对选定任务开启窗口偏好路径；`ParallelPolicy` 在外层评估活跃时禁用 `PlanUtils` 的 common-pool 向量并行）
+      → TaskAllocationCoordinator.scheduleWithReassignment()（多卫星场景连续两次实际重分配未刷新最优收益时退出。迁移刷新最优时保存排程与分配并标记待校准。所有场景规模都只在退出时校准一次待校准的最优分配，严格提分才采纳；`autohyb.deterministic=true` 时多卫星快照仍并行评估，但读取固定 `SatelliteState` 快照并按 satellite id 固定顺序提交结果）
+        → reassignUnscheduledTasks()（由 ReassignmentOrchestrator 编排优先级迁移循环与任务束后处理；由 AssignmentDeltaEvaluator 处理试探移动和增量评估，快速修补从最近一次接受的工作排程起步；由 ReassignmentMoveEvaluator 外观类转发替换、交换、任务束移动到对应子评估器；delta fast refine 的 limited insertion 默认对齐 8D，使用基础候选位置，以及 replacement/swap 原任务位置附近的锚点候选；关闭快速修补或缺少工作排程时，按当前任务顺序解码和评分）
+        → buildPopulationWithInheritance()（初始搜索对每颗有任务的卫星运行一次，完整校准可继承已有单星状态）
         → HybCec.run()（内层混合算法，double[nPop][D]；operationOrder 控制执行顺序；survivor 在全量更新和 partial-update fast path 中分别控制全局/局部生存选择；DE 运行时使用 `HybCecConfigManager` 生成 `DEConfig`，默认 sigmoid F 路径，可 opt-in 覆盖为 static / linear / explicit F 序列）
           → HybridLevelCalculator（G2/G3 update policy 掩码；`FULL` 做全体更新，其余 policy 做个体子集更新；`TOP_SUBSET` / `MIXED_SUBSET` 使用固定 `0.5` 子集比例，`RANDOM_DECAY` 使用递减随机子集，`hybcec.mixedTopRatio` 控制 `MIXED_SUBSET` 的高适应度个体子集占比，默认 0.8；随机子集使用当前 HybCec run-owned `Random`）
           → CreditManager（按滑动窗口记录 OA 收益 / evalCost，并由 G4=`ADAPTIVE_CREDIT` 路由读取概率）
           → runParentAlgorithm()
           → PlanUtils.decode() → evaluatePlan()
+        → 可选 HybCec.runWithParentSelection(rule, satelliteSeed)（从 EDA/GA 或 EDA/GA/DE-rand/1 中选择一个父算法，由 PopulationManager 截断尾批并执行全局 Top-N）
       → 收集未调度任务 → 停滞时重分配 → 返回历史最优
     → EliteConfigArchive.saveBestConfig()（按 dataDir + numTasks + numSatellites + populationFactor + maxFes + insertionMode 的实例签名回写最优 6D 配置）
-  → 单配置复现实验路径：RunSingleHybridConfig（直接评估固定 6D 配置；命令行只接收 6D 配置，DE 参数从 `tuning.properties` 或 JVM `de.*` 属性读取；默认 `autohyb.deterministic=true`，可设为 `false` 恢复并行快跑；Hybrid seed 默认使用 `native290002`，直跑可编辑 `MANUAL_SEED_TABLE_SOURCE` 切换，显式 `-Devaluation.seedTable.source=native270342|native200042|native410000` 优先；批量配对实验通过同一场景的 `evaluation.perRunStart` 让不同配置共享完全相同的 fixed-table seed）
+  → 单配置复现实验路径：RunSingleHybridConfig（直接评估固定 6D 配置；命令行只接收 6D 配置，DE 参数从 `tuning.properties` 或 JVM `de.*` 属性读取；默认 `autohyb.deterministic=true`，可设为 `false` 恢复并行快跑；Hybrid seed 默认使用 `native290002`，直跑可编辑 `MANUAL_SEED_TABLE_SOURCE` 切换，显式 `-Devaluation.seedTable.source=native270342|native200042` 优先；批量配对实验通过同一场景的 `evaluation.perRunStart` 让不同配置共享完全相同的 fixed-table seed）
     → EvaluationHyb → TaskAllocationCoordinator.scheduleWithReassignment()
     → 可选 EliteConfigArchive.saveCandidateConfig()（仅在显式开启 --record-elite-archive 时，将固定配置追加到同实例域热启动归档）
   → 单算法复现实验路径：RunSingleParentConfig（只接收 1D `{algorithmIndex}`；DE 参数从 `de.*` 读取；动态重分配层直接调用 `SingleAlgorithmOptimizer.optimize()`，每轮由单个 parent strategy 生成候选并做逐候选 greedy replacement；保留独立的 `evaluation.runIndexBase/runSeedBase` seed 合约；可选 `--convergence-file` 输出正式卫星调度阶段的 per-run / per-satellite 单算法 best-fitness 曲线）

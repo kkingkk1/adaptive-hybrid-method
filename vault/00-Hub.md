@@ -8,14 +8,14 @@ tags:
   - satellite-scheduling
   - metaheuristic
   - optimization
-updated: 2026-11-24
+updated: 2026-11-25
 ---
 
 # Adaptive Hybrid Method
 
 ## 页面职责
 
-代码结构与开发约定见根目录 [AGENTS.md](../AGENTS.md)。来源项目的计划、设计决策和阶段结论见 [[01-Plan|AutoHyb 6D 研究记录]]。
+代码结构与开发约定见根目录 [AGENTS.md](../AGENTS.md)。研究入口见下方核心索引。
 
 ## 项目任务
 
@@ -24,7 +24,8 @@ updated: 2026-11-24
 ## 核心索引
 
 - [[Knowledge/Source-Provenance|项目来源与复制范围]]
-- [[01-Plan|AutoHyb 6D 研究记录]]
+- [自适应混合方法主计划](Plan/自适应混合方法主计划.md)
+- [项目进展](项目进展.md)
 - [[Knowledge/Codebase-Overview]]
 - [[Knowledge/Source-Inventory]]
 - [[Knowledge/Architecture-Deep-Dive]]
@@ -47,6 +48,7 @@ main → core → strategy → algorithm → operator → common → model/utils
 
 ## 文件布局
 
-- `Plan/` 保存研究计划，包含继承的 MFEA 搜索与测试方案。
+- `Plan/` 保存唯一主计划及阶段和专项计划。
+- `项目进展.md` 记录已试方案、效果与依据。
 - `Knowledge/` 保存架构、来源和机制边界。
 - `Results/` 保存实验证据与报告，已复制条目来自源项目。

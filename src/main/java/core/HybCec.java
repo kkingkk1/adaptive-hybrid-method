@@ -37,10 +37,16 @@ import strategy.ACOStrategy;
 import strategy.DERand1Strategy;
 import strategy.DERand2Strategy;
 import strategy.DERandToBestStrategy;
+import java.nio.ByteBuffer;
+import java.security.MessageDigest;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HexFormat;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
+import java.util.SplittableRandom;
 
 import model.Satellite;
 import model.Task;
@@ -141,8 +147,6 @@ public class HybCec implements StateUpdater {
   private int[] oL;
   private Satellite satellite;
   private List<Task> allTasks;
-  private int totalTaskCount;
-  private boolean isDeltaPath;
 
   private final FitnessEvaluator fitnessEvaluator;
   private final boolean hasExternalFitnessEvaluator;
@@ -202,6 +206,56 @@ public class HybCec implements StateUpdater {
   // Result class
   // ==========================================================
 
+  public enum ParentSelectionRule {
+    UNIFORM, ADAPTIVE_CREDIT, INTEGER_PROFIT,
+    UNIFORM_DE_RAND_1, ADAPTIVE_CREDIT_DE_RAND_1
+  }
+
+  public record ParentSelectionStep(int parent, int updatedIndividuals, int internalEvaluations,
+    int evaluationsUsed, double edaProbabilityBefore, double edaProbabilityAfter,
+    int bestProfit, long profitImprovement, double fitnessImprovement,
+    double meanProfit, double meanSlackBonus) {}
+
+  public record ParentSelectionTrace(String taskSignature, String populationSignature,
+    int initialEvaluations, List<ParentSelectionStep> steps) {
+    public ParentSelectionTrace {
+      steps = List.copyOf(steps);
+    }
+  }
+
+  private static final class IntegerProfitCredit {
+    private static final int WINDOW = 20;
+    private static final double EXPLORATION = 0.2;
+    private static final double STEP = 0.2;
+
+    private record Call(int arm, long reward, int updates) {}
+
+    private final ArrayDeque<Call> calls = new ArrayDeque<>(WINDOW);
+    private double edaProbability = 0.5;
+
+    double record(int arm, long reward, int updates) {
+      if (calls.size() == WINDOW) {
+        calls.removeFirst();
+      }
+      calls.addLast(new Call(arm, reward, updates));
+      long[] rewards = new long[2];
+      long[] costs = new long[2];
+      for (Call call : calls) {
+        rewards[call.arm()] += call.reward();
+        costs[call.arm()] += call.updates();
+      }
+      if (rewards[0] == 0 && rewards[1] == 0) {
+        edaProbability = 0.5;
+      } else {
+        double eda = costs[0] == 0 ? 0.0 : (double) rewards[0] / costs[0];
+        double ga = costs[1] == 0 ? 0.0 : (double) rewards[1] / costs[1];
+        double target = (1 - EXPLORATION) * eda / (eda + ga) + EXPLORATION / 2;
+        edaProbability += STEP * (target - edaProbability);
+      }
+      return edaProbability;
+    }
+  }
+
   /**
    * Wrapper class for hybrid algorithm results.
    */
@@ -213,9 +267,16 @@ public class HybCec implements StateUpdater {
     private List<Integer> evalRecord;
     private int gen;
     private CandidateArchive archive;
+    private final ParentSelectionTrace parentSelectionTrace;
 
     public HybResult(double[] gbestSolution, double gbestFit, double initialGbestFit,
       List<Double> bestFitRecord, List<Integer> evalRecord, int gen, CandidateArchive archive) {
+      this(gbestSolution, gbestFit, initialGbestFit, bestFitRecord, evalRecord, gen, archive, null);
+    }
+
+    private HybResult(double[] gbestSolution, double gbestFit, double initialGbestFit,
+      List<Double> bestFitRecord, List<Integer> evalRecord, int gen, CandidateArchive archive,
+      ParentSelectionTrace parentSelectionTrace) {
       this.gbestSolution = gbestSolution;
       this.gbestFit = gbestFit;
       this.initialGbestFit = initialGbestFit;
@@ -223,6 +284,7 @@ public class HybCec implements StateUpdater {
       this.evalRecord = evalRecord;
       this.gen = gen;
       this.archive = archive;
+      this.parentSelectionTrace = parentSelectionTrace;
     }
 
     public double[] getGbestSolution() {
@@ -251,6 +313,10 @@ public class HybCec implements StateUpdater {
 
     public CandidateArchive getArchive() {
       return archive;
+    }
+
+    public ParentSelectionTrace getParentSelectionTrace() {
+      return parentSelectionTrace;
     }
   }
 
@@ -626,7 +692,7 @@ public class HybCec implements StateUpdater {
 
     return runParentAlgorithm(
       parent, pbestSolution, gbestSolution, indToBeUpdated,
-      selectIndices, X, popFit);
+      selectIndices, X, popFit, rand, false);
   }
 
   /**
@@ -643,15 +709,15 @@ public class HybCec implements StateUpdater {
     List<Boolean> indToBeUpdated,
     int[] selectIndices,
     List<double[]> X,
-    List<Double> popFit) throws HybCecExecutionException {
+    List<Double> popFit, Random parentRandom, boolean exactBudget) throws HybCecExecutionException {
 
     try {
       // Create context pairs
-      ParentContext context = createParentContext(parent, indToBeUpdated);
+      ParentContext context = createParentContext(parent, indToBeUpdated, parentRandom, exactBudget);
       int bestIndex = popFit == state.getPopFit()
         ? state.getCachedBestIndex()
         : DEUtils.findBestIndexMax(popFit);
-      int[] fitnessRankDesc = popFit == state.getPopFit()
+      int[] fitnessRankDesc = !exactBudget && popFit == state.getPopFit()
         ? state.getCachedFitnessRankDesc()
         : null;
 
@@ -684,7 +750,8 @@ public class HybCec implements StateUpdater {
    *      the strategy obtains the required information through the context,
    *      rather than accessing HybCec directly.
    */
-  private ParentContext createParentContext(int parent, List<Boolean> indToBeUpdated) {
+  private ParentContext createParentContext(int parent, List<Boolean> indToBeUpdated,
+    Random parentRandom, boolean exactBudget) {
     java.util.function.Supplier<Integer> currentGeneration = state::getGen;
     int updateCount = (int) indToBeUpdated.stream().filter(Boolean::booleanValue).count();
 
@@ -699,15 +766,17 @@ public class HybCec implements StateUpdater {
     .setD(D)
     .setSatellite(effectiveSatellite)
     .setAllTasks(effectiveAllTasks)
-    .setRand(rand)
+    .setRand(parentRandom)
     .setGenSupplier(currentGeneration)
     .setItera(state.getItera())
     .setMaxItera(maxItera)
     .setCount(updateCount)
     .setStateUpdater(this)
     .setHybCecState(state)
-    .setSingleEvaluator(this::evaluateSingleChromosome)
-    .setSequenceEvaluator(hasExternalFitnessEvaluator ? null : this::evaluateTaskSequence)
+    .setSingleEvaluator(exactBudget ? chromosome -> {
+        throw new IllegalStateException("Budgeted parent must not evaluate candidates internally");
+      } : this::evaluateSingleChromosome)
+    .setSequenceEvaluator(exactBudget || hasExternalFitnessEvaluator ? null : this::evaluateTaskSequence)
     .build();
 
     // Add specific context based on the algorithm type.
@@ -992,6 +1061,153 @@ public class HybCec implements StateUpdater {
     }
   }
 
+  /**
+   * Opt in to the EDA/GA experiment or its DE/rand/1 extension. The replay seed is independent of the
+   * Random previously used to build this instance's initial population.
+   */
+  public HybResult runWithParentSelection(ParentSelectionRule rule, long seed) throws HybCecExecutionException {
+    Objects.requireNonNull(rule, "Parent selection rule");
+    if (parent1 != AlgorithmConstants.ALGORITHM_INDEX_EDA || parent2 != AlgorithmConstants.ALGORITHM_INDEX_GA
+      || oL[0] != AlgorithmConstants.UPDATE_RATIO_CODE_FULL || oL[1] != AlgorithmConstants.UPDATE_RATIO_CODE_FULL
+      || strSurvive != AlgorithmConstants.SURVIVOR_SELECT_STRATEGY_ELITIST_BEST_N
+      || getCurrentInsertionMode() != InsertionMode.GREEDY || phaseTransitionRatio != 0.0 || enableEliteEval) {
+      throw new IllegalArgumentException("Parent selection requires EDA/GA, FULL/FULL, GREEDY and global Top-N");
+    }
+    if (state.getItera() != 0 || nPopInit <= 0 || state.getNPop() != nPopInit || maxItera < nPopInit) {
+      throw new IllegalArgumentException("Parent selection requires a fresh fixed population and budget >= population size");
+    }
+
+    boolean expandedPool = rule == ParentSelectionRule.UNIFORM_DE_RAND_1
+      || rule == ParentSelectionRule.ADAPTIVE_CREDIT_DE_RAND_1;
+    if (expandedPool && nPopInit < 4) {
+      throw new IllegalArgumentException("DE/rand/1 requires at least four individuals");
+    }
+
+    try {
+      int[] parents = expandedPool
+        ? new int[] {parent1, parent2, AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_1}
+        : new int[] {parent1, parent2};
+      if (expandedPool) {
+        int[] activeParents = state.getFlagPar();
+        activeParents[AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_1] = 1;
+        state.setFlagPar(activeParents);
+        configManager.initialize(activeParents, maxG, nPopInit);
+      }
+      SplittableRandom seeds = new SplittableRandom(seed);
+      Random routingRandom = new Random(seeds.nextLong());
+      Random[] parentRandoms = new Random[parents.length];
+      Arrays.setAll(parentRandoms, arm -> new Random(seeds.nextLong()));
+      double[] probabilities = new double[parents.length];
+      Arrays.fill(probabilities, 1.0 / parents.length);
+      CreditManager poolCredit = rule == ParentSelectionRule.ADAPTIVE_CREDIT_DE_RAND_1
+        ? new CreditManager(AlgorithmConstants.CREDIT_ASSIGNMENT_WINDOW, AlgorithmConstants.EPSILON, parents.length)
+        : null;
+      IntegerProfitCredit integerCredit = new IntegerProfitCredit();
+      List<ParentSelectionStep> steps = new ArrayList<>();
+      List<Task> tasks = allTasks != null ? allTasks : satellite == null ? List.of() : satellite.getAssignedTasks();
+      MessageDigest digest = MessageDigest.getInstance("SHA-256");
+      ByteBuffer bytes = ByteBuffer.allocate(Long.BYTES);
+      for (Task task : tasks) {
+        digest.update(bytes.putLong(0, task.getId()).array());
+      }
+      String taskSignature = HexFormat.of().formatHex(digest.digest());
+      for (double[] individual : state.getPop()) {
+        digest.update(bytes.putLong(0, individual.length).array());
+        for (double key : individual) {
+          digest.update(bytes.putLong(0, Double.doubleToLongBits(key)).array());
+        }
+      }
+      String populationSignature = HexFormat.of().formatHex(digest.digest());
+
+      initializeRun();
+      int initialEvaluations = state.getItera();
+      int satelliteId = satellite == null ? -1 : satellite.getId();
+      System.out.printf("[ParentSelectionInit] rule=%s sat=%d seed=%d budget=%d initial=%d tasks=%s population=%s%n",
+        rule, satelliteId, seed, maxItera, initialEvaluations, taskSignature, populationSignature);
+      while (state.getItera() < maxItera) {
+        long started = System.currentTimeMillis();
+        int before = state.getItera();
+        double bestBefore = state.getGbestFit();
+        double[] probabilitiesBefore = probabilities;
+        int arm = sampleParent(routingRandom.nextDouble(), probabilitiesBefore);
+        int parent = parents[arm];
+        Random parentRandom = parentRandoms[arm];
+        enableOnlyParent(state.getEnableParents(), arm);
+        state.resetIterationEvalCosts();
+        int updated = populationManager.processBudgetedParentUpdate(parent, arm + 1, maxItera - before,
+          (pbest, gbest, algorithm, mask, indices, pop, fit) ->
+            runParentAlgorithm(algorithm, pbest, gbest, mask, indices, pop, fit, parentRandom, true));
+        if (updated <= 0 || state.getItera() != before + updated || state.getItera() > maxItera) {
+          throw new HybCecExecutionException("Invalid parent update count at evaluation " + before);
+        }
+        fitnessManager.updateBestSolutions();
+        fitnessManager.afterIterationUpdate(false);
+        evalRecord.add(state.getItera());
+        archive.addCandidate(state.getGbestSolution(), state.getGbestFit());
+
+        int bestProfit = (int) Math.floor(state.getGbestFit());
+        long profitImprovement = Math.max(0L, (long) bestProfit - (int) Math.floor(bestBefore));
+        double fitnessImprovement = Math.max(0.0, state.getGbestFit() - bestBefore);
+        switch (rule) {
+          case UNIFORM, UNIFORM_DE_RAND_1 -> { }
+          case ADAPTIVE_CREDIT -> {
+            storeAdaptiveCredit(arm == 0 ? fitnessImprovement : 0.0, arm == 1 ? fitnessImprovement : 0.0);
+            double edaProbability = state.getCreditRatioParent1();
+            probabilities = new double[] {edaProbability, 1.0 - edaProbability};
+          }
+          case ADAPTIVE_CREDIT_DE_RAND_1 -> {
+            poolCredit.recordSelectedParent(arm, fitnessImprovement, updated);
+            probabilities = poolCredit.getParentProbabilities();
+          }
+          case INTEGER_PROFIT -> {
+            double edaProbability = integerCredit.record(arm, profitImprovement, updated);
+            probabilities = new double[] {edaProbability, 1.0 - edaProbability};
+          }
+        }
+        double profitSum = 0.0;
+        double slackSum = 0.0;
+        for (double fit : state.getPopFit()) {
+          double profit = Math.floor(fit);
+          profitSum += profit;
+          slackSum += fit - profit;
+        }
+        ParentSelectionStep step = new ParentSelectionStep(parent, updated, 0, state.getItera(), probabilitiesBefore[0],
+          probabilities[0], bestProfit, profitImprovement, fitnessImprovement,
+          profitSum / nPopInit, slackSum / nPopInit);
+        steps.add(step);
+        if (enableGenerationLog) {
+          System.out.printf("[ParentSelectionStep] rule=%s sat=%d seed=%d %s%n",
+            rule, satelliteId, seed, step);
+          if (expandedPool) {
+            System.out.printf("[ParentPoolStep] evaluations=%d before=%s after=%s%n", state.getItera(),
+              Arrays.toString(probabilitiesBefore), Arrays.toString(probabilities));
+          }
+        }
+        printGenerationLog(state.getGen(), state.getItera(), state.getGbestFit(),
+          System.currentTimeMillis() - started);
+      }
+      ParentSelectionTrace trace = new ParentSelectionTrace(taskSignature, populationSignature, initialEvaluations, steps);
+      return new HybResult(getGbestSolution(), getGbestFit(), getInitialGbestFit(), state.getBestFitRecord(),
+        new ArrayList<>(evalRecord), state.getGen(), archive, trace);
+    } catch (HybCecExecutionException e) {
+      throw e;
+    } catch (Exception e) {
+      throw new HybCecExecutionException("Parent selection experiment " + rule + " failed at evaluation "
+        + state.getItera(), e);
+    }
+  }
+
+  private static int sampleParent(double draw, double[] probabilities) {
+    double cumulative = 0.0;
+    for (int arm = 0; arm < probabilities.length - 1; arm++) {
+      cumulative += probabilities[arm];
+      if (draw < cumulative) {
+        return arm;
+      }
+    }
+    return probabilities.length - 1;
+  }
+
   public HybResult run() throws HybCecExecutionException {
 
     // ======================================================
@@ -999,23 +1215,6 @@ public class HybCec implements StateUpdater {
     // ======================================================
     try {
       initializeRun();
-
-      // Relative improvement early stop for large-scale problems (totalTaskCount >= 4000)
-      // Delta path: aggressive (small window, high threshold) — has inherited solution, converges fast
-      // Full path: conservative (large window, low threshold) — needs exploration time
-      final int effectiveMaxGen = Math.max(1, maxItera / nPopInit);
-      final int REL_EARLY_STOP_WINDOW;
-      final double REL_EARLY_STOP_EPSILON;
-      if (isDeltaPath) {
-        REL_EARLY_STOP_WINDOW = Math.max(5, (int)(effectiveMaxGen * 0.05));
-        REL_EARLY_STOP_EPSILON = 0.005; // 0.5%
-      } else {
-        REL_EARLY_STOP_WINDOW = Math.max(5, (int)(effectiveMaxGen * 0.20));
-        REL_EARLY_STOP_EPSILON = 0.0005; // 0.05%
-      }
-      boolean relEarlyStopEnabled = totalTaskCount >= 4000;
-      double relEarlyStopWindowStartFit = Double.NEGATIVE_INFINITY;
-      int relEarlyStopWindowStartGen = 0;
 
       // ======================================================
       // II. Main iteration loop (core coordination logic)
@@ -1077,25 +1276,6 @@ public class HybCec implements StateUpdater {
           state.getItera(),
           state.getGbestFit(),
           generationElapsedMillis);
-
-        // Relative improvement early stop check
-        if (relEarlyStopEnabled) {
-          int currentGen = state.getGen();
-          if (relEarlyStopWindowStartFit == Double.NEGATIVE_INFINITY) {
-            relEarlyStopWindowStartFit = state.getGbestFit();
-            relEarlyStopWindowStartGen = currentGen;
-          } else if (currentGen - relEarlyStopWindowStartGen >= REL_EARLY_STOP_WINDOW) {
-            double windowRelImprove = (relEarlyStopWindowStartFit > 0)
-                ? (state.getGbestFit() - relEarlyStopWindowStartFit) / relEarlyStopWindowStartFit
-                : 0.0;
-            if (windowRelImprove < REL_EARLY_STOP_EPSILON) {
-              break;
-            }
-            // Slide window forward
-            relEarlyStopWindowStartFit = state.getGbestFit();
-            relEarlyStopWindowStartGen = currentGen;
-          }
-        }
 
         // Safety guard: if no individual was updated in this iteration, throw error.
         if (state.getItera() == iteraBefore) {
@@ -1521,6 +1701,10 @@ public class HybCec implements StateUpdater {
       parent2Reward = totalImprovement * 0.5;
     }
 
+    storeAdaptiveCredit(parent1Reward, parent2Reward);
+  }
+
+  private void storeAdaptiveCredit(double parent1Reward, double parent2Reward) {
     creditManager.recordGeneration(
       parent1Reward,
       state.getIterationEvalCostParent1(),
@@ -1874,14 +2058,6 @@ public class HybCec implements StateUpdater {
 
   public void setAllTasks(List<Task> allTasks) {
     this.allTasks = allTasks;
-  }
-
-  public void setTotalTaskCount(int totalTaskCount) {
-    this.totalTaskCount = totalTaskCount;
-  }
-
-  public void setDeltaPath(boolean isDeltaPath) {
-    this.isDeltaPath = isDeltaPath;
   }
 
   public void setEnableGenerationLog(boolean enableGenerationLog) {

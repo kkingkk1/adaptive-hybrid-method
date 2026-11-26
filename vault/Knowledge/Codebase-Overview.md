@@ -58,9 +58,9 @@ main → core → strategy → algorithm → operator → common → model/utils
 
 - `MainMFEAMOPHOA`：自动设计主入口，在 11 个主动父算法的 6D 空间内搜索混合配置，用于寻找超过固定基线 `{4,1,0,0,0,0}` 的候选配置。
 - `RunSingleHybridConfig`：程序入口，默认 6D 配置为 `{4,1,0,0,0,0}`。
-- `TaskAllocationCoordinator`：动态重分配引擎，包含标准迁移、替换、交换、任务束 4 类移动的级联；当前不维护 tabu 表，也不做回迁禁忌过滤；小规模任务刷新 best 后立即用热启动 HybCec 做完整校准，大规模任务才延迟到 final calibration 兜底；大规模 `profitGain > bestTotalProfit * 0.005` 触发条件已删除。
+- `TaskAllocationCoordinator` 编排标准迁移、替换、交换和任务束四类移动。各规模场景都只在退出时对待校准的最优分配做一次完整校准，严格提分才采纳。规模门槛、中途即时校准和回迁禁忌表的历史见[已移除机制](Removed-Mechanisms.md)。
 - `TargetSatelliteRanker`：单阶段低成本候选目标星排序器，按固定 Top-K 返回目标星；卫星侧 `B_j` 通路已删除，排序只保留任务-卫星配对特征和任务侧条件项。
-- `DeltaFastRefiner`：基于上一轮锚点计划做有限候选插入和邻接交换；新增任务数、单轮变化比例和累计变化比例 eligibility guard 均已移除。新增任务数 cap 从 `3` 放宽到 `2147483647` 的 A/B 在 ID1/ID3/ID5 上未发现行为差异，删除后 ID1 固定基线仍不变；额外补充候选位置已删除以对齐 8D。
+- `DeltaFastRefiner`：基于当前已接受的工作排程做有限候选插入和邻接交换；新增任务数、单轮变化比例和累计变化比例 eligibility guard 均已移除。新增任务数 cap 从 `3` 放宽到 `2147483647` 的 A/B 在 ID1/ID3/ID5 上未发现行为差异，删除后 ID1 固定基线仍不变；额外补充候选位置已删除以对齐 8D。
 
 ## 适应度桥接
 
@@ -76,5 +76,5 @@ double[nPop][D] 连续种群
 ## 运行时开关
 
 - `hybcec.mixedTopRatio`：控制 `MIXED_SUBSET` update policy 中 top-fitness 个体占比。
-- `taskcoord.deltaFastRefine.enabled`：控制 delta fast refine 是否启用；关闭后受影响卫星回退到局部 HybCec 重算。
+- `taskcoord.deltaFastRefine.enabled` 控制 delta fast refine。关闭时，试探对受影响卫星按当前任务顺序直接解码评分。
 - `eval.tabuTenure` 已删除，不再是运行时配置项。

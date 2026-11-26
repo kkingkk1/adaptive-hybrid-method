@@ -10,6 +10,4 @@
 
 ## 固定 seed 表
 
-工作树已有的 `native200042` 和 `native410000` 表按原内容复制。根目录缺失的 `native290002` 和 `native270342` 表取自原项目的 `outputs/github-public-20261120/` 本地发布快照。两份文件逐字节匹配来源 Git 提交 `eded3396de26e3188173ac9d83252f40ad779e8f` 的对应文件。
-
-`EvaluationHybTest.runSeedLogIncludesSourceTableScenePerRunAndSeed` 有一处继承的测试差异。对于场景 `500-5-0-0-24` 的 `perRun=1`，`native410000` 表中的 seed 为 `1103879922877097674`，测试断言期望 `1103879922877097654`。
+工作树已有的 `native200042` 表按原内容复制。根目录缺失的 `native290002` 和 `native270342` 表取自原项目的 `outputs/github-public-20261120/` 本地发布快照。两份文件逐字节匹配来源 Git 提交 `eded3396de26e3188173ac9d83252f40ad779e8f` 的对应文件。

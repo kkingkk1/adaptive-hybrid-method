@@ -143,26 +143,22 @@ class DeltaFastRefinerTest {
       List<Task> current = fixture(seed);
       List<Task> base = new ArrayList<>(current.subList(0, current.size() - 1));
       List<Task> added = List.of(current.get(current.size() - 1));
-      boolean large = seed % 2 == 1;
-      List<Task> allTasks = new ArrayList<>(current);
-      if (large) {
-        for (int id = allTasks.size(); id < 4000; id++) {
-          allTasks.add(new Task(id + 10_000, 0, 0, 1, 1));
-        }
+      List<Task> previous = new ArrayList<>(base);
+      List<Integer> anchors = null;
+      if (seed % 4 >= 2) {
+        int anchor = base.size() / 4;
+        Task removed = new Task(999, 0, 0, 1, 1);
+        previous.add(anchor, removed);
+        anchors = List.of(anchor);
       }
-      int iteration = seed % 3 == 0 ? 2 : 8;
-      int positions = large ? (iteration < 5 ? 4 : 3)
-        : TuningConfig.getInt("coord.deltaFastRefineMaxCandidatePositions",
-          TuningDefaults.COORD_DELTA_FAST_REFINE_MAX_CANDIDATE_POSITIONS);
       RandomProvider.reset(44);
       SchedulingPlan baseline = PlanUtils.buildPlanByLimitedInsertion(
-        base, added, satellite, mode, positions, true);
-      ReferenceResult expected = originalAdjacentSearch(baseline, added, allTasks.size(), mode);
+        base, added, satellite, mode, 3, true, anchors);
+      ReferenceResult expected = originalAdjacentSearch(baseline, added, mode);
       long expectedNextRandom = RandomProvider.get().nextLong();
       Map<Integer, Integer> assignment = new HashMap<>();
       for (Task task : current) assignment.put(task.getId(), satellite.getId());
-      SatelliteState state = new SatelliteState(new double[base.size()], base, new SchedulingPlan(base));
-      DeltaFastRefiner refiner = new DeltaFastRefiner(allTasks, new DeltaFastRefiner.Context() {
+      DeltaFastRefiner refiner = new DeltaFastRefiner(new DeltaFastRefiner.Context() {
         public double computeFastRefineRepairScore(Task task, int satelliteId) {
           return task.getPriority();
         }
@@ -173,13 +169,13 @@ class DeltaFastRefinerTest {
       DeltaFastRefiner.resetAdjacentSwapStats();
       RandomProvider.reset(44);
       SchedulingPlan actual = refiner.refine(
-        satellite, base, current, assignment, mode, Map.of(satellite.getId(), state), iteration);
+        satellite, new SchedulingPlan(previous), current, assignment, mode);
+      DeltaFastRefiner.AdjacentSwapStats.Snapshot stats = DeltaFastRefiner.adjacentSwapStatsSnapshot();
+      assertEquals(expected.attempted, stats.attemptedPositions, "swap attempts: " + mode + "/" + seed);
       assertEquals(expectedNextRandom, RandomProvider.get().nextLong(), "RNG: " + mode + "/" + seed);
       assertEquals(expected.plan.getTaskSequence(), actual.getTaskSequence(), "sequence: " + mode + "/" + seed);
       assertEquals(expected.plan.getFitness(), actual.getFitness());
       assertScheduleEquals(expected.plan.getSchedule(), actual.getSchedule());
-      DeltaFastRefiner.AdjacentSwapStats.Snapshot stats = DeltaFastRefiner.adjacentSwapStatsSnapshot();
-      assertEquals(expected.attempted, stats.attemptedPositions);
       assertEquals(expected.accepted, stats.acceptedSwaps);
       assertEquals(expected.gain, stats.profitGain);
       acceptedTotal += stats.acceptedSwaps;
@@ -189,7 +185,7 @@ class DeltaFastRefinerTest {
 
   // Kept independently from the optimized replay loop: original copying path and set snapshots.
   private ReferenceResult originalAdjacentSearch(
-    SchedulingPlan baseline, List<Task> added, int allTaskCount, InsertionMode mode
+    SchedulingPlan baseline, List<Task> added, InsertionMode mode
   ) {
     List<Task> sequence = new ArrayList<>(baseline.getTaskSequence());
     int first = sequence.indexOf(added.get(0));
@@ -197,7 +193,7 @@ class DeltaFastRefinerTest {
     int forward = TuningConfig.getInt("coord.fastRefineSwapForwardRadius",
       TuningDefaults.COORD_FAST_REFINE_SWAP_FORWARD_RADIUS);
     int start = Math.max(0, first - radius);
-    int end = allTaskCount >= 4000 ? Math.min(sequence.size() - 1, first + forward) : sequence.size() - 1;
+    int end = Math.min(sequence.size() - 1, first + forward);
     Set<Integer> positions = new TreeSet<>();
     for (int pos = start; pos < end; pos++) if (pos > 0) positions.add(pos - 1);
     PlanUtils.ScheduleSnapshotResult snapshots =

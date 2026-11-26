@@ -14,8 +14,6 @@ import model.Task;
 import operator.insertion.InsertionMode;
 
 final class AssignmentDeltaEvaluator {
-  static final int MOVE_LAZY_EVAL_MIN_TASKS = 4000;
-
   interface Context {
     void syncSatelliteTaskViews(Map<Integer, Integer> assignmentSnapshot);
 
@@ -27,36 +25,25 @@ final class AssignmentDeltaEvaluator {
 
     List<Task> getOrderedTasksForSatellite(int satelliteId, Map<Integer, Integer> assignmentSnapshot);
 
-    SchedulingPlan scheduleSingleSatellite(
-      Satellite satellite,
-      List<Task> orderedTasks,
-      TaskAllocationCoordinator.HybCecConfig config,
-      boolean commitState,
-      boolean refreshAnchorOnFallback,
-      Map<Integer, SatelliteState> stateStore
-    ) throws Exception;
-
     void materializePlanSchedule(SchedulingPlan plan, Satellite satellite, InsertionMode mode);
-
-    int getCurrentIteration();
   }
 
   private final List<Task> allTasks;
   private final List<Satellite> satellites;
-  private final Map<Integer, SatelliteState> satelliteStates;
+  private final boolean pruningEnabled;
   private final DeltaFastRefiner deltaFastRefiner;
   private final Context context;
 
   AssignmentDeltaEvaluator(
     List<Task> allTasks,
     List<Satellite> satellites,
-    Map<Integer, SatelliteState> satelliteStates,
+    boolean pruningEnabled,
     DeltaFastRefiner deltaFastRefiner,
     Context context
   ) {
     this.allTasks = allTasks;
     this.satellites = satellites;
-    this.satelliteStates = satelliteStates;
+    this.pruningEnabled = pruningEnabled;
     this.deltaFastRefiner = deltaFastRefiner;
     this.context = context;
   }
@@ -69,7 +56,7 @@ final class AssignmentDeltaEvaluator {
     TaskAllocationCoordinator.HybCecConfig config
   ) throws Exception {
     Map<Integer, SchedulingPlan> recomputedAffectedPlans = evaluateAffectedSatellites(
-      baseAssignment,
+      basePlans,
       trialAssignment,
       affectedSatelliteIds,
       config
@@ -86,7 +73,6 @@ final class AssignmentDeltaEvaluator {
     TaskAllocationCoordinator.HybCecConfig config
   ) throws Exception {
     Map<Integer, SchedulingPlan> recomputedAffectedPlans = evaluateAffectedSatellitesLazy(
-      baseAssignment,
       trialAssignment,
       affectedSatelliteIds,
       targetSatelliteId,
@@ -115,10 +101,10 @@ final class AssignmentDeltaEvaluator {
     Map<Integer, Integer> trialAssignment = AssignmentOverlayMap.over(baseAssignment)
       .withAssigned(task.getId(), targetSatelliteId);
 
-    if (sourceSatelliteId != null && allTasks.size() >= MOVE_LAZY_EVAL_MIN_TASKS) {
+    if (pruningEnabled && sourceSatelliteId != null) {
       Set<Integer> targetOnly = Collections.singleton(targetSatelliteId);
       Map<Integer, SchedulingPlan> targetRecomputed = evaluateAffectedSatellites(
-        baseAssignment,
+        basePlans,
         trialAssignment,
         targetOnly,
         config
@@ -133,7 +119,7 @@ final class AssignmentDeltaEvaluator {
       }
       Set<Integer> sourceOnly = Collections.singleton(sourceSatelliteId);
       Map<Integer, SchedulingPlan> sourceRecomputed = evaluateAffectedSatellites(
-        baseAssignment,
+        basePlans,
         trialAssignment,
         sourceOnly,
         config
@@ -169,7 +155,7 @@ final class AssignmentDeltaEvaluator {
   }
 
   Map<Integer, SchedulingPlan> evaluateAffectedSatellites(
-    Map<Integer, Integer> baseAssignmentSnapshot,
+    Map<Integer, SchedulingPlan> basePlans,
     Map<Integer, Integer> assignmentSnapshot,
     Set<Integer> affectedSatelliteIds,
     TaskAllocationCoordinator.HybCecConfig config
@@ -180,68 +166,42 @@ final class AssignmentDeltaEvaluator {
       if (!affectedSatelliteIds.contains(sat.getId())) {
         continue;
       }
-      List<Task> previousOrderedTasks = context.getOrderedTasksForSatellite(sat.getId(), baseAssignmentSnapshot);
       List<Task> orderedTasks = context.getOrderedTasksForSatellite(sat.getId(), assignmentSnapshot);
       SchedulingPlan plan = deltaFastRefiner.refine(
         sat,
-        previousOrderedTasks,
+        basePlans.get(sat.getId()),
         orderedTasks,
         assignmentSnapshot,
-        config.insertionMode,
-        satelliteStates,
-        context.getCurrentIteration()
+        config.insertionMode
       );
-      if (plan == null) {
-        plan = context.scheduleSingleSatellite(sat, orderedTasks, config, false, false, satelliteStates);
-      }
       recomputedPlans.put(sat.getId(), plan);
     }
     return materializePlans(recomputedPlans, affectedSatelliteIds, config.insertionMode);
   }
 
   Map<Integer, SchedulingPlan> evaluateAffectedSatellitesLazy(
-    Map<Integer, Integer> baseAssignmentSnapshot,
     Map<Integer, Integer> assignmentSnapshot,
     Set<Integer> affectedSatelliteIds,
     int targetSatelliteId,
     Map<Integer, SchedulingPlan> basePlans,
     TaskAllocationCoordinator.HybCecConfig config
   ) throws Exception {
-    if (allTasks.size() < MOVE_LAZY_EVAL_MIN_TASKS || affectedSatelliteIds.size() <= 1) {
-      return evaluateAffectedSatellites(baseAssignmentSnapshot, assignmentSnapshot, affectedSatelliteIds, config);
+    if (!pruningEnabled || affectedSatelliteIds.size() <= 1) {
+      return evaluateAffectedSatellites(basePlans, assignmentSnapshot, affectedSatelliteIds, config);
     }
     context.syncSatelliteTaskViews(assignmentSnapshot);
-    Map<Integer, SchedulingPlan> recomputedPlans = new HashMap<>();
-    for (Satellite sat : satellites) {
-      if (sat.getId() != targetSatelliteId) {
-        continue;
-      }
-      List<Task> previousOrderedTasks = context.getOrderedTasksForSatellite(sat.getId(), baseAssignmentSnapshot);
-      List<Task> orderedTasks = context.getOrderedTasksForSatellite(sat.getId(), assignmentSnapshot);
-      SchedulingPlan plan = deltaFastRefiner.refine(
-        sat,
-        previousOrderedTasks,
+    Satellite targetSatellite = getSatelliteById(targetSatelliteId);
+    SchedulingPlan materializedTargetPlan = null;
+    if (targetSatellite != null) {
+      List<Task> orderedTasks = context.getOrderedTasksForSatellite(targetSatelliteId, assignmentSnapshot);
+      SchedulingPlan targetPlan = deltaFastRefiner.refine(
+        targetSatellite,
+        basePlans.get(targetSatelliteId),
         orderedTasks,
         assignmentSnapshot,
-        config.insertionMode,
-        satelliteStates,
-        context.getCurrentIteration()
+        config.insertionMode
       );
-      if (plan == null) {
-        plan = context.scheduleSingleSatellite(sat, orderedTasks, config, false, false, satelliteStates);
-      }
-      recomputedPlans.put(sat.getId(), plan);
-      break;
-    }
-
-    SchedulingPlan targetPlan = recomputedPlans.get(targetSatelliteId);
-    SchedulingPlan materializedTargetPlan = null;
-    if (targetPlan != null) {
-      materializedTargetPlan = targetPlan.copy();
-      Satellite targetSat = getSatelliteById(targetSatelliteId);
-      if (targetSat != null) {
-        context.materializePlanSchedule(materializedTargetPlan, targetSat, config.insertionMode);
-      }
+      materializedTargetPlan = materializePlan(targetPlan, targetSatellite, config.insertionMode);
     }
     double targetDelta = getPlanProfit(materializedTargetPlan)
       - getPlanProfit(basePlans.get(targetSatelliteId));
@@ -253,24 +213,19 @@ final class AssignmentDeltaEvaluator {
 
     Set<Integer> remainingIds = new HashSet<>(affectedSatelliteIds);
     remainingIds.remove(targetSatelliteId);
+    Map<Integer, SchedulingPlan> recomputedPlans = new HashMap<>();
     for (Satellite sat : satellites) {
       if (!remainingIds.contains(sat.getId())) {
         continue;
       }
-      List<Task> previousOrderedTasks = context.getOrderedTasksForSatellite(sat.getId(), baseAssignmentSnapshot);
       List<Task> orderedTasks = context.getOrderedTasksForSatellite(sat.getId(), assignmentSnapshot);
       SchedulingPlan plan = deltaFastRefiner.refine(
         sat,
-        previousOrderedTasks,
+        basePlans.get(sat.getId()),
         orderedTasks,
         assignmentSnapshot,
-        config.insertionMode,
-        satelliteStates,
-        context.getCurrentIteration()
+        config.insertionMode
       );
-      if (plan == null) {
-        plan = context.scheduleSingleSatellite(sat, orderedTasks, config, false, false, satelliteStates);
-      }
       recomputedPlans.put(sat.getId(), plan);
     }
     Map<Integer, SchedulingPlan> materializedPlans = materializePlans(

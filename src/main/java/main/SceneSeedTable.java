@@ -19,15 +19,13 @@ final class SceneSeedTable {
     static final String NATIVE_290002_SOURCE = "native290002";
     static final String NATIVE_270342_SOURCE = "native270342";
     static final String NATIVE_200042_SOURCE = "native200042";
-    static final String NATIVE_410000_SOURCE = "native410000";
     static final String DEFAULT_TABLE_SOURCE = NATIVE_290002_SOURCE;
     static final int FIRST_SEED_ID = 10;
     static final int SEED_COUNT = 20;
     private static final Map<String, String> DEFAULT_TABLE_PATHS = Map.of(
         NATIVE_290002_SOURCE, "scene-seeds-native290002.properties",
         NATIVE_270342_SOURCE, "scene-seeds-native270342.properties",
-        NATIVE_200042_SOURCE, "scene-seeds-native200042.properties",
-        NATIVE_410000_SOURCE, "scene-seeds-native410000.properties"
+        NATIVE_200042_SOURCE, "scene-seeds-native200042.properties"
     );
     private static volatile LoadedTable cachedTable;
 

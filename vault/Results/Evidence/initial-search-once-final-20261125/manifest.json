@@ -1,0 +1,148 @@
+{
+  "id": "initial-search-once-final-20261125",
+  "git_head": "4cb391b6f8edef97b547f35165067f49eb56fb21",
+  "comparison": "Same runtime classpath plus reconstructed two-search coordinator overlay. Replay only the unified early-stop diff on the previous source snapshot.",
+  "config": [
+    2,
+    9,
+    0,
+    0,
+    0,
+    2
+  ],
+  "seed_source": "native290002",
+  "seed_file": {
+    "path": "outputs/initial-search-once-final-20261125/runtime/scene-seeds-native290002.properties",
+    "sha256": "3cbbdd92cdeb2646ca7fa52a6d51e0ba472fcd74576e4f1416b23d7cf559d1d6"
+  },
+  "preflight": {
+    "nominal_budget_match": true,
+    "actual_seed_match": true,
+    "per_run": [
+      0,
+      2
+    ],
+    "manual_match": true
+  },
+  "before_sources": [
+    {
+      "path": "outputs/initial-search-once-final-20261125/before-src/TaskAllocationCoordinator.java",
+      "sha256": "34f46ae3ccd1c7d94c33cbfe4db8b3c858c5342131abb7bb8b8296b72ba7c391"
+    },
+    {
+      "path": "outputs/initial-search-once-final-20261125/before-src/TuningDefaults.java",
+      "sha256": "949de425e9b425376cbb0c5775dd3fc0a964357dc9400117ce4e863b1038f096"
+    }
+  ],
+  "before_class": {
+    "path": "outputs/initial-search-once-final-20261125/before-classes/main/TaskAllocationCoordinator.class",
+    "sha256": "6aaf7be8036b35d6a5b5bed09f58089c8d63c5fc4ecf9cf268f90ef0b29af9fc"
+  },
+  "after_class": {
+    "path": "outputs/initial-search-once-final-20261125/runtime/classes/main/TaskAllocationCoordinator.class",
+    "sha256": "31e90621e13f2fc403ddc8205d6ff736a2333684288f3e33e982efcbb1537bb8"
+  },
+  "after_source": {
+    "path": "src/main/java/main/TaskAllocationCoordinator.java",
+    "sha256": "92c78898274c49f0c64841db6f8e9416184369bf7018cf730159f6fcf8975667"
+  },
+  "data": {
+    "path": "vault/Results/Evidence/initial-search-once-final-20261125/data.csv",
+    "sha256": "7994d7f91374eebb64d09e3af9938e65e47621f0ea67d8c53e88dbc276bc9a3e"
+  },
+  "runs": [
+    {
+      "per_run": 0,
+      "before": [
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r0.before.json",
+          "sha256": "4fe5c82d23035267b0cede2be93a18f5b8a5ab5bc37e359ed22f0126e260e38c"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r0.before.log",
+          "sha256": "dcd06c77cc801659045831ebee142167cc7270e7081fed25f075396bdc9b440c"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r0.before.properties",
+          "sha256": "e395fc65a52b3cc9adf60a65544985b69dc0d13cd6a04f8c0c7c093d10ae9c22"
+        }
+      ],
+      "after": [
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r0.after.json",
+          "sha256": "98b5bbbbb4fbc320b4ef955ba2798143d89b232b8cec645dadf3ebf78fb9ad1c"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r0.after.log",
+          "sha256": "947a08d565b934f8d6757eb7ce57dd03a3f121ec1abb8fd383e2a2d0a8179a40"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r0.after.properties",
+          "sha256": "a29039b2436a929d125f464b414c199a5e8731eb2d94f200531eab1f0052f27f"
+        }
+      ]
+    },
+    {
+      "per_run": 1,
+      "before": [
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r1.before.json",
+          "sha256": "ab097cbd5a7aa12c44bfc8303adc548caf1feb5a4c3e4196789729b665b16e1f"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r1.before.log",
+          "sha256": "397e390cf49b77a3d2d4fb646cf866b798b0dd19100c932c1e72ebd4f037643b"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r1.before.properties",
+          "sha256": "a4d35358bf125fc9723d5345869efd4ad32b3c200ca3066891bf9c94cc9b6836"
+        }
+      ],
+      "after": [
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r1.after.json",
+          "sha256": "7a877df89f918d065be8bc66aa4faa7e30d2dbdc214a00f0de133c166892e158"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r1.after.log",
+          "sha256": "d72eced2a1fad5de749cff761854e34214a206999fbdc6dfaa282f84f76c80d3"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r1.after.properties",
+          "sha256": "bbf0786fb367815d5a2906a528b6ce93faf8ad2e2afcc64b982ffa11a8e28a9f"
+        }
+      ]
+    },
+    {
+      "per_run": 2,
+      "before": [
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r2.before.json",
+          "sha256": "522eb9990c60fb14d3df355039cd5319d17ac7982916c6546a34bfae2a7f1d3d"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r2.before.log",
+          "sha256": "92176f9e06a82a8034909d989fad9be906e2ae0e2d88d411bf119f800f993493"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r2.before.properties",
+          "sha256": "4377fc14eb37bc192fd3530a3000f1affa125aa6ce0c3c601cd9484ff26d839f"
+        }
+      ],
+      "after": [
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r2.after.json",
+          "sha256": "2e82bb9d8344025b9288bf63171a8bfb91e5a08cbecda718023970b967571d12"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r2.after.log",
+          "sha256": "4013b714c3b94cc88670bc185a77eeb33d29abc1209fcd972d697103d09d0354"
+        },
+        {
+          "path": "outputs/initial-search-once-final-20261125/500-5-0-0-24.r2.after.properties",
+          "sha256": "89b467a7e425306ea1da83fee0db39cb20f1886157ecefbab558dcdb3f725c51"
+        }
+      ]
+    }
+  ]
+}

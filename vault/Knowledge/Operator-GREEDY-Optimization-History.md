@@ -2,7 +2,7 @@
 type: knowledge
 title: Operator GREEDY 优化历史
 project: 6d-dynamic-version-mfea
-updated: 2026-07-01
+updated: 2026-11-25
 ---
 
 # Operator GREEDY 优化历史
@@ -14,6 +14,7 @@ updated: 2026-07-01
 
 - `GreedyInsertion` 默认是逐窗“第一个可行点”实现。
 - 窗口偏好路径会先做窗口排序，再逐窗尝试可行起点。
+- 观测起止姿态均在第二条至倒数第二条之间。ID3 的小数秒姿态位于窗口两端，复跑短时观测从 54 降至 0。 [ID3 配对复跑证据](../Results/Evidence/id3-greedy-interior-attitudes/evidence.md)
 - 继续优化时优先看 `findFirstFeasibleInsertion()` 的窗口内起点剪枝、边界过滤和 `ScheduledTask` 分配。
 - `MAX_REMAINING_CAPACITY` 更偏窗口级选择，不适合作为主要优化方向。
 

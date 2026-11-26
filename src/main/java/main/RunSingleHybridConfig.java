@@ -5,13 +5,11 @@ import common.EliteConfigArchive;
 import common.TuningConfig;
 import common.TuningDefaults;
 import model.Satellite;
-import model.SchedulingPlan;
 import model.Task;
 import operator.insertion.InsertionMode;
 import utils.AssignTaskOperator;
 import utils.DataLoader;
 import utils.Initialize;
-import utils.PlanUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,10 +18,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.LongSummaryStatistics;
 import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 public class RunSingleHybridConfig {
 
@@ -43,9 +43,9 @@ public class RunSingleHybridConfig {
     private static final int DEFAULT_NUM_TASKS = 500;
     private static final int DEFAULT_NUM_SATELLITES = 5;
     private static final int DEFAULT_N_RUN = 1;
+    private static final String FINAL_PROFIT_BASIS = "scheduledTaskPrioritySum";
     private static final Path DEFAULT_BASELINE_FILE =
         Paths.get("outputs", "run-single-baseline.properties");
-    private static final int SMALL_TASK_THRESHOLD = 500;
     private static final boolean DEFAULT_ENABLE_DELTA_FAST_REFINE = true;
     private static final boolean DEFAULT_ENABLE_LOCAL_REFINE_HOT_START_BUDGET = true;
     /** Manual direct-run seed-table row for VSCode runs; valid values are 0..19. */
@@ -58,8 +58,6 @@ public class RunSingleHybridConfig {
     private static final double DEBUG_POPULATION_FACTOR = 2.5;
     /** Current 6D baseline vector; the latest ID1 benchmark anchor has best ratio 99.600145%. */
     private static final int[] DEFAULT_CONFIG = {2, 0, 0, 0, 4, 2};
-    private static final int SMALL_TASK_ASSIGNMENT_STRATEGY = 7;
-    private static final int LARGE_TASK_ASSIGNMENT_STRATEGY = 8;
     private static final String DEFAULT_DATA_DIR =
         ScenePathResolver.defaultSceneDir("500-5-0-0-24");
         
@@ -78,7 +76,6 @@ public class RunSingleHybridConfig {
         private final Integer nPopOverride;
         private final Integer maxFesOverride;
         private final Double populationFactorOverride;
-        private final int assignmentStrategy;
 
         private RunArguments(
             boolean enableDeltaFastRefine,
@@ -90,8 +87,7 @@ public class RunSingleHybridConfig {
             int nRun,
             Integer nPopOverride,
             Integer maxFesOverride,
-            Double populationFactorOverride,
-            int assignmentStrategy) {
+            Double populationFactorOverride) {
             this.enableDeltaFastRefine = enableDeltaFastRefine;
             this.enableLocalRefineHotStartBudget = enableLocalRefineHotStartBudget;
             this.dataDir = dataDir;
@@ -102,7 +98,6 @@ public class RunSingleHybridConfig {
             this.nPopOverride = nPopOverride;
             this.maxFesOverride = maxFesOverride;
             this.populationFactorOverride = populationFactorOverride;
-            this.assignmentStrategy = assignmentStrategy;
         }
     }
 
@@ -132,18 +127,10 @@ public class RunSingleHybridConfig {
         }
     }
 
-    private static final class ProfitSummary {
-        private final double optimizedProfit;
-
-        private ProfitSummary(double optimizedProfit) {
-            this.optimizedProfit = optimizedProfit;
-        }
-    }
-
     private static final class RunSummary {
         private final String metricLabel;
         private final double primaryProfit;
-        private final double bestProfit;
+        private final long bestProfit;
         private final double profitRatio;
         private final long elapsedMillis;
         private final int totalTaskCount;
@@ -151,18 +138,20 @@ public class RunSingleHybridConfig {
         private final int totalPossibleFitness;
         private final int nPop;
         private final int maxFes;
+        private final String runSeeds;
 
         private RunSummary(
             String metricLabel,
             double primaryProfit,
-            double bestProfit,
+            long bestProfit,
             double profitRatio,
             long elapsedMillis,
             int totalTaskCount,
             int assignedTaskCount,
             int totalPossibleFitness,
             int nPop,
-            int maxFes) {
+            int maxFes,
+            String runSeeds) {
             this.metricLabel = metricLabel;
             this.primaryProfit = primaryProfit;
             this.bestProfit = bestProfit;
@@ -173,6 +162,7 @@ public class RunSingleHybridConfig {
             this.totalPossibleFitness = totalPossibleFitness;
             this.nPop = nPop;
             this.maxFes = maxFes;
+            this.runSeeds = runSeeds;
         }
     }
 
@@ -212,8 +202,6 @@ public class RunSingleHybridConfig {
         Integer nPopOverride = args.length > 7 ? parseOptionalIntegerArg(args[7]) : null;
         Integer maxFesOverride = args.length > 8 ? parseOptionalIntegerArg(args[8]) : null;
         Double populationFactorOverride = args.length > 9 ? parseOptionalDoubleArg(args[9]) : null;
-        int computedDefaultAssignmentStrategy = defaultAssignmentStrategy(numTasks);
-        int assignmentStrategy = computedDefaultAssignmentStrategy;
         validateArgs(
             numTasks,
             numSatellites,
@@ -233,15 +221,8 @@ public class RunSingleHybridConfig {
             nRun,
             nPopOverride,
             maxFesOverride,
-            populationFactorOverride,
-            assignmentStrategy
+            populationFactorOverride
         );
-    }
-
-    private static int defaultAssignmentStrategy(int numTasks) {
-        return numTasks <= SMALL_TASK_THRESHOLD
-            ? SMALL_TASK_ASSIGNMENT_STRATEGY
-            : LARGE_TASK_ASSIGNMENT_STRATEGY;
     }
 
     private static boolean parseBooleanSwitch(String rawValue, String label) {
@@ -343,7 +324,7 @@ public class RunSingleHybridConfig {
         System.out.println("  --log-interval=N  Print generation logs every N generations (default: 1)");
         System.out.println("  --warmup-runs=N  Run N short warmup evaluations before measured timing (default: 0)");
         System.out.println("  -Devaluation.perRunStart=N  Select fixed scene seed table index N (default: 0; valid: 0..19)");
-        System.out.println("  -Devaluation.seedTable.source=native290002|native270342|native200042|native410000  Select built-in scene seed table (default: native290002)");
+        System.out.println("  -Devaluation.seedTable.source=native290002|native270342|native200042  Select built-in scene seed table (default: native290002)");
         System.out.println("  -Devaluation.seedTable.path=<path>  Override the selected scene seed table path");
         System.out.println("  -Devaluation.runSeedLog=true|false  Print fixed seed source/table and run metadata (default: true for direct runs)");
         System.out.println("VSCode direct run: edit DEFAULT_ENABLE_DELTA_FAST_REFINE / DEFAULT_ENABLE_LOCAL_REFINE_HOT_START_BUDGET / MANUAL_PER_RUN_START / MANUAL_SEED_TABLE_SOURCE / MANUAL_RUN_SEED_LOG in source, then run without args.");
@@ -507,33 +488,10 @@ public class RunSingleHybridConfig {
             arguments.dataDir,
             arguments.numTasks,
             arguments.numSatellites,
-            arguments.assignmentStrategy,
+            Initialize.DEFAULT_STRATEGY_INDEX,
             evaluationExecutor
         );
         DeltaFastRefiner.resetAdjacentSwapStats();
-    }
-
-    private static double evaluatePlansWithInsertionMode(
-        List<Satellite> satellites,
-        java.util.Map<Integer, SchedulingPlan> plans,
-        InsertionMode insertionMode) {
-        double totalProfit = 0.0;
-        for (Satellite satellite : satellites) {
-            SchedulingPlan plan = plans.get(satellite.getId());
-            if (plan == null) {
-                continue;
-            }
-            totalProfit += PlanUtils.evaluatePlan(plan.copy(), satellite, insertionMode);
-        }
-        return totalProfit;
-    }
-
-    private static ProfitSummary buildProfitSummary(
-        List<Satellite> allSatellites,
-        java.util.Map<Integer, SchedulingPlan> optimizedPlans,
-        InsertionMode insertionMode) {
-        double optimizedProfit = evaluatePlansWithInsertionMode(allSatellites, optimizedPlans, insertionMode);
-        return new ProfitSummary(optimizedProfit);
     }
 
     private static double calculatePercentage(double numerator, double denominator) {
@@ -564,22 +522,25 @@ public class RunSingleHybridConfig {
         int maxFes,
         String metricLabel,
         double metricValue,
-        double bestProfit,
+        long bestProfit,
         double profitRatio,
         long elapsedMillis,
         int totalTaskCount,
         int assignedTaskCount,
-        int totalPossibleFitness) {
+        int totalPossibleFitness,
+        String runSeeds) {
         Properties properties = new Properties();
         properties.setProperty("dataDir", dataDir);
         properties.setProperty("numTasks", String.valueOf(numTasks));
         properties.setProperty("numSatellites", String.valueOf(numSatellites));
         properties.setProperty("configCsv", configToCsv(config));
         properties.setProperty("nRun", String.valueOf(nRun));
+        properties.setProperty("runSeeds", runSeeds);
         properties.setProperty("nPop", String.valueOf(nPop));
         properties.setProperty("maxFes", String.valueOf(maxFes));
+        properties.setProperty("profitBasis", FINAL_PROFIT_BASIS);
         properties.setProperty("metricLabel", metricLabel);
-        properties.setProperty("metricValue", String.valueOf(metricValue));
+        properties.setProperty("metricValue", nRun == 1 ? Long.toString(bestProfit) : Double.toString(metricValue));
         properties.setProperty("bestProfit", String.valueOf(bestProfit));
         properties.setProperty("profitRatio", String.valueOf(profitRatio));
         properties.setProperty("elapsedMillis", String.valueOf(elapsedMillis));
@@ -598,12 +559,15 @@ public class RunSingleHybridConfig {
         int[] config,
         int nRun,
         int nPop,
-        int maxFes) {
-        return dataDir.equals(properties.getProperty("dataDir"))
+        int maxFes,
+        String runSeeds) {
+        return FINAL_PROFIT_BASIS.equals(properties.getProperty("profitBasis"))
+            && dataDir.equals(properties.getProperty("dataDir"))
             && String.valueOf(numTasks).equals(properties.getProperty("numTasks"))
             && String.valueOf(numSatellites).equals(properties.getProperty("numSatellites"))
             && configToCsv(config).equals(properties.getProperty("configCsv"))
             && String.valueOf(nRun).equals(properties.getProperty("nRun"))
+            && runSeeds.equals(properties.getProperty("runSeeds"))
             && String.valueOf(nPop).equals(properties.getProperty("nPop"))
             && String.valueOf(maxFes).equals(properties.getProperty("maxFes"));
     }
@@ -611,44 +575,30 @@ public class RunSingleHybridConfig {
     private static RunSummary buildRunSummary(
         RunArguments arguments,
         EvaluationHyb.EvaluationResult result,
-        List<Satellite> allSatellites,
-        InsertionMode insertionMode,
         int assignedTaskCount,
         int totalPossibleFitness,
         int nPop,
         int maxFes,
         long elapsedMillis) {
-        if (arguments.nRun > 1) {
-            return new RunSummary(
-                "meanProfit",
-                result.meanProfit,
-                result.bestRunProfit,
-                calculatePercentage(result.meanProfit, totalPossibleFitness),
-                elapsedMillis,
-                arguments.numTasks,
-                assignedTaskCount,
-                totalPossibleFitness,
-                nPop,
-                maxFes
-            );
-        }
-
-        ProfitSummary profitSummary = buildProfitSummary(
-            allSatellites,
-            result.bestPlansBySatellite,
-            insertionMode
-        );
+        LongSummaryStatistics profits = result.runMetrics.stream()
+            .mapToLong(metrics -> metrics.scheduledProfit)
+            .summaryStatistics();
+        double meanProfit = profits.getAverage();
+        String runSeeds = result.runMetrics.stream()
+            .map(metrics -> Long.toString(metrics.runSeed))
+            .collect(Collectors.joining(","));
         return new RunSummary(
-            "optimizedProfit",
-            profitSummary.optimizedProfit,
-            profitSummary.optimizedProfit,
-            calculatePercentage(profitSummary.optimizedProfit, totalPossibleFitness),
+            arguments.nRun == 1 ? "optimizedProfit" : "meanProfit",
+            meanProfit,
+            profits.getMax(),
+            calculatePercentage(meanProfit, totalPossibleFitness),
             elapsedMillis,
             arguments.numTasks,
             assignedTaskCount,
             totalPossibleFitness,
             nPop,
-            maxFes
+            maxFes,
+            runSeeds
         );
     }
 
@@ -678,7 +628,9 @@ public class RunSingleHybridConfig {
             arguments.config,
             arguments.nRun,
             runSummary.nPop,
-            runSummary.maxFes)) {
+            runSummary.maxFes,
+            runSummary.runSeeds)) {
+            System.out.println("[Baseline] Skipping comparison: run context or seeds differ or are missing.");
             return;
         }
 
@@ -721,7 +673,8 @@ public class RunSingleHybridConfig {
             runSummary.elapsedMillis,
             runSummary.totalTaskCount,
             runSummary.assignedTaskCount,
-            runSummary.totalPossibleFitness
+            runSummary.totalPossibleFitness,
+            runSummary.runSeeds
         );
         try (OutputStream outputStream = Files.newOutputStream(baselineFile)) {
             properties.store(outputStream, "RunSingleHybridConfig performance baseline");
@@ -731,6 +684,12 @@ public class RunSingleHybridConfig {
 
     private static void printCompactSummary(RunArguments arguments, RunSummary runSummary) {
         System.out.println("Hybrid config: " + configToCsv(arguments.config));
+        if (arguments.nRun == 1) {
+            System.out.println("Optimized profit: " + runSummary.bestProfit);
+        } else {
+            System.out.println("Mean optimized profit: " + runSummary.primaryProfit);
+            System.out.println("Best optimized profit: " + runSummary.bestProfit);
+        }
         System.out.printf("Optimized profit ratio: %.2f%%%n", runSummary.profitRatio);
         System.out.printf("Elapsed: %.2f s%n", runSummary.elapsedMillis / 1000.0);
     }
@@ -798,9 +757,8 @@ public class RunSingleHybridConfig {
             List<Task> allTasks = dataSet.taskList;
             List<Satellite> allSatellites = dataSet.satelliteList;
 
-            List<List<Integer>> initialAssignment = arguments.assignmentStrategy >= 0
-                ? Initialize.initializeWithStrategy(allTasks, allSatellites, arguments.assignmentStrategy)
-                : Initialize.initialize(allTasks, allSatellites);
+            List<List<Integer>> initialAssignment = Initialize.initializeWithStrategy(
+                allTasks, allSatellites, Initialize.DEFAULT_STRATEGY_INDEX);
             AssignTaskOperator.assignTaskToSatellites(initialAssignment, allTasks, allSatellites);
             InsertionMode insertionMode = resolveInsertionMode();
             int assignedTaskCount = countAssignedTasks(allSatellites);
@@ -856,8 +814,6 @@ public class RunSingleHybridConfig {
             RunSummary runSummary = buildRunSummary(
                 arguments,
                 result,
-                allSatellites,
-                insertionMode,
                 assignedTaskCount,
                 totalPossibleFitness,
                 nPop,

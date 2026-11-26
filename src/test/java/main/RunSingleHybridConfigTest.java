@@ -75,9 +75,9 @@ class RunSingleHybridConfigTest {
       RunSingleHybridConfig.applyManualSeedTableSourceIfUnset();
       assertEquals(expected, System.getProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY));
 
-      System.setProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY, SceneSeedTable.NATIVE_410000_SOURCE);
+      System.setProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY, SceneSeedTable.NATIVE_200042_SOURCE);
       RunSingleHybridConfig.applyManualSeedTableSourceIfUnset();
-      assertEquals(SceneSeedTable.NATIVE_410000_SOURCE,
+      assertEquals(SceneSeedTable.NATIVE_200042_SOURCE,
         System.getProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY));
     } finally {
       if (previous == null) {
@@ -164,8 +164,9 @@ class RunSingleHybridConfigTest {
   }
 
   @Test
-  void baselineContextMatchesReturnsTrueForSameScenarioAndConfig() {
+  void baselineContextRequiresMatchingScenarioConfigProfitBasisAndSeeds() {
     int[] config = {4, 1, 0, 0, 0, 0};
+    String seed = "1138252824073984";
     Properties properties = RunSingleHybridConfig.createBaselineProperties(
       "sceneA",
       500,
@@ -176,14 +177,18 @@ class RunSingleHybridConfigTest {
       250,
       "optimizedProfit",
       123.0,
-      123.0,
+      123L,
       45.6,
       789L,
       500,
       320,
-      999
+      999,
+      seed
     );
 
+    assertEquals("123", properties.getProperty("metricValue"));
+    assertEquals("123", properties.getProperty("bestProfit"));
+    assertEquals(seed, properties.getProperty("runSeeds"));
     assertTrue(RunSingleHybridConfig.baselineContextMatches(
       properties,
       "sceneA",
@@ -192,39 +197,53 @@ class RunSingleHybridConfigTest {
       config,
       1,
       25,
-      250
+      250,
+      seed
     ));
+    assertFalse(RunSingleHybridConfig.baselineContextMatches(
+      properties, "sceneA", 500, 5, config, 1, 25, 250, "1138252824073985"
+    ));
+    properties.remove("runSeeds");
+    assertFalse(RunSingleHybridConfig.baselineContextMatches(properties, "sceneA", 500, 5, config, 1, 25, 250, seed));
+    properties.setProperty("runSeeds", seed);
+    properties.remove("profitBasis");
+    assertFalse(RunSingleHybridConfig.baselineContextMatches(properties, "sceneA", 500, 5, config, 1, 25, 250, seed));
   }
 
   @Test
-  void baselineContextMatchesReturnsFalseWhenConfigDiffers() {
+  void baselineContextRejectsDifferentConfigOrSeedOrder() {
+    int[] config = {4, 1, 0, 0, 0, 0};
     Properties properties = RunSingleHybridConfig.createBaselineProperties(
       "sceneA",
       500,
       5,
-      new int[] {4, 1, 0, 0, 0, 0},
-      1,
+      config,
+      2,
       25,
       250,
-      "optimizedProfit",
+      "meanProfit",
       123.0,
-      123.0,
+      123L,
       45.6,
       789L,
       500,
       320,
-      999
+      999,
+      "42,43"
     );
 
+    assertTrue(RunSingleHybridConfig.baselineContextMatches(properties, "sceneA", 500, 5, config, 2, 25, 250, "42,43"));
+    assertFalse(RunSingleHybridConfig.baselineContextMatches(properties, "sceneA", 500, 5, config, 2, 25, 250, "43,42"));
     assertFalse(RunSingleHybridConfig.baselineContextMatches(
       properties,
       "sceneA",
       500,
       5,
       new int[] {4, 1, 0, 1, 0, 0},
-      1,
+      2,
       25,
-      250
+      250,
+      "42,43"
     ));
     assertNotEquals(
       properties.getProperty("configCsv"),

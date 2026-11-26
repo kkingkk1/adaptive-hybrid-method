@@ -71,15 +71,6 @@ class SceneSeedTableTest {
   }
 
   @Test
-  void native410000SourceSelectsTheNative410000Table() {
-    System.setProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY, SceneSeedTable.NATIVE_410000_SOURCE);
-    assertEquals(1103879922877097658L,
-        SceneSeedTable.resolve("500-5-0-0-24", 0));
-    assertEquals(1103879922877097660L,
-        SceneSeedTable.resolve("500-5-0-0-24", 4));
-  }
-
-  @Test
     void native270342SourceUsesTheRequestedNative290002SeedOrder() {
         System.setProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY, SceneSeedTable.NATIVE_270342_SOURCE);
         assertEquals(1146972547739810L,
@@ -113,10 +104,6 @@ class SceneSeedTableTest {
     void reportsTheSelectedBuiltInSourceAndTableName() {
     assertEquals(SceneSeedTable.NATIVE_290002_SOURCE, SceneSeedTable.selectedSource());
     assertEquals("scene-seeds-native290002.properties", SceneSeedTable.selectedTableName());
-
-    System.setProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY, SceneSeedTable.NATIVE_410000_SOURCE);
-    assertEquals(SceneSeedTable.NATIVE_410000_SOURCE, SceneSeedTable.selectedSource());
-    assertEquals("scene-seeds-native410000.properties", SceneSeedTable.selectedTableName());
 
         System.setProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY, SceneSeedTable.NATIVE_270342_SOURCE);
         assertEquals(SceneSeedTable.NATIVE_270342_SOURCE, SceneSeedTable.selectedSource());

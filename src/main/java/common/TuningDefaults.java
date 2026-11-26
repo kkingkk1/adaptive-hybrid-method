@@ -32,10 +32,9 @@ public final class TuningDefaults {
     // =====================================================
 
     public static final int COORD_REASSIGN_STAGNATION_THRESHOLD = 1;
-    public static final int COORD_ZERO_MIGRATION_EARLY_STOP_THRESHOLD = 5;
-    public static final int COORD_MAX_SECOND_CHANCES = 2;
     public static final double COORD_REASSIGN_MIGRATION_RATIO = 0.20;
     public static final int COORD_REASSIGN_MIGRATION_MAX_CAP = 12;
+    public static final boolean COORD_REASSIGNMENT_PRUNING_ENABLED = false;
 
     // =====================================================
     // D. Candidate target satellite ranking
@@ -100,16 +99,13 @@ public final class TuningDefaults {
     // F. Warm start and budget
     // =====================================================
 
-    public static final double COORD_LOCAL_REFINE_BUDGET_RATIO = 0.2;
     public static final double COORD_FULL_REFINE_BUDGET_RATIO = 0.5;
     public static final int COORD_FULL_REFINE_MIN_GENERATIONS = 20;
-    public static final int COORD_LOCAL_REFINE_MIN_FES_PER_INDIVIDUAL = 5;
 
     // =====================================================
     // G. Delta Fast Refine
     // =====================================================
 
-    public static final int COORD_DELTA_FAST_REFINE_MAX_CANDIDATE_POSITIONS = 4;
     public static final boolean COORD_DELTA_FAST_REFINE_WINDOW_PREFERENCE = true;
     public static final boolean COORD_FAST_REFINE_ADJACENT_SWAP_ENABLED = true;
     public static final int COORD_FAST_REFINE_SWAP_RADIUS = 5;
@@ -127,7 +123,6 @@ public final class TuningDefaults {
     public static final int COORD_BUNDLE_MAX_SIZE = 3;
     public static final double COORD_BUNDLE_TIME_PROXIMITY_THRESHOLD = 120.0;
     public static final int COORD_BUNDLE_MAX_ATTEMPTS_PER_ROUND = 5;
-    public static final int COORD_INITIAL_ENSEMBLE_SIZE = 2;
 
     // =====================================================
     // I. TargetSatelliteRanker weights — cheap rank top-level

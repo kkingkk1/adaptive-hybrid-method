@@ -1,0 +1,412 @@
+{
+  "id": "final-only-calibration-20261126",
+  "git_head": "4cb391b6f8edef97b547f35165067f49eb56fb21",
+  "sources": [
+    {
+      "path": "outputs/final-only-calibration-20261126/commands.jsonl",
+      "sha256": "7b16dfe012a5109bec88409edb953a6d57d0ca0a1abce727f2d7ca17c6d2e739"
+    },
+    {
+      "path": "vault/Results/Evidence/final-only-calibration-20261126/data.csv",
+      "sha256": "904fbfcdaa8effdc2ef0947632156ab45cb7bd45c581e923721ea5570ec37777"
+    },
+    {
+      "path": "vault/Results/Evidence/no-reassignment-calibration-20261126/manifest.json",
+      "sha256": "58eff175acdb4eb2506e2fd8d777b028fa1608b672ef82e6366b1465ffc9d902"
+    },
+    {
+      "path": "outputs/final-only-calibration-20261126/seed-preflight.txt",
+      "sha256": "1871a745dc182fd30f090a72a7103f9079a21e67a74d360778f48c06258670ad"
+    },
+    {
+      "path": "outputs/final-only-calibration-20261126/bytecode-check.txt",
+      "sha256": "59f93ce9b5e122a97a6c380258a6ce4c21fca8f16bead38e0d63f020d9d91119"
+    },
+    {
+      "path": "outputs/final-only-calibration-20261126/control-source.diff",
+      "sha256": "d01faf4a91f41df1aba1e0958b096ea80ad1e08cb1f9fcdc3197260561d623bc"
+    },
+    {
+      "path": "outputs/final-only-calibration-20261126/variant-classes/main/TaskAllocationCoordinator.class",
+      "sha256": "3e426ae5b3d5ee30ffb0593da4e2c5dc680157c8efb5dfab350f1260ebb1f6c9"
+    },
+    {
+      "path": "outputs/final-only-calibration-20261126/variant/src/main/java/main/TaskAllocationCoordinator.java",
+      "sha256": "e17811e67ea294fe02aa5b200dd222aa630ed5e6f21d7792b1dd4b84c25caf0c"
+    }
+  ],
+  "runs": [
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "final-only",
+      "per_run": 0,
+      "seed_id": 10,
+      "seed": "1138252824073983",
+      "argv": [
+        "java.exe",
+        "-Devaluation.perRunStart=0",
+        "-Devaluation.seedTable.source=native290002",
+        "-Devaluation.runSeedLog=true",
+        "-Dautohyb.deterministic=true",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\variant-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\no-reassignment-calibration-20261126\\control-classes",
+        "main.RunSingleHybridConfig",
+        "--record-baseline",
+        "--baseline-file",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\1000-10-0-0-12-train-seed10-final-only.properties",
+        "true",
+        "true",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12-train",
+        1000,
+        10,
+        "2,9,0,0,0,2",
+        1,
+        195,
+        19500
+      ],
+      "stdout": {
+        "path": "outputs/final-only-calibration-20261126/1000-10-0-0-12-train-seed10-final-only.log",
+        "sha256": "43c3172311f4ef35149a77b5eb2fcd080523a50cf68c1541f4d5bfd2c1794ea3"
+      },
+      "properties": {
+        "path": "outputs/final-only-calibration-20261126/1000-10-0-0-12-train-seed10-final-only.properties",
+        "sha256": "36d07a74e1d87958f899a0a0ae21663e262b5c90839aa20bac316555a06c96c4"
+      },
+      "references": [
+        {
+          "condition": "control",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed10-control.log",
+            "sha256": "6e7455055e6236c579d650f634fc1decba6f7d565c1d59d1e482b8e17513c302"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed10-control.properties",
+            "sha256": "6c4634eadca22c8929acadc1513045a502377404a92b0400a4f639f5b7816685"
+          }
+        },
+        {
+          "condition": "no-calibration",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed10-no-calibration.log",
+            "sha256": "a012aee6fe496083c1d3ba76f53833f8430c3663e26cf7f09163b54dfab5f976"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed10-no-calibration.properties",
+            "sha256": "dfb9c14499c07be03f34c0bc9f5377fc81a664ce1628e75f04b1043ad3c54bd7"
+          }
+        }
+      ]
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "final-only",
+      "per_run": 1,
+      "seed_id": 11,
+      "seed": "1138252824073984",
+      "argv": [
+        "java.exe",
+        "-Devaluation.perRunStart=1",
+        "-Devaluation.seedTable.source=native290002",
+        "-Devaluation.runSeedLog=true",
+        "-Dautohyb.deterministic=true",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\variant-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\no-reassignment-calibration-20261126\\control-classes",
+        "main.RunSingleHybridConfig",
+        "--record-baseline",
+        "--baseline-file",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\1000-10-0-0-12-train-seed11-final-only.properties",
+        "true",
+        "true",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12-train",
+        1000,
+        10,
+        "2,9,0,0,0,2",
+        1,
+        195,
+        19500
+      ],
+      "stdout": {
+        "path": "outputs/final-only-calibration-20261126/1000-10-0-0-12-train-seed11-final-only.log",
+        "sha256": "ef51babe106d2433974523fa490fb7fe477f8285209c042f2b223e667852dc0c"
+      },
+      "properties": {
+        "path": "outputs/final-only-calibration-20261126/1000-10-0-0-12-train-seed11-final-only.properties",
+        "sha256": "9bde86ee8e84985e59eda07669f6bb3e6b985c8c41d9506d47a9ee83743f101e"
+      },
+      "references": [
+        {
+          "condition": "control",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed11-control.log",
+            "sha256": "a2ad70b9ae7ab45c96507be2fe413cebadc6f9fbde57cfc425e124ee62af7271"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed11-control.properties",
+            "sha256": "d7386a124ad2455dfe13ca9c65fbee4b4b6cbd4403fedf52edd6a118c739bf65"
+          }
+        },
+        {
+          "condition": "no-calibration",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed11-no-calibration.log",
+            "sha256": "08185d3c5c59d1e5f1bafd857143b961031b07b6e621c3837c106e496a4bb77f"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed11-no-calibration.properties",
+            "sha256": "09615926affc988fe402572a7e0bca1446afdfafb3e67b768f45e9e8b8a8296e"
+          }
+        }
+      ]
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "final-only",
+      "per_run": 2,
+      "seed_id": 12,
+      "seed": "1138252824073985",
+      "argv": [
+        "java.exe",
+        "-Devaluation.perRunStart=2",
+        "-Devaluation.seedTable.source=native290002",
+        "-Devaluation.runSeedLog=true",
+        "-Dautohyb.deterministic=true",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\variant-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\no-reassignment-calibration-20261126\\control-classes",
+        "main.RunSingleHybridConfig",
+        "--record-baseline",
+        "--baseline-file",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\1000-10-0-0-12-train-seed12-final-only.properties",
+        "true",
+        "true",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12-train",
+        1000,
+        10,
+        "2,9,0,0,0,2",
+        1,
+        195,
+        19500
+      ],
+      "stdout": {
+        "path": "outputs/final-only-calibration-20261126/1000-10-0-0-12-train-seed12-final-only.log",
+        "sha256": "61718c9e699ab8a7cd5b1d837efdfb7b6ba2859a96fdda2c99d3b9e78b2aee04"
+      },
+      "properties": {
+        "path": "outputs/final-only-calibration-20261126/1000-10-0-0-12-train-seed12-final-only.properties",
+        "sha256": "ebad66f3317fd72f84981d77da7e5c73808fee647a06986871b7526c82316623"
+      },
+      "references": [
+        {
+          "condition": "control",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed12-control.log",
+            "sha256": "1d8c51871f331d1c15bcb8340cb923dfc27a3a8872f99d208dcb96d18941c13e"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed12-control.properties",
+            "sha256": "1751bde62a6571c9c727896d6d51273dd46fbf7f99fc7fdce9efc0135d232631"
+          }
+        },
+        {
+          "condition": "no-calibration",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed12-no-calibration.log",
+            "sha256": "156de42e03863860af51f5a340c9edcc62059cbe62fdf37cdce62893ab92df45"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/1000-10-0-0-12-train-seed12-no-calibration.properties",
+            "sha256": "3e65a45b4ace57e827362957efa0aa643c0c2369f2b89af2f2170de3277f0d9f"
+          }
+        }
+      ]
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "final-only",
+      "per_run": 0,
+      "seed_id": 10,
+      "seed": "1162391149189821",
+      "argv": [
+        "java.exe",
+        "-Devaluation.perRunStart=0",
+        "-Devaluation.seedTable.source=native290002",
+        "-Devaluation.runSeedLog=true",
+        "-Dautohyb.deterministic=true",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\variant-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\no-reassignment-calibration-20261126\\control-classes",
+        "main.RunSingleHybridConfig",
+        "--record-baseline",
+        "--baseline-file",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\4000-40-0-0-6-train-seed10-final-only.properties",
+        "true",
+        "true",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6-train",
+        4000,
+        40,
+        "2,9,0,0,0,2",
+        1,
+        403,
+        40250
+      ],
+      "stdout": {
+        "path": "outputs/final-only-calibration-20261126/4000-40-0-0-6-train-seed10-final-only.log",
+        "sha256": "7e6f9c1fbbfac93521ecb66ffcc9266cdf30c949f92793d067c65c2aa0fa2bee"
+      },
+      "properties": {
+        "path": "outputs/final-only-calibration-20261126/4000-40-0-0-6-train-seed10-final-only.properties",
+        "sha256": "24014ffe96bd8b1fd92dbbd053859d15f5ecfe4b165ba52944dbf45e07e165cb"
+      },
+      "references": [
+        {
+          "condition": "control",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed10-control.log",
+            "sha256": "6901bb0d6816cf72c93ab7a6dee0f0eff508eb1afbcd1a9026000be560ecf94e"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed10-control.properties",
+            "sha256": "067779a91e0ab48d83f0d82ef1d88c4d8b2ba34349a0bae172fa5a9ab35f0a36"
+          }
+        },
+        {
+          "condition": "no-calibration",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed10-no-calibration.log",
+            "sha256": "bcb6ac7e4084bd04d07a02998fe34ad4bb18625306293279684e38e19de7c8ce"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed10-no-calibration.properties",
+            "sha256": "556140d01d3c9376e4240fe47a1ba3f5fb695f4bc8f4583298455e2da0cfc3cf"
+          }
+        }
+      ]
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "final-only",
+      "per_run": 1,
+      "seed_id": 11,
+      "seed": "1162391149189822",
+      "argv": [
+        "java.exe",
+        "-Devaluation.perRunStart=1",
+        "-Devaluation.seedTable.source=native290002",
+        "-Devaluation.runSeedLog=true",
+        "-Dautohyb.deterministic=true",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\variant-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\no-reassignment-calibration-20261126\\control-classes",
+        "main.RunSingleHybridConfig",
+        "--record-baseline",
+        "--baseline-file",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\4000-40-0-0-6-train-seed11-final-only.properties",
+        "true",
+        "true",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6-train",
+        4000,
+        40,
+        "2,9,0,0,0,2",
+        1,
+        403,
+        40250
+      ],
+      "stdout": {
+        "path": "outputs/final-only-calibration-20261126/4000-40-0-0-6-train-seed11-final-only.log",
+        "sha256": "d24e5e020500319a791fb606ae858c24b4ca5e4c7cd711911e774c15855a1f28"
+      },
+      "properties": {
+        "path": "outputs/final-only-calibration-20261126/4000-40-0-0-6-train-seed11-final-only.properties",
+        "sha256": "0638083953523bf1669e5faf75c9f59a5b099c46706c53bbca9a5048fa2e54ae"
+      },
+      "references": [
+        {
+          "condition": "control",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed11-control.log",
+            "sha256": "55def6ccb49efdf95e040dfdd3de5808890c558f0439904e7d430d35ba5fb9fa"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed11-control.properties",
+            "sha256": "8b5ad113c3180a13d6aefd31ee014b89a4b3033efa1a353ce28f497dabd4784e"
+          }
+        },
+        {
+          "condition": "no-calibration",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed11-no-calibration.log",
+            "sha256": "56d1e7c168f259f769c1b7dffe299375fbbea6f389bdfd144aea9172d5f45d5f"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed11-no-calibration.properties",
+            "sha256": "ec2f61884fc95625f34a19831ee1631c4f0eb223184a147ac1a76dc57a984749"
+          }
+        }
+      ]
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "final-only",
+      "per_run": 2,
+      "seed_id": 12,
+      "seed": "1162391149189823",
+      "argv": [
+        "java.exe",
+        "-Devaluation.perRunStart=2",
+        "-Devaluation.seedTable.source=native290002",
+        "-Devaluation.runSeedLog=true",
+        "-Dautohyb.deterministic=true",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\variant-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\no-reassignment-calibration-20261126\\control-classes",
+        "main.RunSingleHybridConfig",
+        "--record-baseline",
+        "--baseline-file",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\final-only-calibration-20261126\\4000-40-0-0-6-train-seed12-final-only.properties",
+        "true",
+        "true",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6-train",
+        4000,
+        40,
+        "2,9,0,0,0,2",
+        1,
+        403,
+        40250
+      ],
+      "stdout": {
+        "path": "outputs/final-only-calibration-20261126/4000-40-0-0-6-train-seed12-final-only.log",
+        "sha256": "b9f8b8f6c51fddb977b7b98399270397cd1c55db313c0ad53ea3562601eca0a4"
+      },
+      "properties": {
+        "path": "outputs/final-only-calibration-20261126/4000-40-0-0-6-train-seed12-final-only.properties",
+        "sha256": "28f5ddcadcfcafd58e8fcf4322c17264adbd0ef64ee8e111d278dbd088146f5d"
+      },
+      "references": [
+        {
+          "condition": "control",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed12-control.log",
+            "sha256": "a087e6c483f8cf96fed0919d47abfb86db70ad137053da46136d733d1d2782a2"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed12-control.properties",
+            "sha256": "f27d45ff06cbebe98fc1552115fc8750178effc2b74f5827dcfe70f22435d925"
+          }
+        },
+        {
+          "condition": "no-calibration",
+          "stdout": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed12-no-calibration.log",
+            "sha256": "0047bf569b5ebd0e0199489efab109ff35092d9322532f1df657b785f28a8203"
+          },
+          "properties": {
+            "path": "outputs/no-reassignment-calibration-20261126/4000-40-0-0-6-train-seed12-no-calibration.properties",
+            "sha256": "1ac94f90849f30329a39d9816a92c755f022746cef5b0aaeaf70b220cc63ac07"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,6 @@ import common.TuningDefaults;
 import model.Satellite;
 import model.SchedulingPlan;
 import model.Task;
-import utils.PlanUtils;
 import utils.AssignTaskOperator;
 import utils.DataLoader;
 import utils.Initialize;
@@ -28,11 +27,6 @@ public class EvaluationHyb {
     static final String PER_RUN_START_PROPERTY = "evaluation.perRunStart";
     static final long RUN_SEED_OFFSET = 8L;
 
-    /**
-     * A1 switch: re-evaluate the final best solution using optimal insertion mode.
-     * Optimal mode tries all feasible insertion points, picks the one with minimum transition time, can schedule more tasks.
-     */
-    static boolean ENABLE_OPTIMAL_REEVAL = false;
     /**
      * Maximum time to wait for each run to complete before timing out.
      */
@@ -99,7 +93,9 @@ public class EvaluationHyb {
 
     public static class RunMetrics {
         public final int runIndex;
+        public final long runSeed;
         public final double totalProfit;
+        public final long scheduledProfit;
         public final int scheduledTaskCount;
         public final int assignedTaskCount;
         public final long elapsedMillis;
@@ -110,7 +106,9 @@ public class EvaluationHyb {
 
         public RunMetrics(
             int runIndex,
+            long runSeed,
             double totalProfit,
+            long scheduledProfit,
             int scheduledTaskCount,
             int assignedTaskCount,
             long elapsedMillis,
@@ -119,7 +117,9 @@ public class EvaluationHyb {
             List<Integer> migrationCountHistory,
             List<Double> totalProfitHistory) {
             this.runIndex = runIndex;
+            this.runSeed = runSeed;
             this.totalProfit = totalProfit;
+            this.scheduledProfit = scheduledProfit;
             this.scheduledTaskCount = scheduledTaskCount;
             this.assignedTaskCount = assignedTaskCount;
             this.elapsedMillis = elapsedMillis;
@@ -411,9 +411,7 @@ public class EvaluationHyb {
                         initialAssignment.isEmpty() ? null : new java.util.HashMap<>(initialAssignment)
                     );
 
-                    double optimizedProfit = ENABLE_OPTIMAL_REEVAL
-                        ? reevaluateTotalProfit(optimizedPlans, runSatellites)
-                        : sumPlanFitness(optimizedPlans);
+                    double optimizedProfit = sumPlanFitness(optimizedPlans);
                     int optimizedScheduledTaskCount = countScheduledTasks(optimizedPlans, allTasks);
                     java.util.Map<Integer, Integer> optimizedAssignmentSnapshot = coordinator.getBestTaskAssignmentSnapshot();
                     if (optimizedAssignmentSnapshot.isEmpty()) {
@@ -422,6 +420,7 @@ public class EvaluationHyb {
 
                     PerRunResult result = buildOptimizedPerRunResult(
                         runIndex,
+                        runSeed,
                         initialAssignment,
                         optimizedProfit,
                         optimizedScheduledTaskCount,
@@ -526,6 +525,7 @@ public class EvaluationHyb {
 
     static PerRunResult buildOptimizedPerRunResult(
         int runIndex,
+        long runSeed,
         java.util.Map<Integer, Integer> initialAssignmentSnapshot,
         double optimizedProfit,
         int optimizedScheduledTaskCount,
@@ -542,7 +542,9 @@ public class EvaluationHyb {
         java.util.Map<Integer, Integer> finalAssignment = new java.util.HashMap<>(optimizedAssignmentSnapshot);
         RunMetrics metrics = new RunMetrics(
             runIndex,
+            runSeed,
             finalProfit,
+            optimizedPlans.values().stream().mapToLong(SchedulingPlan::getTotalProfit).sum(),
             finalScheduledTaskCount,
             initialAssignmentSnapshot.size(),
             elapsedMillis,
@@ -637,27 +639,5 @@ public class EvaluationHyb {
             }
         }
         return scheduledTaskIds.size();
-    }
-
-    private static double reevaluateTotalProfit(
-        java.util.Map<Integer, SchedulingPlan> plans,
-        java.util.List<Satellite> satellites) {
-        java.util.Map<Integer, Satellite> satelliteMap = new java.util.HashMap<>();
-        for (Satellite satellite : satellites) {
-            satelliteMap.put(satellite.getId(), satellite);
-        }
-        double totalProfit = 0.0;
-        for (java.util.Map.Entry<Integer, SchedulingPlan> entry : plans.entrySet()) {
-            Satellite satellite = satelliteMap.get(entry.getKey());
-            if (satellite == null) {
-                continue;
-            }
-            totalProfit += PlanUtils.evaluatePlan(
-                entry.getValue(),
-                satellite,
-                operator.insertion.InsertionMode.fromUseOptimal(true)
-            );
-        }
-        return totalProfit;
     }
 }

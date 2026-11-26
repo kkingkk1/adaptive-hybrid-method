@@ -59,7 +59,7 @@
 - `generateScheduleFromSnapshot(List<Task>, Satellite, InsertionMode, List<ScheduledTask>, int[], int, TaskIdMarker) -> List<ScheduledTask>` — 同上，但允许调用方传入 marker scratch，供 delta fast refine 邻接交换循环避免重复 marker 扩容
 - `generateScheduleFromSnapshotInPlace(List<Task>, Satellite, InsertionMode, List<ScheduledTask>, int[], int, int, SnapshotReplayScratch) -> List<ScheduledTask>` — 在调用方独占的前缀列表中重放 `[startIndex,endIndex)`，只插入新调度任务，保留已有元素
 - `continueScheduleFromSnapshotInPlace(List<Task>, Satellite, InsertionMode, List<ScheduledTask>, int, SnapshotReplayScratch) -> List<ScheduledTask>` — 保留已准备的任务 id marker 和回滚记录，继续重放后缀
-- 内部类: `SnapshotReplayScratch` — refiner 独占的 marker、插入结果 carrier 与逆序回滚记录；调用方必须在 finally 中调用 `rollback(List<ScheduledTask>)`，接受的调度必须先复制，不能跨并发调用共享
+- 内部类 `SnapshotReplayScratch` 维护独占的任务标记、插入结果和逆序回滚记录。调用方按约定在 finally 中回滚调度及新增任务标记，接受的调度在回滚前复制。
 - 内部类: `TaskIdMarker` — stamp 数组式任务 id marker，用于热路径去重，避免 `HashSet<Integer>` 装箱与 node 分配
 - 内部类: `ScheduleSnapshotResult` — 带快照记录的调度生成结果（finalSchedule + scheduleSnapshots + scheduledIdSnapshots，其中 scheduledIdSnapshots 为 `int[]`）
 
@@ -67,6 +67,8 @@
 
 - `generateSchedule(..., true, Set<Integer>)` 会对指定任务启用 `GREEDY` 的窗口偏好路径；普通 `generateSchedule` 默认不启用。
 - `buildPlanByLimitedInsertion` 在 delta fast refine 和锚点修补里复用同一路径；当前通过 `coord.deltaFastRefineWindowPreference=true` 为新增任务启用窗口偏好，额外补充插入候选通路已删除。
+- GREEDY 有限插入按候选位置升序推进共同前缀。每次试排只解码插入点之后的任务，再回滚该候选的插入记录。窗口偏好仅作用于当前新增任务。
+- 即使新增任务的窗口在当前时间表中没有足够长的空档，有限候选插入仍会评估候选位置。改变序列后，重新解码可能为已有任务选择其他窗口。
 - 普通 GREEDY 调度生成路径复用 `GreedyInsertion.ReusableInsertionResult`，避免每次成功插入都创建 `InsertionResult` 包装；公开 schedule 仍返回独立 `ScheduledTask` 元素，不做池化复用；`DecodeWorkspace` 直评路径可复用 workspace-owned 临时 `ScheduledTask`；候选起点会用 `TimeUtils.MIN_TRANSFORMATION_TIME_SECONDS` 先跳过不可能满足姿态转换最小时间的相邻任务间隔。
 - `MAX_REMAINING_CAPACITY` 更像窗口级选择器，不是窗口内起点优化；如果继续优化 `GREEDY`，先改窗口内扫描剪枝。
 
@@ -84,6 +86,7 @@
 - `assignTaskToSatellites(List<List<Integer>>, List<Task>, List<Satellite>) -> void` — 静态方法，应用分配结果
 
 ### Initialize
+- `DEFAULT_STRATEGY_INDEX` — 当前为策略 8（`CompositeWithCapacity`）。单配置和单算法入口也引用该常量。
 - `initialize(List<Task>, List<Satellite>) -> List<List<Integer>>` — 仅执行被选中的单一策略生成初始分配；当 `USE_RANDOM_STRATEGY=false` 时只执行 `DEFAULT_STRATEGY_INDEX` 对应策略（当前默认 8 = CompositeWithCapacity）
 - `initializeWithStrategy(List<Task>, List<Satellite>, int) -> List<List<Integer>>` — 按指定策略索引（0-8）执行单一分配策略
 

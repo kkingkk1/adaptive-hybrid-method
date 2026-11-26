@@ -26,7 +26,7 @@ public class Initialize {
    * 7: assignComposite
    * 8: assignCompositeWithCapacity
    */
-  private static final int DEFAULT_STRATEGY_INDEX = 8;
+  public static final int DEFAULT_STRATEGY_INDEX = 8;
 
   /**
    * Whether to use random strategy selection (when false, use DEFAULT_STRATEGY_INDEX)

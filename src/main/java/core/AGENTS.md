@@ -9,14 +9,14 @@
 | 文件 | 类名 | 子包 | 职责 |
 |------|------|------|------|
 | FitnessEvaluator.java | `FitnessEvaluator` | (根) | 外置适应度评估接口，供 HybCec 与测试/替代评估器解耦 |
-| HybCec.java | `HybCec`, `HybResult` | (根) | 混合优化主控制器，接收由 `main.EvaluationHyb` 解码后的 6D 纯语义 hybrid 配置，编排初始化→迭代→评估→结果返回的完整生命周期；`HybResult` 同步返回 best-fitness 曲线和对应 eval 计数 |
+| HybCec.java | `HybCec`, `HybResult`, `ParentSelectionRule`, `ParentSelectionTrace`, `ParentSelectionStep` | (根) | 编排单星 6D 混合优化与可选父算法选择实验。返回适应度曲线、评估计数和实验诊断 |
 | HybridLevelCalculator.java | `HybridLevelCalculator` | calculator | 有状态的混合级别计算器，封装 G2/G3 update policy 掩码生成、个体子集选择与校验逻辑；随机子集选择使用当前 HybCec 运行持有的 `Random`，不再读取静态 thread-local 随机源 |
 | AlgorithmIndex.java | `AlgorithmIndex` | config | 枚举，映射算法类型到 flagPar 数组索引；当前 6D 搜索只暴露 ID 0-10，ID 11-15 为实现库归档尾部 |
 | ConfigValidatable.java | `ConfigValidatable`, `ValidationResult`, `ValidationResultBuilder` | config | 配置参数校验接口与流式构建器 |
 | HybCecConfig.java | `HybCecConfig` | config | 配置序列化类，支持 Properties 文件读写；Phase D opt-in 参数带默认安全回退 |
 | HybCecConfigManager.java | `HybCecConfigManager` | config | 集中式配置管理器，按激活标志初始化各算法配置 |
 | HybCecExecutionException.java | `HybCecExecutionException` | exception | 自定义受检异常，用于执行期错误 |
-| CreditManager.java | `CreditManager` | manager | adaptive-credit 路由管理器，按滑动窗口记录 OA 收益 / evalCost，输出 OA1 路由概率 |
+| CreditManager.java | `CreditManager` | manager | 按滑动窗口记录各父算法的收益和评估成本，输出两臂或多臂路由概率 |
 | FitnessManager.java | `FitnessManager` | manager | 适应度评估与最优解更新，性能关键热路径 |
 | PopulationManager.java | `PopulationManager` | manager | 种群选择、准备与更新的完整生命周期管理（模块最大文件） |
 | PopulationResizer.java | `PopulationResizer` | manager | L-SHADE 线性种群缩减（LPSR）实现；archive 裁剪随机顺序使用当前 HybCec 运行持有的 `Random` |
@@ -39,7 +39,9 @@
 
 | 方法 | 说明 |
 |------|------|
-| `run()` | 主循环：初始化→迭代→适应度更新→返回 HybResult |
+| `run()` | 初始化单星种群，按评估预算执行搜索并返回 HybResult |
+| `runWithParentSelection(rule, seed)` | 按规则运行 EDA/GA 或 EDA/GA/DE-rand/1 的等额度实验，固定 FULL/FULL、GREEDY 和全局 Top-N |
+| `HybResult.getParentSelectionTrace()` | 返回初始化任务顺序和种群的 SHA-256、初始评估数和各轮计数、收益、概率。默认入口返回 `null` |
 | `printGenerationLog(int, int, double, long)` | 打印逐代曲线日志，输出代数、eval/maxFes、当前种群规模、当前最优适应度、单代耗时与 eval 进度 |
 | `setEnableGenerationLog(boolean)` | 设置是否打印逐代日志 |
 | `setGenerationLogInterval(int)` | 设置逐代日志打印间隔；默认 1 保持旧输出频率 |
@@ -51,6 +53,8 @@
 | `updateEnableParents()` | 8 种 operation-order policy（serial、periodic、stage、best-no-improvement、process-no-improvement、diversity、parallel、adaptive-credit） |
 | `initializeRun()` | 评估初始种群，设置 pbest/gbest，创建管理器 |
 | `reSetParameters(int D, int newNPop)` | 种群规模变化时重置所有数据结构 |
+
+实验入口使用同一 seed 为路由和各父算法分别派生随机流。EDA/GA 池支持 `UNIFORM`、`ADAPTIVE_CREDIT` 和 `INTEGER_PROFIT`。三臂池使用 `UNIFORM_DE_RAND_1` 或 `ADAPTIVE_CREDIT_DE_RAND_1`，新增 DE/rand/1 独立随机流。开启逐代日志时，`[ParentPoolStep]` 按 EDA、GA、DE 顺序记录抽样前后概率。初始化及每个已评估子代计入额度，内部目标评估为零。带机动余量的适应度用于排序。
 
 ### HybridLevelCalculator（有状态掩码计算器）
 
@@ -206,6 +210,8 @@ G5 survivor policy：
 | `recordGeneration(double, int, double, int)` | 记录本代 OA1/OA2 收益与评估成本 |
 | `getParent1Credit()` / `getParent2Credit()` | 返回滑动窗口内的单位评估收益 |
 | `getParent1Ratio()` | 返回 OA1 路由概率，供 `G4=ADAPTIVE_CREDIT` 读取 |
+| `recordSelectedParent(index, reward, cost)` | 为所选父算法记奖励和成本，推进所有父算法的共同窗口 |
+| `getParentProbabilities()` | 按候选池顺序返回概率。各臂信用均不超过 epsilon 时均匀抽样 |
 | `seedRatioForTest(double)` | 测试专用，设置初始路由概率 |
 
 当 `G4=ADAPTIVE_CREDIT` 时，HybCec 直接记录并更新 CreditManager；该路由不再受独立 adaptive gene 控制。
@@ -226,6 +232,7 @@ G5 survivor policy：
 |------|------|
 | `preparePopSelect()` / `preparePopSelect1()` / `preparePopSelect2()` | 深拷贝种群并计算选择索引 |
 | `processParentUpdate()` / `processParent1Update()` / `processParent2Update()` | 完整 7 步更新周期 |
+| `processBudgetedParentUpdate()` | 按剩余额度取更新目标。尾批按更新前适应度降序取前 R 个，同分保留原位置顺序。只评估实际生成的子代，再与全体父代合并选 Top-N |
 | `processParentUpdateFastPath()` / `processParent1UpdateFastPath()` / `processParent2UpdateFastPath()` | O(cnt) 快速路径 |
 | `processParent1UpdateFastPathBatched()` | 批量 (μ+λ) 候选生成 |
 | `processParallelUpdate()` / `processParallel1()` / `processParallel2()` | 并行模式更新 |
@@ -288,7 +295,7 @@ G5 survivor policy：
 - `HybridLevelCalculator` → `HybCecState`, `java.util.Random`
 - `PopulationManager` → `HybCecState`, `HybCecConfigManager`, `PopulationResizer`, `HybridLevelCalculator`
 - `FitnessManager` → `HybCecState`
-- `CreditManager` → `java.util.ArrayDeque`
+- `CreditManager` → `java.util.ArrayDeque`, `java.util.Arrays`
 - `PopulationResizer` → `HybCecState`, `HybCecConfigManager`, `java.util.Random`
 - `HybCecConfig` → `HybCec`, `ConfigValidatable`
 - `HybCecConfigManager` → `AlgorithmIndex`

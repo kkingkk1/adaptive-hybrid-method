@@ -3,7 +3,7 @@ param(
   [string]$OutputDir = "outputs\best-config-10scene-5seed-20260617",
   [int]$SeedStart = 10,
   [int]$Seeds = 5,
-  [ValidateSet("native290002", "native410000")]
+  [ValidateSet("native290002")]
   [string]$SeedSource = "native290002"
 )
 

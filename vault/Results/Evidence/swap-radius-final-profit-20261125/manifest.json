@@ -1,0 +1,369 @@
+{
+  "id": "swap-radius-final-profit-20261125",
+  "git_head": "4cb391b6f8edef97b547f35165067f49eb56fb21",
+  "working_tree_diff": {
+    "path": "outputs/swap-radius-final-profit-20261125/source.diff",
+    "sha256": "4978cb13a48f82f5175128e06c1da20a6ec09888cf149ecbf104f7aee0e60c46"
+  },
+  "command_log": {
+    "path": "outputs/swap-radius-final-profit-20261125/commands.jsonl",
+    "sha256": "b27cc047d39e24063848a3367947ee89b556f27a345e2c95490a17f9d3654e59"
+  },
+  "aggregation_script": {
+    "path": "outputs/swap-radius-final-profit-20261125/analysis/aggregate.py",
+    "sha256": "5863f128458f4db3bf20fc6a469fce812b06543a13b63359d3ea1b6fe3637cb0"
+  },
+  "seed_table": {
+    "path": "scene-seeds-native290002.properties",
+    "sha256": "3cbbdd92cdeb2646ca7fa52a6d51e0ba472fcd74576e4f1416b23d7cf559d1d6"
+  },
+  "manual_preflight": [
+    {
+      "path": "outputs/swap-radius-final-profit-20261125/preflight-manual.log",
+      "sha256": "2f795213fcb8d3a7f4956421a68e294e07d62436af3476f08af64db3b17950e8"
+    },
+    {
+      "path": "outputs/swap-radius-final-profit-20261125/preflight-manual.properties",
+      "sha256": "11681f3f4171dc8ed749945784af4963af343feed922be67a556c2e3d1ab87f6"
+    }
+  ],
+  "table": {
+    "path": "vault/Results/Evidence/swap-radius-final-profit-20261125/data.csv",
+    "sha256": "64db73e8d6b5b8f701928abac4c131febce6165e95fdd5a0aa3dec4878770749"
+  },
+  "conditions": {
+    "end": 2147483647,
+    "radius5": 5
+  },
+  "settings": {
+    "config": [
+      2,
+      9,
+      0,
+      0,
+      0,
+      2
+    ],
+    "insertion_mode": "GREEDY",
+    "backward_radius": 5,
+    "target_pruning": false,
+    "deterministic": true,
+    "seed_table_source": "native290002",
+    "fast_refine": true,
+    "local_refine_hot_start_budget": true,
+    "scenes": {
+      "1000-10-0-0-12-train": {
+        "path": "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12-train",
+        "n_pop": 195,
+        "max_fes": 19500
+      },
+      "4000-40-0-0-6-train": {
+        "path": "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6-train",
+        "n_pop": 403,
+        "max_fes": 40250
+      }
+    }
+  },
+  "runs": [
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "end",
+      "per_run": 0,
+      "seed_id": 10,
+      "seed": "1138252824073983",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed10-end.log",
+        "sha256": "737ee533c74b7c1ad1e88169211d2766511eea797198ebf5f686e62f802ca19b"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed10-end.properties",
+        "sha256": "b0c2d0409ee0034596343307da75985ac4efa0049d9963ab0eab2c9fd5b948be"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "radius5",
+      "per_run": 0,
+      "seed_id": 10,
+      "seed": "1138252824073983",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed10-radius5.log",
+        "sha256": "daec350c59da354394a344b58080241fabeeed32a4272a69f7af69c80d1b0a77"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed10-radius5.properties",
+        "sha256": "1096326c7e9c31552246caf44c78a44d73f235d08d35187b8bea8545821a366a"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "end",
+      "per_run": 4,
+      "seed_id": 14,
+      "seed": "1138252824073987",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed14-end.log",
+        "sha256": "535c374f99c816ce0852e916acb440bec6740fa20a6ec4010e7712b5f96314d3"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed14-end.properties",
+        "sha256": "c5fbc61f4971f26f78b10ce52fc3c9555a67c4ec276c5bea19aea62716ed410f"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "radius5",
+      "per_run": 4,
+      "seed_id": 14,
+      "seed": "1138252824073987",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed14-radius5.log",
+        "sha256": "ce7427a66b88a02bd349f85ab6ee6180c876e33c926b89df19f2f6eb69b504f8"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed14-radius5.properties",
+        "sha256": "ee09ddd852446bb92553f0b3368d41338eb5170244160663de061db7d9f4d531"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "end",
+      "per_run": 0,
+      "seed_id": 10,
+      "seed": "1162391149189821",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed10-end.log",
+        "sha256": "0ed4cc9f88a4d2aaa4d19a1329ac6099139348a1835a4ebfa9a45510af8a4f96"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed10-end.properties",
+        "sha256": "3371d40c6a5a20508113d8684773bc3e06b211d3c19f0f1fa0c0a3360fa22794"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "radius5",
+      "per_run": 0,
+      "seed_id": 10,
+      "seed": "1162391149189821",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed10-radius5.log",
+        "sha256": "381a7f008fecdde6a94492e7d0ffc659e1513f748f5b1e653a2b7d93f628673e"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed10-radius5.properties",
+        "sha256": "ba0a7fc72f95c278981b2d4f4437016b813ee491871df80f055e660bb232e019"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "end",
+      "per_run": 4,
+      "seed_id": 14,
+      "seed": "1162391149189825",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed14-end.log",
+        "sha256": "8272f7ba1076d70231df7789c18446a3a734dee4a7919e884b688eaf1ee1db1d"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed14-end.properties",
+        "sha256": "229850ec95ea14099bdc79aff0b242705a14845a065ec7f0a791e7857eb668e3"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "radius5",
+      "per_run": 4,
+      "seed_id": 14,
+      "seed": "1162391149189825",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed14-radius5.log",
+        "sha256": "6ede1385054930d875c5d86b2c67f3db5282acc013fb217286ab552a7a50ae6b"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed14-radius5.properties",
+        "sha256": "161f5b29ec51386024fce6482201ec0af695731270d692dd7e1e98da932f7fe6"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "radius5",
+      "per_run": 1,
+      "seed_id": 11,
+      "seed": "1138252824073984",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed11-radius5.log",
+        "sha256": "000cdebd511ccc7cff7298c0e0b231ab76e86e4d59715cd8a2a0e945827f6c3c"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed11-radius5.properties",
+        "sha256": "f05b58c6059d01f52c5f387b9cd459bc4bb869960565cf02db673a4acdbcdf31"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "end",
+      "per_run": 1,
+      "seed_id": 11,
+      "seed": "1138252824073984",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed11-end.log",
+        "sha256": "e83f1f9cbaa1ac5f7c38ba61ec2b7b30e461aeb45e21e0163635c30c8ec30978"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed11-end.properties",
+        "sha256": "4e1d925dd68b4100fa50414e67adefaa03d79a6181510d913b4f6ec161381aed"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "end",
+      "per_run": 2,
+      "seed_id": 12,
+      "seed": "1138252824073985",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed12-end.log",
+        "sha256": "3c18235a7e98fb22ceb08079b4d3aedadfd00116f54908bd127eca8d5efbdb39"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed12-end.properties",
+        "sha256": "d0271cd0b906077f603da8cefc2dfcd1eaeb409390dffc118f54067cf3badecd"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "radius5",
+      "per_run": 2,
+      "seed_id": 12,
+      "seed": "1138252824073985",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed12-radius5.log",
+        "sha256": "30366272d91169d05fad4d34769f98b73ff8cd93c9ef76286ed3445ba3e6ca8f"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed12-radius5.properties",
+        "sha256": "dde77102ffda4f9b2af3f32605e547899c1a133ea6c9fe4d85b6e8eef2b5c7c8"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "radius5",
+      "per_run": 3,
+      "seed_id": 13,
+      "seed": "1138252824073986",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed13-radius5.log",
+        "sha256": "6d68093c8c78079761227e78c4afd28c800865bfbf85151462b4562abcfaf690"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed13-radius5.properties",
+        "sha256": "b3e662771c46dfce4789befdabd35ee688290feec0c9f8ad0cd968094d2a959f"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12-train",
+      "condition": "end",
+      "per_run": 3,
+      "seed_id": 13,
+      "seed": "1138252824073986",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed13-end.log",
+        "sha256": "76a1f1c58e4a4ef6b0655399cef24f96750eff1dbcaac7f83439af9b56cfdbc9"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/1000-10-0-0-12-train-seed13-end.properties",
+        "sha256": "26e01f43bbacd35836ba8d68c45661713b09ab762bd4ea552d2fb9db953599f5"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "radius5",
+      "per_run": 1,
+      "seed_id": 11,
+      "seed": "1162391149189822",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed11-radius5.log",
+        "sha256": "5407bf866ee78c860dc2f5344638bac0d5ee9108c3c57139dc3cf5522e0d8ec9"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed11-radius5.properties",
+        "sha256": "04bbd1a084bbab7928f58e49ec91ad9fe35b8e6806dfde92991468b769672251"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "end",
+      "per_run": 1,
+      "seed_id": 11,
+      "seed": "1162391149189822",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed11-end.log",
+        "sha256": "d03b46e2fcab5e1b9bdac3a1627632b022855e0a755705bb927fb040baec433f"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed11-end.properties",
+        "sha256": "4f97b3ca7c94d20ad8b0dbc56bdf12e2fe859bb2e5245e9bba7ad8052dc5b9ab"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "end",
+      "per_run": 2,
+      "seed_id": 12,
+      "seed": "1162391149189823",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed12-end.log",
+        "sha256": "1f302cd8f8a08c928cd1036a1fdc12b36268cd1e11a9fa937ad0382cf1add0c6"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed12-end.properties",
+        "sha256": "b66c9eddd9dbd3e17ee48b191325731e571e183e661d764a6256b1f8e5c93cb9"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "radius5",
+      "per_run": 2,
+      "seed_id": 12,
+      "seed": "1162391149189823",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed12-radius5.log",
+        "sha256": "40e2612d9b419ac72290c739dbc51d184a5b5cfb8b7f044cb8327a244059815b"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed12-radius5.properties",
+        "sha256": "29343292a63f03e390c562f101b769c26262eb45b1d3f8aa0402793d731e8822"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "radius5",
+      "per_run": 3,
+      "seed_id": 13,
+      "seed": "1162391149189824",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed13-radius5.log",
+        "sha256": "ad59f3f110267186cc473a110b6cb05da7ac0d7ed799ae0fc03986bedc294d0f"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed13-radius5.properties",
+        "sha256": "bcb08e293d62fe7f46e46417baacbd605c0def62f72e0c971941b9b61e2c66d0"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6-train",
+      "condition": "end",
+      "per_run": 3,
+      "seed_id": 13,
+      "seed": "1162391149189824",
+      "stdout": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed13-end.log",
+        "sha256": "c705489c7b3180167ea981fa71924492abda195f6aeb70751a835597fa9d5f4b"
+      },
+      "result": {
+        "path": "outputs/swap-radius-final-profit-20261125/4000-40-0-0-6-train-seed13-end.properties",
+        "sha256": "1877788a56f44555c39c382801e650fba048db5137639c62f07e92633d3816aa"
+      }
+    }
+  ]
+}

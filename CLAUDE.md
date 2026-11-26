@@ -15,6 +15,6 @@
 
 - 本地可能存在 Claude Code slash command 或 hook，但项目规则不能假设 Codex 或其他 agent 也能使用它们。
 - 模块级 `AGENTS.md` 从属于根部 `AGENTS.md`。
-- 计划模式、CCG、Claude 的计划模式生成的 plan 文档，统一放在 `vault/Plan/`；`vault/01-Plan.md` 只做入口和阶段性结论索引，不写原始日志。
+- 计划模式、CCG、Claude 的计划模式生成的计划文档统一放在 `vault/Plan/`。主计划与进展入口见 [AGENTS.md 的计划文档工作流](AGENTS.md#计划文档工作流)。
 - 如需记录 Claude 专用 command、hook、MCP 设置或工作流说明，只在这里写 Claude 专用差异。
 - 不要在本文件复制全局地图、数据流、入口表或一致性检查清单。

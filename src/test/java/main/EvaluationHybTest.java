@@ -9,23 +9,28 @@ import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import model.ScheduledTask;
 import model.SchedulingPlan;
+import model.Task;
 import org.junit.jupiter.api.Test;
 
 class EvaluationHybTest {
 
   @Test
   void buildOptimizedPerRunResultUsesOptimizedResultDirectly() {
-    SchedulingPlan optimizedPlan = new SchedulingPlan(List.of());
-    optimizedPlan.setFitness(42.0);
+    Task task = new Task(100, 0.0, 0.0, 42, 1);
+    SchedulingPlan optimizedPlan = new SchedulingPlan(List.of(task));
+    optimizedPlan.setSchedule(List.of(new ScheduledTask(task)));
+    optimizedPlan.setFitness(42.0004);
     Map<Integer, SchedulingPlan> optimizedPlans = Map.of(2, optimizedPlan);
     Map<Integer, Integer> initialAssignment = Map.of(100, 1, 101, 1);
     Map<Integer, Integer> optimizedAssignment = Map.of(100, 2);
 
     EvaluationHyb.PerRunResult result = EvaluationHyb.buildOptimizedPerRunResult(
       3,
+      1138252824073986L,
       initialAssignment,
-      42.0,
+      42.0004,
       1,
       optimizedPlans,
       optimizedAssignment,
@@ -36,11 +41,13 @@ class EvaluationHybTest {
       25L
     );
 
-    assertEquals(42.0, result.totalProfit);
+    assertEquals(42.0004, result.totalProfit);
+    assertEquals(1138252824073986L, result.metrics.runSeed);
+    assertEquals(42L, result.metrics.scheduledProfit);
     assertEquals(1, result.metrics.scheduledTaskCount);
     assertEquals(2, result.metrics.assignedTaskCount);
     assertEquals(optimizedAssignment, result.assignmentSnapshot);
-    assertEquals(42.0, result.plansBySatellite.get(2).getFitness());
+    assertEquals(42.0004, result.plansBySatellite.get(2).getFitness());
     assertNotSame(optimizedPlan, result.plansBySatellite.get(2));
   }
 
@@ -52,7 +59,7 @@ class EvaluationHybTest {
     PrintStream previousOut = System.out;
     ByteArrayOutputStream captured = new ByteArrayOutputStream();
     try {
-      System.setProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY, SceneSeedTable.NATIVE_410000_SOURCE);
+      System.setProperty(SceneSeedTable.TABLE_SOURCE_PROPERTY, SceneSeedTable.NATIVE_200042_SOURCE);
       System.clearProperty(SceneSeedTable.TABLE_PATH_PROPERTY);
       System.setProperty(EvaluationHyb.RUN_SEED_LOG_PROPERTY, "true");
       System.setOut(new PrintStream(captured, true, StandardCharsets.UTF_8));
@@ -66,10 +73,10 @@ class EvaluationHybTest {
       long seed = (long) resolveRunSeed.invoke(null, "500-5-0-0-24", 1);
 
       System.out.flush();
-      assertEquals(1103879922877097654L, seed);
+      assertEquals(1146972547739815L, seed);
       assertEquals(
-        "[RunSeed] source=native410000 table=scene-seeds-native410000.properties "
-          + "scene=500-5-0-0-24 perRun=1 seedId=11 seed=1103879922877097654"
+        "[RunSeed] source=native200042 table=scene-seeds-native200042.properties "
+          + "scene=500-5-0-0-24 perRun=1 seedId=11 seed=1146972547739815"
           + System.lineSeparator(),
         captured.toString(StandardCharsets.UTF_8)
       );

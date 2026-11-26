@@ -2,7 +2,7 @@ param(
   [string]$SearchOutDir = "outputs\mfea-multiscene-full-20260616",
   [string]$OutputDir = "outputs\paired-native-perrun0-4-10scene-20260724-r01",
   [long]$ReferenceSeedIdStart = 10,
-  [ValidateSet("native290002", "native410000")]
+  [ValidateSet("native290002")]
   [string]$SeedSource = "native290002",
   [int]$PerRunStart = 0,
   [int]$PerRuns = 5,
@@ -310,7 +310,6 @@ $sourceHashPaths = @(
   "src\main\java\main\RunSingleHybridConfig.java",
   "src\main\java\main\SceneSeedTable.java",
   "scene-seeds-native290002.properties",
-  "scene-seeds-native410000.properties",
   "tuning.properties",
   "pom.xml",
   "scripts\run_paired_configs_10scene_5perrun.ps1"

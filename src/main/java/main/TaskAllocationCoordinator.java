@@ -25,20 +25,12 @@ public class TaskAllocationCoordinator {
   private static final long GLOBAL_KEY_SEED_SALT = 0x9E3779B97F4A7C15L;
   private static final long DEFAULT_ASSIGNMENT_SEED_SALT = 0xC2B2AE3D27D4EB4FL;
   private static final int REASSIGN_STAGNATION_THRESHOLD = TuningConfig.getInt("coord.reassignStagnationThreshold", TuningDefaults.COORD_REASSIGN_STAGNATION_THRESHOLD);
-  private static final int ZERO_MIGRATION_EARLY_STOP_THRESHOLD = TuningConfig.getInt("coord.zeroMigrationEarlyStopThreshold", TuningDefaults.COORD_ZERO_MIGRATION_EARLY_STOP_THRESHOLD);
-  private static final int MAX_SECOND_CHANCES = TuningConfig.getInt("coord.maxSecondChances", TuningDefaults.COORD_MAX_SECOND_CHANCES);
   private static final int REASSIGN_PRIORITY_TASK_TOP_K = TuningConfig.getInt("coord.reassignPriorityTaskTopK", TuningDefaults.COORD_REASSIGN_PRIORITY_TASK_TOP_K);
   private static final double REASSIGN_MIGRATION_RATIO = TuningConfig.getDouble("coord.reassignMigrationRatio", TuningDefaults.COORD_REASSIGN_MIGRATION_RATIO);
   private static final int REASSIGN_MIGRATION_MAX_CAP = TuningConfig.getInt("coord.reassignMigrationMaxCap", TuningDefaults.COORD_REASSIGN_MIGRATION_MAX_CAP);
-  /** Number of mini-ensemble runs per satellite during initial full evaluation (active when no inherited state) */
-  private static final int CONFIGURED_INITIAL_ENSEMBLE_SIZE = TuningConfig.getInt("coord.initialEnsembleSize", TuningDefaults.COORD_INITIAL_ENSEMBLE_SIZE);
-  private static final String ADAPTIVE_ENSEMBLE_PROPERTY = "autohyb.coord.adaptiveEnsemble";
-  private static final double ADAPTIVE_ENSEMBLE_TOP_RATIO = 0.35;
-  /** Seed offset between different mini-ensemble runs */
-  private static final long ENSEMBLE_SEED_OFFSET = 0x6C62272E07BB0142L;
+  private static final boolean REASSIGNMENT_PRUNING_ENABLED = TuningConfig.getBoolean(
+    "coord.reassignmentPruningEnabled", TuningDefaults.COORD_REASSIGNMENT_PRUNING_ENABLED);
   private static final double BASELINE_TIE_BREAK_SCALE = TuningConfig.getDouble("coord.baselineTieBreakScale", TuningDefaults.COORD_BASELINE_TIE_BREAK_SCALE);
-  private static final int CROSS_SATELLITE_TEMPLATE_SLOT = 3;
-  private static final int CROSS_SATELLITE_TEMPLATE_MIN_SHARED_TASKS = 2;
   private static final double TASK_KEY_PRIORITY_WEIGHT = TuningConfig.getDouble("coord.taskKeyPriorityWeight", TuningDefaults.COORD_TASK_KEY_PRIORITY_WEIGHT);
   private static final double TASK_KEY_FEASIBILITY_WEIGHT = TuningConfig.getDouble("coord.taskKeyFeasibilityWeight", TuningDefaults.COORD_TASK_KEY_FEASIBILITY_WEIGHT);
   private static final double TASK_KEY_RANDOM_WEIGHT = TuningConfig.getDouble("coord.taskKeyRandomWeight", TuningDefaults.COORD_TASK_KEY_RANDOM_WEIGHT);
@@ -54,18 +46,10 @@ public class TaskAllocationCoordinator {
   private static final double TASK_SAT_SUCCESS_BOOST = TuningConfig.getDouble("coord.taskSatSuccessBoost", TuningDefaults.COORD_TASK_SAT_SUCCESS_BOOST);
   private static final double TASK_SAT_FAILURE_PENALTY = TuningConfig.getDouble("coord.taskSatFailurePenalty", TuningDefaults.COORD_TASK_SAT_FAILURE_PENALTY);
   private static final String LOCAL_REFINE_HOT_START_BUDGET_PROPERTY = "taskcoord.localRefineHotStartBudget.enabled";
-  private static final double LOCAL_REFINE_BUDGET_RATIO = TuningConfig.getDouble("coord.localRefineBudgetRatio", TuningDefaults.COORD_LOCAL_REFINE_BUDGET_RATIO);
   /** Budget reduction ratio for full evaluation with inherited state (relative to maxFes) */
   private static final double FULL_REFINE_BUDGET_RATIO = TuningConfig.getDouble("coord.fullRefineBudgetRatio", TuningDefaults.COORD_FULL_REFINE_BUDGET_RATIO);
   /** Minimum guaranteed generations for full budget reduction */
   private static final int FULL_REFINE_MIN_GENERATIONS = TuningConfig.getInt("coord.fullRefineMinGenerations", TuningDefaults.COORD_FULL_REFINE_MIN_GENERATIONS);
-  private static final int LOCAL_REFINE_MIN_FES_PER_INDIVIDUAL = TuningConfig.getInt("coord.localRefineMinFesPerIndividual", TuningDefaults.COORD_LOCAL_REFINE_MIN_FES_PER_INDIVIDUAL);
-  /** Minimum task count to enable lazy evaluation for multi-satellite moves */
-  private static final int MOVE_LAZY_EVAL_MIN_TASKS = AssignmentDeltaEvaluator.MOVE_LAZY_EVAL_MIN_TASKS;
-  /** Calibration interval: force full eval every N successful improvement rounds (large task mode only) */
-  private static final int CALIBRATION_INTERVAL = 35;
-  private static final String CALIBRATION_RACING_PROPERTY = "autohyb.coord.calibrationRacing";
-  private static final double CALIBRATION_RACING_MIN_GAIN = 0.0;
   private static final String SATELLITE_STATE_POOL_PROPERTY = "autohyb.satState.pool";
   public static final String INIT_KNN_CACHE_PROPERTY = "autohyb.init.knnCache";
   public static final String SATELLITE_POOL_SIZE_PROPERTY = "autohyb.parallel.satellitePoolSize";
@@ -87,7 +71,6 @@ public class TaskAllocationCoordinator {
   private final List<Satellite> satellites;
   private final List<Task> allTasks;
   private final AssignmentStrategy reassignmentStrategy;
-  private final Map<String, AssignmentStrategy> strategyPool;
   private final List<String> strategyHistory;
   private final List<Integer> unscheduledTaskCountHistory;
   private final List<Integer> migrationCountHistory;
@@ -106,7 +89,6 @@ public class TaskAllocationCoordinator {
   private final ReassignmentMoveEvaluator reassignmentMoveEvaluator;
   private final ReassignmentOrchestrator reassignmentOrchestrator;
   private Random keyRandom;
-  private int currentIteration;
 
   private static int resolveSatellitePoolSize() {
     int totalCores = Runtime.getRuntime().availableProcessors();
@@ -157,12 +139,6 @@ public class TaskAllocationCoordinator {
     this.initialTaskAssignmentSnapshot = newAssignmentSnapshot();
     this.initialTaskOrderById = newTaskIdMap();
     this.failureCount = newTaskIdMap();
-    this.strategyPool = new LinkedHashMap<>();
-    AssignmentStrategy defaultStrategy = reassignmentStrategy != null ? reassignmentStrategy : new MaxWindowCountStrategy();
-    this.strategyPool.put(defaultStrategy.getName(), defaultStrategy);
-    this.strategyPool.put("MaxWindowLength", new MaxWindowLengthStrategy());
-    this.strategyPool.put("MinTaskCount", new MinTaskCountStrategy());
-    this.strategyPool.put("Random", new RandomStrategy(RandomProvider.newWithSeed(AlgorithmConstants.FIXED_RANDOM_SEED_LONG)));
     this.strategyHistory = new ArrayList<>();
     this.unscheduledTaskCountHistory = new ArrayList<>();
     this.migrationCountHistory = new ArrayList<>();
@@ -237,7 +213,7 @@ public class TaskAllocationCoordinator {
   }
 
   private DeltaFastRefiner createDeltaFastRefiner() {
-    return new DeltaFastRefiner(allTasks, createDeltaFastRefinerContext());
+    return new DeltaFastRefiner(createDeltaFastRefinerContext());
   }
 
   private DeltaFastRefiner.Context createDeltaFastRefinerContext() {
@@ -258,7 +234,7 @@ public class TaskAllocationCoordinator {
     return new AssignmentDeltaEvaluator(
       allTasks,
       satellites,
-      satelliteStates,
+      REASSIGNMENT_PRUNING_ENABLED,
       deltaFastRefiner,
       createAssignmentDeltaEvaluatorContext()
     );
@@ -290,32 +266,8 @@ public class TaskAllocationCoordinator {
       }
 
       @Override
-      public SchedulingPlan scheduleSingleSatellite(
-        Satellite satellite,
-        List<Task> orderedTasks,
-        HybCecConfig config,
-        boolean commitState,
-        boolean refreshAnchorOnFallback,
-        Map<Integer, SatelliteState> stateStore
-      ) throws Exception {
-        return TaskAllocationCoordinator.this.scheduleSingleSatellite(
-          satellite,
-          orderedTasks,
-          config,
-          commitState,
-          refreshAnchorOnFallback,
-          stateStore
-        );
-      }
-
-      @Override
       public void materializePlanSchedule(SchedulingPlan plan, Satellite satellite, InsertionMode mode) {
         TaskAllocationCoordinator.this.materializePlanSchedule(plan, satellite, mode);
-      }
-
-      @Override
-      public int getCurrentIteration() {
-        return TaskAllocationCoordinator.this.currentIteration;
       }
     };
   }
@@ -416,6 +368,7 @@ public class TaskAllocationCoordinator {
   }
 
   public static class HybCecConfig {
+    private static final String PARENT_SELECTION_PROPERTY = "hybcec.parentSelection";
     public final int[] parentsIndex;
     public final int[] oL;
     public final int oLRand;
@@ -426,6 +379,7 @@ public class TaskAllocationCoordinator {
     public final int maxFes;
     public final InsertionMode insertionMode;
     public final long seed;
+    private final HybCec.ParentSelectionRule parentSelectionRule;
 
     public HybCecConfig(int[] parentsIndex, int[] oL, int oLRand, int oO, int strSurvive, int nPop, int maxFes, InsertionMode insertionMode, long seed) {
       this(
@@ -453,6 +407,8 @@ public class TaskAllocationCoordinator {
       this.maxFes = maxFes;
       this.insertionMode = insertionMode;
       this.seed = seed;
+      String rule = singleAlgorithmMode ? null : System.getProperty(PARENT_SELECTION_PROPERTY);
+      this.parentSelectionRule = rule == null ? null : HybCec.ParentSelectionRule.valueOf(rule);
     }
   }
 
@@ -556,42 +512,17 @@ public class TaskAllocationCoordinator {
     HybCecConfig config,
     long seed
   ) {
-    return buildPopulationWithInheritance(satellite, orderedTasks, config, RandomProvider.newWithSeed(seed), satelliteStates, 0, true);
-  }
-
-  List<double[]> buildPopulationWithInheritanceForTest(
-    Satellite satellite,
-    List<Task> orderedTasks,
-    HybCecConfig config,
-    long seed,
-    boolean allowCrossSatelliteTemplate
-  ) {
     return buildPopulationWithInheritance(
       satellite,
       orderedTasks,
       config,
       RandomProvider.newWithSeed(seed),
-      satelliteStates,
-      0,
-      allowCrossSatelliteTemplate
+      satelliteStates
     );
   }
 
   void updateSatelliteStateForTest(int satelliteId, double[] bestSolution, List<Task> orderedTasks, SchedulingPlan bestPlan) {
     updateSatelliteState(satelliteId, bestSolution, orderedTasks, bestPlan);
-  }
-
-  void applyInitialAssignmentForTest(Map<Integer, Integer> assignment) {
-    applyInitialAssignment(assignment);
-  }
-
-  void captureInitialAssignmentSnapshotForTest() {
-    initialTaskAssignmentSnapshot.clear();
-    replaceAssignmentSnapshot(initialTaskAssignmentSnapshot, taskAssignment);
-  }
-
-  double[] buildCrossSatelliteMigrationTemplateForTest(int satelliteId, List<Task> orderedTasks) {
-    return buildCrossSatelliteMigrationTemplate(satelliteId, orderedTasks, satelliteStates);
   }
 
   Map<Integer, SatelliteState> copySatelliteStatesForTest() {
@@ -815,35 +746,6 @@ public class TaskAllocationCoordinator {
     }
   }
 
-  private boolean shouldTriggerEarlyStopSecondChance(int iter, List<Double> recentBestProfits, List<Integer> recentUnscheduledCounts,
-      int diagWindowSize, double bestTotalProfit, int iterationUnscheduledCount, int migrationCount, int consecutiveZeroMigrationCount) {
-    recentBestProfits.add(bestTotalProfit);
-    recentUnscheduledCounts.add(iterationUnscheduledCount);
-    if (recentBestProfits.size() > diagWindowSize) {
-      recentBestProfits.remove(0);
-      recentUnscheduledCounts.remove(0);
-    }
-    if (recentBestProfits.size() >= 2) {
-      double profitGain = bestTotalProfit - recentBestProfits.get(recentBestProfits.size() - 2);
-      double relImprove = profitGain / (recentBestProfits.get(recentBestProfits.size() - 2) + 1e-9) * 100.0;
-      double minProfit = Collections.min(recentBestProfits);
-      double maxProfit = Collections.max(recentBestProfits);
-      double profitRange = maxProfit - minProfit;
-      int minUnscheduled = Collections.min(recentUnscheduledCounts);
-      int maxUnscheduled = Collections.max(recentUnscheduledCounts);
-      double migrationEff = migrationCount > 0 ? profitGain / migrationCount : 0.0;
-      List<String> signals = new ArrayList<>();
-      boolean profitConv = profitRange / (maxProfit + 1e-9) < 0.001 && recentBestProfits.size() >= diagWindowSize;
-      boolean unschedStable = maxUnscheduled - minUnscheduled <= 2 && recentUnscheduledCounts.size() >= diagWindowSize;
-      boolean zeroMigNear = consecutiveZeroMigrationCount >= ZERO_MIGRATION_EARLY_STOP_THRESHOLD - 1;
-      if (profitConv) signals.add("profitConverged");
-      if (unschedStable) signals.add("unscheduledStable");
-      if (zeroMigNear) signals.add("zeroMigrationNear");
-      return profitConv && unschedStable && zeroMigNear;
-    }
-    return false;
-  }
-
   private Map<Integer, SchedulingPlan> scheduleMultiSatelliteMode(HybCecConfig config) throws Exception {
     Map<Integer, Integer> baselineAssignmentSnapshot = copyAssignmentSnapshot(initialTaskAssignmentSnapshot.isEmpty() ? taskAssignment : initialTaskAssignmentSnapshot);
     Map<Integer, SchedulingPlan> bestPlans = evaluateAssignmentSnapshot(baselineAssignmentSnapshot, config);
@@ -853,21 +755,13 @@ public class TaskAllocationCoordinator {
     double currentPlansProfit = bestTotalProfit;
     double previousIterationProfit = bestTotalProfit;
     int noImproveStreak = 0;
-    int consecutiveZeroMigrationCount = 0;
-    int consecutiveZeroProfitGain = 0;
-    int secondChanceCount = 0;
+    int roundsWithoutBestProfitGain = 0;
     bestTaskAssignmentSnapshot.clear();
     replaceAssignmentSnapshot(bestTaskAssignmentSnapshot, baselineAssignmentSnapshot);
     totalProfitHistory.add(bestTotalProfit);
     int totalIterations = Math.max(1, maxReassignIterations);
-    List<Double> recentBestProfits = new ArrayList<>();
-    List<Integer> recentUnscheduledCounts = new ArrayList<>();
-    int diagWindowSize = 5;
-    boolean largeTaskMode = allTasks.size() >= MOVE_LAZY_EVAL_MIN_TASKS;
-    int roundsSinceLastCalibration = 0;
-    boolean skippedCalibration = false;
+    boolean pendingCalibration = false;
     for (int iter = 0; iter < totalIterations; iter++) {
-      currentIteration = iter;
       double bestProfitAtIterStart = bestTotalProfit;
       Map<Integer, Integer> workingAssignment = null;
       Map<Integer, Integer> workingAssignmentSnapshot;
@@ -894,6 +788,7 @@ public class TaskAllocationCoordinator {
         bestPlans = copyPlans(workingPlans);
         bestTaskAssignmentSnapshot.clear();
         replaceAssignmentSnapshot(bestTaskAssignmentSnapshot, workingAssignmentSnapshot);
+        pendingCalibration = false;
       }
       if (iter > 0 && workingProfit <= previousIterationProfit) {
         noImproveStreak++;
@@ -926,138 +821,56 @@ public class TaskAllocationCoordinator {
         currentPlansAssignmentSnapshot = copyAssignmentSnapshot(taskAssignment);
         currentPlansProfit = iterationProfit;
         if (iterationProfit > bestTotalProfit) {
-          boolean isLastIter = (iter == totalIterations - 1);
-          boolean needCalibration;
-          if (!largeTaskMode) {
-            needCalibration = true;
-          } else {
-            roundsSinceLastCalibration++;
-            boolean intervalHit = roundsSinceLastCalibration >= CALIBRATION_INTERVAL;
-            needCalibration = intervalHit || isLastIter;
-          }
-          if (needCalibration) {
-            Map<Integer, Integer> calibrationAssignment = copyAssignmentSnapshot(taskAssignment);
-            boolean runFullCalibration = shouldRunFullCalibrationAfterCheapRacing(
-              calibrationAssignment,
-              config,
-              bestTotalProfit,
-              unscheduledTasks.size(),
-              iterationUnscheduledCount
-            );
-            if (runFullCalibration) {
-              bestPlans = evaluateAssignmentSnapshot(calibrationAssignment, config);
-              bestTotalProfit = calculateTotalProfit(bestPlans);
-              currentPlans = bestPlans;
-              currentPlansAssignmentSnapshot = calibrationAssignment;
-              currentPlansProfit = bestTotalProfit;
-              iterationProfit = currentPlansProfit;
-              iterationUnscheduledCount = collectSchedulingStats(bestPlans).unscheduledCount;
-              roundsSinceLastCalibration = 0;
-            } else {
-              skippedCalibration = true;
-              roundsSinceLastCalibration++;
-              bestTotalProfit = iterationProfit;
-            }
-          } else {
-            bestTotalProfit = iterationProfit;
-          }
-          bestTaskAssignmentSnapshot.clear();
-          replaceAssignmentSnapshot(bestTaskAssignmentSnapshot, taskAssignment);
+          pendingCalibration = true;
+          bestPlans = copyPlans(currentPlans);
+          bestTotalProfit = currentPlansProfit;
+          replaceAssignmentSnapshot(bestTaskAssignmentSnapshot, currentPlansAssignmentSnapshot);
         }
         totalProfitHistory.add(currentPlansProfit);
         previousIterationProfit = currentPlansProfit;
       }
-      String appliedStrategy = stats.migrationCount > 0 ? selectStrategyName(iter) : "ReassignRejected";
-      strategyHistory.add(appliedStrategy);
+      strategyHistory.add(stats.migrationCount > 0 ? "Reassigned" : "ReassignRejected");
       unscheduledTaskCountHistory.add(iterationUnscheduledCount);
       migrationCountHistory.add(stats.migrationCount);
       if (stats.migrationCount == 0) {
-        consecutiveZeroMigrationCount++;
         noImproveStreak = Math.max(noImproveStreak, REASSIGN_STAGNATION_THRESHOLD);
-      } else {
-        consecutiveZeroMigrationCount = 0;
       }
       if (bestTotalProfit > bestProfitAtIterStart) {
-        consecutiveZeroProfitGain = 0;
+        roundsWithoutBestProfitGain = 0;
       } else {
-        consecutiveZeroProfitGain++;
+        roundsWithoutBestProfitGain++;
       }
-      if (largeTaskMode && consecutiveZeroProfitGain >= 2) {
-        break;
-      }
-      boolean tripleSignal = shouldTriggerEarlyStopSecondChance(iter, recentBestProfits, recentUnscheduledCounts, diagWindowSize, bestTotalProfit, iterationUnscheduledCount, stats.migrationCount, consecutiveZeroMigrationCount);
-      if (tripleSignal) {
-        if (secondChanceCount < MAX_SECOND_CHANCES) {
-          secondChanceCount++;
-          bestPlans = evaluateAssignmentSnapshot(copyAssignmentSnapshot(taskAssignment), config);
-          bestTotalProfit = calculateTotalProfit(bestPlans);
-          currentPlans = bestPlans;
-          currentPlansAssignmentSnapshot = copyAssignmentSnapshot(taskAssignment);
-          currentPlansProfit = bestTotalProfit;
-          roundsSinceLastCalibration = 0;
-          continue;
-        }
+      if (roundsWithoutBestProfitGain >= 2) {
         break;
       }
     }
-    // Final calibration: if any calibration was skipped in large task mode, ensure bestPlans is accurate
-    if ((largeTaskMode && roundsSinceLastCalibration > 0) || skippedCalibration) {
-      bestPlans = evaluateAssignmentSnapshot(
-        bestTaskAssignmentSnapshot.isEmpty() ? baselineAssignmentSnapshot : copyAssignmentSnapshot(bestTaskAssignmentSnapshot), config);
-      bestTotalProfit = calculateTotalProfit(bestPlans);
+    Map<Integer, Integer> bestAssignment = bestTaskAssignmentSnapshot.isEmpty()
+      ? baselineAssignmentSnapshot : bestTaskAssignmentSnapshot;
+    if (pendingCalibration) {
+      bestPlans = calibrateIfBetter(bestAssignment, config, bestPlans);
     }
-    syncSatelliteTaskViews(bestTaskAssignmentSnapshot.isEmpty() ? baselineAssignmentSnapshot : bestTaskAssignmentSnapshot);
+    syncSatelliteTaskViews(bestAssignment);
     return bestPlans;
   }
 
-  private boolean shouldRunFullCalibrationAfterCheapRacing(
+  private Map<Integer, SchedulingPlan> calibrateIfBetter(
     Map<Integer, Integer> assignmentSnapshot,
     HybCecConfig config,
-    double previousBestProfit,
-    int previousUnscheduledCount,
-    int iterationUnscheduledCount
-  ) {
-    if (!Boolean.getBoolean(CALIBRATION_RACING_PROPERTY)) {
-      return true;
-    }
-    if (previousUnscheduledCount != iterationUnscheduledCount) {
-      return true;
-    }
+    Map<Integer, SchedulingPlan> incumbent
+  ) throws Exception {
+    double incumbentProfit = calculateTotalProfit(incumbent);
+    Map<Integer, SatelliteState> previousStates = copySatelliteStates(satelliteStates);
+    boolean improved = false;
     try {
-      double cheapProfit = estimateInheritedVectorProfit(assignmentSnapshot, config);
-      return cheapProfit >= previousBestProfit + CALIBRATION_RACING_MIN_GAIN;
-    } catch (RuntimeException e) {
-      return true;
-    }
-  }
-
-  private double estimateInheritedVectorProfit(Map<Integer, Integer> assignmentSnapshot, HybCecConfig config) {
-    double totalProfit = 0.0;
-    DecodeWorkspace workspace = new DecodeWorkspace();
-    for (Satellite satellite : satellites) {
-      List<Task> orderedTasks = getOrderedTasksForSatellite(satellite.getId(), assignmentSnapshot);
-      if (orderedTasks.isEmpty()) {
-        continue;
+      Map<Integer, SchedulingPlan> calibratedPlans = evaluateAssignmentSnapshot(assignmentSnapshot, config);
+      improved = calculateTotalProfit(calibratedPlans) > incumbentProfit;
+      return improved ? calibratedPlans : incumbent;
+    } finally {
+      if (!improved) {
+        satelliteStates.clear();
+        satelliteStates.putAll(previousStates);
       }
-      SatelliteState state = satelliteStates.get(satellite.getId());
-      if (state == null || state.bestSolution == null || state.orderedTasksSnapshot == null) {
-        throw new IllegalStateException("Missing inherited state for cheap calibration");
-      }
-      double[] inheritedSolution = buildInheritedSolution(
-        satellite.getId(),
-        state.bestSolution,
-        state.orderedTasksSnapshot,
-        orderedTasks
-      );
-      totalProfit += PlanUtils.evaluateVector(
-        inheritedSolution,
-        orderedTasks,
-        satellite,
-        config.insertionMode,
-        workspace
-      );
     }
-    return totalProfit;
   }
 
   private Map<Integer, SchedulingPlan> scheduleSingleSatelliteMode(HybCecConfig config) throws Exception {
@@ -1079,43 +892,13 @@ public class TaskAllocationCoordinator {
   }
 
   private SchedulingPlan scheduleSingleSatellite(Satellite satellite, List<Task> orderedTasks, HybCecConfig config) throws Exception {
-    return scheduleSingleSatellite(satellite, orderedTasks, config, true);
-  }
-
-  private SchedulingPlan scheduleSingleSatellite(
-    Satellite satellite,
-    List<Task> orderedTasks,
-    HybCecConfig config,
-    boolean commitState
-  ) throws Exception {
-    return scheduleSingleSatellite(satellite, orderedTasks, config, commitState, false, satelliteStates);
-  }
-
-  private SchedulingPlan scheduleSingleSatellite(
-    Satellite satellite,
-    List<Task> orderedTasks,
-    HybCecConfig config,
-    boolean commitState,
-    boolean refreshAnchorOnFallback,
-    Map<Integer, SatelliteState> stateStore
-  ) throws Exception {
-    return evaluateSingleSatellite(
-      satellite,
-      orderedTasks,
-      config,
-      commitState,
-      refreshAnchorOnFallback,
-      stateStore,
-      false
-    ).plan;
+    return evaluateSingleSatellite(satellite, orderedTasks, config, satelliteStates, false).plan;
   }
 
   private SatelliteEvaluationResult evaluateSingleSatellite(
     Satellite satellite,
     List<Task> orderedTasks,
     HybCecConfig config,
-    boolean commitState,
-    boolean refreshAnchorOnFallback,
     Map<Integer, SatelliteState> stateStore,
     boolean deferStateCommit
   ) throws Exception {
@@ -1125,144 +908,100 @@ public class TaskAllocationCoordinator {
       emptyPlan.setFitness(0.0);
       return new SatelliteEvaluationResult(satellite.getId(), emptyPlan, null, Collections.emptyList());
     }
-    // Mini-ensemble: run multiple times during initial full eval (commitState=true, no inherited state) and pick best
-    int initialEnsembleSize = resolveInitialEnsembleSize(orderedTasks.size());
-    boolean useEnsemble = commitState && initialEnsembleSize > 1
-        && stateStore.get(satellite.getId()) == null;
-    int ensembleRuns = useEnsemble ? initialEnsembleSize : 1;
-    double bestEnsembleFitness = Double.NEGATIVE_INFINITY;
-    double[] bestEnsembleSolution = null;
-    SchedulingPlan bestEnsemblePlan = null;
-    List<ConvergenceTrace> localTraces = deferStateCommit ? new ArrayList<>() : Collections.emptyList();
-    for (int ensembleIdx = 0; ensembleIdx < ensembleRuns; ensembleIdx++) {
-      long ensembleSeed = config.seed + satellite.getId() + ensembleIdx * ENSEMBLE_SEED_OFFSET;
-      Random rand = RandomProvider.newWithSeed(ensembleSeed);
-      List<double[]> popIni = buildPopulationWithInheritance(
+    long satelliteSeed = config.seed + satellite.getId();
+    Random rand = RandomProvider.newWithSeed(satelliteSeed);
+    List<double[]> popIni = buildPopulationWithInheritance(
+      satellite,
+      orderedTasks,
+      config,
+      rand,
+      stateStore
+    );
+    int effectiveMaxFes = computeEffectiveMaxFes(satellite.getId(), config, stateStore);
+    double[] solution;
+    ConvergenceTrace trace;
+    if (config.singleAlgorithmMode) {
+      SingleAlgorithmOptimizer.Result result = SingleAlgorithmOptimizer.optimize(
+        config.parentsIndex[0],
+        dimension,
+        config.nPop,
+        effectiveMaxFes,
         satellite,
         orderedTasks,
-        config,
+        popIni,
         rand,
-        stateStore,
-        ensembleIdx,
-        !commitState
+        config.insertionMode
       );
-      int effectiveMaxFes = computeEffectiveMaxFes(satellite.getId(), config, commitState, stateStore);
-      double[] solution;
-      ConvergenceTrace trace;
-      if (config.singleAlgorithmMode) {
-        SingleAlgorithmOptimizer.Result result = SingleAlgorithmOptimizer.optimize(
-          config.parentsIndex[0],
-          dimension,
-          config.nPop,
-          effectiveMaxFes,
-          satellite,
-          orderedTasks,
-          popIni,
-          rand,
-          config.insertionMode
-        );
-        solution = result.getBestSolution();
-        trace = buildConvergenceTrace(
-          -1,
-          satellite.getId(),
-          ensembleIdx,
-          effectiveMaxFes,
-          commitState,
-          result
-        );
+      solution = result.getBestSolution();
+      trace = buildConvergenceTrace(-1, satellite.getId(), effectiveMaxFes, result);
+    } else {
+      HybCec hybCec = new HybCec(
+        config.parentsIndex[0],
+        config.parentsIndex[1],
+        dimension,
+        config.nPop,
+        config.oL,
+        config.oLRand,
+        config.oO,
+        config.strSurvive,
+        effectiveMaxFes,
+        satellite,
+        popIni,
+        rand,
+        config.insertionMode
+      );
+      hybCec.setEnableGenerationLog(
+        Boolean.getBoolean(RunSingleHybridConfig.GENERATION_LOG_PROPERTY)
+          || Boolean.getBoolean(RunSingleHybridConfig.GENERATION_LOG_ENABLED_PROPERTY));
+      hybCec.setGenerationLogInterval(Integer.getInteger(RunSingleHybridConfig.LOG_INTERVAL_PROPERTY, 1));
+      hybCec.setAllTasks(new ArrayList<>(orderedTasks));
+      HybCec.HybResult result = config.parentSelectionRule == null
+        ? hybCec.run()
+        : hybCec.runWithParentSelection(config.parentSelectionRule, satelliteSeed);
+      solution = result.getGbestSolution();
+      trace = buildConvergenceTrace(-1, satellite.getId(), effectiveMaxFes, result);
+    }
+    List<ConvergenceTrace> localTraces = Collections.emptyList();
+    if (trace != null) {
+      if (deferStateCommit) {
+        localTraces = List.of(trace);
       } else {
-        HybCec hybCec = new HybCec(
-          config.parentsIndex[0],
-          config.parentsIndex[1],
-          dimension,
-          config.nPop,
-          config.oL,
-          config.oLRand,
-          config.oO,
-          config.strSurvive,
-          effectiveMaxFes,
-          satellite,
-          popIni,
-          rand,
-          config.insertionMode
-        );
-        hybCec.setEnableGenerationLog(
-          Boolean.getBoolean(RunSingleHybridConfig.GENERATION_LOG_PROPERTY)
-            || Boolean.getBoolean(RunSingleHybridConfig.GENERATION_LOG_ENABLED_PROPERTY));
-        hybCec.setGenerationLogInterval(Integer.getInteger(RunSingleHybridConfig.LOG_INTERVAL_PROPERTY, 1));
-        hybCec.setEnableInitialPopLog(useEnsemble);
-        hybCec.setAllTasks(new ArrayList<>(orderedTasks));
-        hybCec.setTotalTaskCount(allTasks.size());
-        hybCec.setDeltaPath(!commitState);
-        HybCec.HybResult result = hybCec.run();
-        solution = result.getGbestSolution();
-        trace = buildConvergenceTrace(
-          -1,
-          satellite.getId(),
-          ensembleIdx,
-          effectiveMaxFes,
-          commitState,
-          result
-        );
-      }
-      if (trace != null) {
-        if (deferStateCommit) {
-          localTraces.add(trace);
-        } else {
-          synchronized (convergenceTraces) {
-            appendConvergenceTrace(trace);
-          }
+        synchronized (convergenceTraces) {
+          appendConvergenceTrace(trace);
         }
       }
-      if (solution == null) {
-        continue;
-      }
-      SchedulingPlan decodedPlan = PlanUtils.decode(solution, orderedTasks);
-      materializePlanSchedule(decodedPlan, satellite, config.insertionMode);
-      double fitness = decodedPlan.getFitness();
-      if (fitness > bestEnsembleFitness) {
-        bestEnsembleFitness = fitness;
-        bestEnsembleSolution = solution;
-        bestEnsemblePlan = decodedPlan;
-      }
     }
-    if (bestEnsembleSolution == null) {
+    if (solution == null) {
       SchedulingPlan emptyPlan = new SchedulingPlan(new ArrayList<>());
       emptyPlan.setFitness(0.0);
       return new SatelliteEvaluationResult(satellite.getId(), emptyPlan, null, localTraces);
     }
-    if (useEnsemble) {
-      // Re-materialize best plan to ensure satellite state consistency
-      materializePlanSchedule(bestEnsemblePlan, satellite, config.insertionMode);
+    SchedulingPlan decodedPlan = PlanUtils.decode(solution, orderedTasks);
+    materializePlanSchedule(decodedPlan, satellite, config.insertionMode);
+    SatelliteState newState = new SatelliteState(solution, orderedTasks, decodedPlan);
+    if (deferStateCommit) {
+      return new SatelliteEvaluationResult(satellite.getId(), decodedPlan, newState, localTraces);
     }
-    if (commitState || refreshAnchorOnFallback) {
-      SatelliteState newState = new SatelliteState(bestEnsembleSolution, orderedTasks, bestEnsemblePlan);
-      if (deferStateCommit) {
-        return new SatelliteEvaluationResult(satellite.getId(), bestEnsemblePlan, newState, localTraces);
-      }
-      updateSatelliteState(satellite.getId(), newState, stateStore);
-    }
-    return new SatelliteEvaluationResult(satellite.getId(), bestEnsemblePlan, null, localTraces);
+    updateSatelliteState(satellite.getId(), newState, stateStore);
+    return new SatelliteEvaluationResult(satellite.getId(), decodedPlan, null, localTraces);
   }
 
   private ConvergenceTrace buildConvergenceTrace(
     int traceIndex,
     int satelliteId,
-    int ensembleIndex,
     int maxFes,
-    boolean commitState,
     HybCec.HybResult result
   ) {
-    if (!commitState || result == null || result.getBestFitRecord() == null) {
+    if (result == null || result.getBestFitRecord() == null) {
       return null;
     }
     return new ConvergenceTrace(
       traceIndex,
       satelliteId,
-      ensembleIndex,
+      0,
       maxFes,
       result.getGen(),
-      commitState,
+      true,
       result.getBestFitRecord(),
       result.getEvalRecord()
     );
@@ -1271,21 +1010,19 @@ public class TaskAllocationCoordinator {
   private ConvergenceTrace buildConvergenceTrace(
     int traceIndex,
     int satelliteId,
-    int ensembleIndex,
     int maxFes,
-    boolean commitState,
     SingleAlgorithmOptimizer.Result result
   ) {
-    if (!commitState || result == null) {
+    if (result == null) {
       return null;
     }
     return new ConvergenceTrace(
       traceIndex,
       satelliteId,
-      ensembleIndex,
+      0,
       maxFes,
       result.getGenerations(),
-      commitState,
+      true,
       result.getBestFitnessByGeneration(),
       result.getEvalsByGeneration()
     );
@@ -1304,23 +1041,6 @@ public class TaskAllocationCoordinator {
     ));
   }
 
-  private int resolveInitialEnsembleSize(int assignedTaskCount) {
-    int legacySize = allTasks.size() <= 500 ? CONFIGURED_INITIAL_ENSEMBLE_SIZE : 1;
-    if (!Boolean.getBoolean(ADAPTIVE_ENSEMBLE_PROPERTY) || legacySize <= 1 || satellites.size() <= 1) {
-      return legacySize;
-    }
-    Map<Integer, List<Task>> grouped = groupTasksBySatellite(taskAssignment);
-    int[] assignedCounts = new int[satellites.size()];
-    for (int i = 0; i < satellites.size(); i++) {
-      assignedCounts[i] = grouped.getOrDefault(satellites.get(i).getId(), Collections.emptyList()).size();
-    }
-    Arrays.sort(assignedCounts);
-    int highLoadCount = Math.max(1, (int) Math.ceil(satellites.size() * ADAPTIVE_ENSEMBLE_TOP_RATIO));
-    int thresholdIndex = Math.max(0, assignedCounts.length - highLoadCount);
-    int highLoadThreshold = assignedCounts[thresholdIndex];
-    return assignedTaskCount >= highLoadThreshold ? legacySize : 1;
-  }
-
   private void materializePlanSchedule(SchedulingPlan plan, Satellite satellite, InsertionMode mode) {
     if (plan == null || satellite == null) {
       return;
@@ -1329,14 +1049,9 @@ public class TaskAllocationCoordinator {
     plan.setFitness((double) PlanUtils.calculateProfit(schedule));
   }
 
-  private int computeEffectiveMaxFes(int satelliteId, HybCecConfig config, boolean commitState) {
-    return computeEffectiveMaxFes(satelliteId, config, commitState, satelliteStates);
-  }
-
   private int computeEffectiveMaxFes(
     int satelliteId,
     HybCecConfig config,
-    boolean commitState,
     Map<Integer, SatelliteState> stateStore
   ) {
     if (!isLocalRefineHotStartBudgetEnabled()) {
@@ -1346,16 +1061,9 @@ public class TaskAllocationCoordinator {
     if (state == null) {
       return config.maxFes;
     }
-    if (commitState) {
-      // Full eval: reduce to 60% when inherited state exists, floor = nPop * FULL_REFINE_MIN_GENERATIONS
-      int reducedMaxFes = (int) Math.round(config.maxFes * FULL_REFINE_BUDGET_RATIO);
-      int minFullFes = Math.max(1, config.nPop * FULL_REFINE_MIN_GENERATIONS);
-      return Math.min(config.maxFes, Math.max(minFullFes, reducedMaxFes));
-    }
-    // Delta eval: reduce to 20%
-    int reducedMaxFes = (int) Math.round(config.maxFes * LOCAL_REFINE_BUDGET_RATIO);
-    int minLocalFes = Math.max(1, config.nPop * LOCAL_REFINE_MIN_FES_PER_INDIVIDUAL);
-    return Math.min(config.maxFes, Math.max(minLocalFes, reducedMaxFes));
+    int reducedMaxFes = (int) Math.round(config.maxFes * FULL_REFINE_BUDGET_RATIO);
+    int minFullFes = Math.max(1, config.nPop * FULL_REFINE_MIN_GENERATIONS);
+    return Math.min(config.maxFes, Math.max(minFullFes, reducedMaxFes));
   }
 
   private boolean isLocalRefineHotStartBudgetEnabled() {
@@ -1366,19 +1074,8 @@ public class TaskAllocationCoordinator {
     Satellite satellite,
     List<Task> orderedTasks,
     HybCecConfig config,
-    Random rand
-  ) {
-    return buildPopulationWithInheritance(satellite, orderedTasks, config, rand, satelliteStates, 0, false);
-  }
-
-  private List<double[]> buildPopulationWithInheritance(
-    Satellite satellite,
-    List<Task> orderedTasks,
-    HybCecConfig config,
     Random rand,
-    Map<Integer, SatelliteState> stateStore,
-    int ensembleIdx,
-    boolean allowCrossSatelliteTemplate
+    Map<Integer, SatelliteState> stateStore
   ) {
     int dimension = orderedTasks.size();
     List<double[]> popIni = ListUtils.initializeRandomPopulation(
@@ -1389,7 +1086,7 @@ public class TaskAllocationCoordinator {
       rand
     );
     injectRealBaselineIndividual(popIni, satellite.getId(), orderedTasks, taskAssignment);
-    injectHeuristicBaselineIndividual(popIni, orderedTasks, ensembleIdx);
+    injectHeuristicBaselineIndividual(popIni, orderedTasks);
 
     SatelliteState state = stateStore.get(satellite.getId());
     if (state != null && popIni.size() > 2) {
@@ -1401,86 +1098,7 @@ public class TaskAllocationCoordinator {
       );
       popIni.set(2, inheritedSolution);
     }
-    injectCrossSatelliteTemplateIndividual(popIni, satellite.getId(), orderedTasks, stateStore, allowCrossSatelliteTemplate);
     return popIni;
-  }
-
-  private void injectCrossSatelliteTemplateIndividual(
-    List<double[]> popIni,
-    int satelliteId,
-    List<Task> orderedTasks,
-    Map<Integer, SatelliteState> stateStore,
-    boolean allowCrossSatelliteTemplate
-  ) {
-    if (!allowCrossSatelliteTemplate || popIni == null || popIni.size() <= CROSS_SATELLITE_TEMPLATE_SLOT) {
-      return;
-    }
-    double[] template = buildCrossSatelliteMigrationTemplate(satelliteId, orderedTasks, stateStore);
-    if (template == null) {
-      return;
-    }
-    popIni.set(CROSS_SATELLITE_TEMPLATE_SLOT, template);
-  }
-
-  private double[] buildCrossSatelliteMigrationTemplate(
-    int satelliteId,
-    List<Task> orderedTasks,
-    Map<Integer, SatelliteState> stateStore
-  ) {
-    if (orderedTasks == null || orderedTasks.size() < CROSS_SATELLITE_TEMPLATE_MIN_SHARED_TASKS
-      || stateStore == null || stateStore.isEmpty()) {
-      return null;
-    }
-
-    Map<Integer, Task> currentTasksById = new HashMap<>();
-    for (Task task : orderedTasks) {
-      currentTasksById.put(task.getId(), task);
-    }
-
-    List<Task> bestSharedTemplate = null;
-    int bestSharedCount = 0;
-    List<Integer> donorSatelliteIds = new ArrayList<>(stateStore.keySet());
-    Collections.sort(donorSatelliteIds);
-    for (Integer donorSatelliteId : donorSatelliteIds) {
-      SatelliteState donorState = stateStore.get(donorSatelliteId);
-      if (donorSatelliteId == satelliteId || donorState == null || donorState.orderedTasksSnapshot == null) {
-        continue;
-      }
-      List<Task> sharedTemplate = new ArrayList<>();
-      Set<Integer> seenSharedTaskIds = new LinkedHashSet<>();
-      for (Task donorTask : donorState.orderedTasksSnapshot) {
-        Task mappedTask = currentTasksById.get(donorTask.getId());
-        if (mappedTask != null && seenSharedTaskIds.add(mappedTask.getId())) {
-          sharedTemplate.add(mappedTask);
-        }
-      }
-      if (sharedTemplate.size() > bestSharedCount) {
-        bestSharedCount = sharedTemplate.size();
-        bestSharedTemplate = sharedTemplate;
-      }
-    }
-
-    if (bestSharedTemplate == null || bestSharedTemplate.size() < CROSS_SATELLITE_TEMPLATE_MIN_SHARED_TASKS) {
-      return null;
-    }
-
-    Set<Integer> sharedTaskIds = new LinkedHashSet<>();
-    List<Task> migratedSequence = new ArrayList<>(orderedTasks.size());
-    for (Task task : bestSharedTemplate) {
-      if (sharedTaskIds.add(task.getId())) {
-        migratedSequence.add(task);
-      }
-    }
-    for (Task task : orderedTasks) {
-      if (sharedTaskIds.add(task.getId())) {
-        migratedSequence.add(task);
-      }
-    }
-
-    if (migratedSequence.size() != orderedTasks.size()) {
-      return null;
-    }
-    return PlanUtils.encodePlan(new SchedulingPlan(migratedSequence), orderedTasks);
   }
 
   private double[] buildInheritedSolution(int satelliteId, double[] oldSolution, List<Task> oldTasks, List<Task> newTasks) {
@@ -1621,7 +1239,7 @@ public class TaskAllocationCoordinator {
     return baselineSequence;
   }
 
-  private void injectHeuristicBaselineIndividual(List<double[]> popIni, List<Task> orderedTasks, int ensembleIdx) {
+  private void injectHeuristicBaselineIndividual(List<double[]> popIni, List<Task> orderedTasks) {
     if (popIni == null || popIni.size() < 2 || orderedTasks == null || orderedTasks.isEmpty()) {
       return;
     }
@@ -1728,8 +1346,6 @@ public class TaskAllocationCoordinator {
                 sat,
                 orderedTasks,
                 config,
-                true,
-                false,
                 readOnlyStateSnapshot,
                 true
               );
@@ -2147,14 +1763,6 @@ public class TaskAllocationCoordinator {
       List<Task> assigned = satelliteTaskCache.getOrDefault(satellite.getId(), new ArrayList<>());
       satellite.setAssignedTasks(new ArrayList<>(assigned));
     }
-  }
-
-  private String selectStrategyName(int iter) {
-    if (strategyPool.isEmpty()) {
-      return "Unknown";
-    }
-    List<String> strategyNames = new ArrayList<>(strategyPool.keySet());
-    return strategyNames.get(iter % strategyNames.size());
   }
 
   private double calculateTotalProfit(Map<Integer, SchedulingPlan> plans) {

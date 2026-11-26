@@ -24,7 +24,7 @@ final class DeltaFastRefiner {
   }
 
   private static final String DELTA_FAST_REFINE_ENABLED_PROPERTY = "taskcoord.deltaFastRefine.enabled";
-  private static final int DELTA_FAST_REFINE_MAX_CANDIDATE_POSITIONS = TuningConfig.getInt("coord.deltaFastRefineMaxCandidatePositions", TuningDefaults.COORD_DELTA_FAST_REFINE_MAX_CANDIDATE_POSITIONS);
+  private static final int INSERTION_CANDIDATE_POSITIONS = 3;
   private static final boolean DELTA_FAST_REFINE_WINDOW_PREFERENCE = TuningConfig.getBoolean("coord.deltaFastRefineWindowPreference", TuningDefaults.COORD_DELTA_FAST_REFINE_WINDOW_PREFERENCE);
   private static final boolean FAST_REFINE_ADJACENT_SWAP_ENABLED = TuningConfig.getBoolean("coord.fastRefineAdjacentSwapEnabled", TuningDefaults.COORD_FAST_REFINE_ADJACENT_SWAP_ENABLED);
   private static final int FAST_REFINE_SWAP_RADIUS = TuningConfig.getInt("coord.fastRefineSwapRadius", TuningDefaults.COORD_FAST_REFINE_SWAP_RADIUS);
@@ -32,15 +32,13 @@ final class DeltaFastRefiner {
   private static final double FAST_REFINE_CONFLICT_WEIGHT = TuningConfig.getDouble("coord.fastRefineConflictWeight", TuningDefaults.COORD_FAST_REFINE_CONFLICT_WEIGHT);
   private static final AdjacentSwapStats ADJACENT_SWAP_STATS = new AdjacentSwapStats();
 
-  private final List<Task> allTasks;
   private final Context context;
   private final PlanUtils.TaskIdMarker previousTaskIds = new PlanUtils.TaskIdMarker();
   private final PlanUtils.TaskIdMarker currentTaskIds = new PlanUtils.TaskIdMarker();
   private final PlanUtils.SnapshotReplayScratch snapshotReplayScratch =
     new PlanUtils.SnapshotReplayScratch();
 
-  DeltaFastRefiner(List<Task> allTasks, Context context) {
-    this.allTasks = allTasks;
+  DeltaFastRefiner(Context context) {
     this.context = context;
   }
 
@@ -54,30 +52,24 @@ final class DeltaFastRefiner {
 
   SchedulingPlan refine(
     Satellite satellite,
-    List<Task> previousOrderedTasks,
+    SchedulingPlan basePlan,
     List<Task> orderedTasks,
     Map<Integer, Integer> assignmentSnapshot,
-    InsertionMode mode,
-    Map<Integer, SatelliteState> stateStore,
-    int currentIteration
+    InsertionMode mode
   ) {
-    SatelliteState state = stateStore.get(satellite.getId());
-    if (state == null || state.bestPlan == null) {
-      return null;
+    if (basePlan == null || !isDeltaFastRefineEnabled()) {
+      return new SchedulingPlan(orderedTasks);
     }
-    TaskDelta cumulativeTaskDelta = collectTaskDelta(state.orderedTasksSnapshot, orderedTasks);
-    TaskDelta roundTaskDelta = collectTaskDelta(previousOrderedTasks, orderedTasks);
-    if (!isFastRefineEligible(roundTaskDelta)) {
-      return null;
-    }
-    List<Task> baseSequence = buildFastRefineBaseSequence(state, cumulativeTaskDelta);
+    List<Task> previousSequence = basePlan.getTaskSequence();
+    TaskDelta taskDelta = collectTaskDelta(previousSequence, orderedTasks);
+    List<Task> baseSequence = taskDelta.retainedTasks;
     if (baseSequence.isEmpty() && orderedTasks.isEmpty()) {
       SchedulingPlan emptyPlan = new SchedulingPlan(new ArrayList<>());
       emptyPlan.setFitness(0.0);
       return emptyPlan;
     }
-    List<Integer> anchorPositions = computeRemovalAnchorPositions(state, roundTaskDelta, baseSequence);
-    List<Task> addedTasks = new ArrayList<>(roundTaskDelta.addedTasks);
+    List<Integer> anchorPositions = computeRemovalAnchorPositions(previousSequence, taskDelta);
+    List<Task> addedTasks = taskDelta.addedTasks;
     int satId = satellite.getId();
     Map<Integer, Double> cachedSortScores = new HashMap<>(addedTasks.size() * 2);
     for (Task task : addedTasks) {
@@ -92,28 +84,15 @@ final class DeltaFastRefiner {
       }
       return Integer.compare(left.getId(), right.getId());
     });
-    int maxCandidatePositions = computeAdaptiveCandidatePositions(currentIteration);
-    SchedulingPlan baselinePlan;
-    if (anchorPositions != null) {
-      baselinePlan = PlanUtils.buildPlanByLimitedInsertion(
-        baseSequence,
-        addedTasks,
-        satellite,
-        mode,
-        maxCandidatePositions,
-        DELTA_FAST_REFINE_WINDOW_PREFERENCE,
-        anchorPositions
-      );
-    } else {
-      baselinePlan = PlanUtils.buildPlanByLimitedInsertion(
-        baseSequence,
-        addedTasks,
-        satellite,
-        mode,
-        maxCandidatePositions,
-        DELTA_FAST_REFINE_WINDOW_PREFERENCE
-      );
-    }
+    SchedulingPlan baselinePlan = PlanUtils.buildPlanByLimitedInsertion(
+      baseSequence,
+      addedTasks,
+      satellite,
+      mode,
+      INSERTION_CANDIDATE_POSITIONS,
+      DELTA_FAST_REFINE_WINDOW_PREFERENCE,
+      anchorPositions
+    );
     baselinePlan.setTaskSequence(filterSequenceByAssignment(baselinePlan.getTaskSequence(), satellite.getId(), assignmentSnapshot));
     return improveWithAdjacentSwaps(baselinePlan, addedTasks, satellite, mode);
   }
@@ -145,12 +124,9 @@ final class DeltaFastRefiner {
       }
     }
     int swapStart = Math.max(0, earliestInsertPos - FAST_REFINE_SWAP_RADIUS);
-    int swapEnd;
-    if (allTasks.size() >= 4000 && latestInsertPos >= 0) {
-      swapEnd = Math.min(n - 1, latestInsertPos + FAST_REFINE_SWAP_FORWARD_RADIUS);
-    } else {
-      swapEnd = n - 1;
-    }
+    int swapEnd = latestInsertPos >= 0
+      ? latestInsertPos + Math.min(FAST_REFINE_SWAP_FORWARD_RADIUS, n - 1 - latestInsertPos)
+      : n - 1;
     int swapPositionCount = Math.max(0, swapEnd - swapStart);
     if (!FAST_REFINE_ADJACENT_SWAP_ENABLED || swapPositionCount == 0) {
       context.materializePlanSchedule(baselinePlan, satellite, mode);
@@ -242,43 +218,24 @@ final class DeltaFastRefiner {
     return true;
   }
 
-  private List<Task> buildFastRefineBaseSequence(SatelliteState state, TaskDelta taskDelta) {
-    List<Task> baseSequence = new ArrayList<>();
-    PlanUtils.TaskIdMarker retainedIds = new PlanUtils.TaskIdMarker();
-    for (Task task : taskDelta.retainedTasks) {
-      retainedIds.add(task.getId());
-    }
-    for (Task task : state.bestPlan.getTaskSequence()) {
-      if (task != null && retainedIds.contains(task.getId())) {
-        baseSequence.add(task);
-      }
-    }
-    return baseSequence;
-  }
-
   private static List<Integer> computeRemovalAnchorPositions(
-    SatelliteState state,
-    TaskDelta roundTaskDelta,
-    List<Task> baseSequence
+    List<Task> previousSequence,
+    TaskDelta taskDelta
   ) {
-    if (roundTaskDelta.removedTasks.isEmpty()) {
+    if (taskDelta.removedTasks.isEmpty()) {
       return null;
     }
     PlanUtils.TaskIdMarker removedIds = new PlanUtils.TaskIdMarker();
-    for (Task task : roundTaskDelta.removedTasks) {
+    for (Task task : taskDelta.removedTasks) {
       removedIds.add(task.getId());
-    }
-    PlanUtils.TaskIdMarker baseIds = new PlanUtils.TaskIdMarker();
-    for (Task task : baseSequence) {
-      baseIds.add(task.getId());
     }
     List<Integer> anchors = new ArrayList<>();
     int retainedCount = 0;
-    for (Task task : state.bestPlan.getTaskSequence()) {
+    for (Task task : previousSequence) {
       if (task == null) continue;
       if (removedIds.contains(task.getId())) {
         anchors.add(retainedCount);
-      } else if (baseIds.contains(task.getId())) {
+      } else {
         retainedCount++;
       }
     }
@@ -302,35 +259,25 @@ final class DeltaFastRefiner {
     List<Task> addedTasks = new ArrayList<>();
     List<Task> removedTasks = new ArrayList<>();
     for (Task task : currentTasks) {
-      if (task == null) {
-        continue;
-      }
-      if (previousTaskIds.contains(task.getId())) {
-        retainedTasks.add(task);
-      } else {
+      if (task != null && !previousTaskIds.contains(task.getId())) {
         addedTasks.add(task);
       }
     }
     for (Task task : previousTasks) {
-      if (task != null && !currentTaskIds.contains(task.getId())) {
+      if (task == null) {
+        continue;
+      }
+      if (currentTaskIds.contains(task.getId())) {
+        retainedTasks.add(task);
+      } else {
         removedTasks.add(task);
       }
     }
     return new TaskDelta(retainedTasks, addedTasks, removedTasks);
   }
 
-  private boolean isFastRefineEligible(TaskDelta roundTaskDelta) {
-    return roundTaskDelta != null && isDeltaFastRefineEnabled();
-  }
-
   private boolean isDeltaFastRefineEnabled() {
     return Boolean.parseBoolean(System.getProperty(DELTA_FAST_REFINE_ENABLED_PROPERTY, "true"));
-  }
-
-  private int computeAdaptiveCandidatePositions(int currentIteration) {
-    boolean enableOptimization = allTasks.size() >= 4000;
-    int optimizedPositions = (currentIteration < 5) ? 4 : 3;
-    return enableOptimization ? optimizedPositions : DELTA_FAST_REFINE_MAX_CANDIDATE_POSITIONS;
   }
 
   private List<Task> filterSequenceByAssignment(

@@ -1,7 +1,9 @@
 package operator.insertion;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.Collections;
@@ -50,7 +52,7 @@ class GreedyInsertionTest {
     Task task = new Task(2, 0.0, 0.0, 10, 2);
     TimeWindow window = irregularTimeWindow(
       0, 2,
-      1.4, 4.2, 8.9, 12.5, 13.0, 14.0, 15.0
+      1.4, 4.2, 8.9, 12.5, 13.0, 14.0, 15.0, 15.4
     );
     task.addTimeWindowsForSatellite(0, List.of(window));
 
@@ -64,6 +66,28 @@ class GreedyInsertionTest {
     ScheduledTask scheduledTask = result.getTask();
     assertSame(window.getAttitudeRecord(4), scheduledTask.getStartRecord());
     assertSame(window.getAttitudeRecord(6), scheduledTask.getEndRecord());
+  }
+
+  @Test
+  void excludesFractionalFinalSampleInNormalAndRankedInsertion() {
+    Task previous = new Task(1, 0.0, 0.0, 1, 1);
+    TimeWindow previousWindow = irregularTimeWindow(0, 1, 0.0, 1.0);
+    ScheduledTask scheduledPrevious = new ScheduledTask(previous);
+    scheduledPrevious.setSchedule(previousWindow, previousWindow.getAttitudeRecord(0),
+      previousWindow.getAttitudeRecord(1));
+
+    Task task = new Task(2, 0.0, 0.0, 10, 2);
+    TimeWindow window = irregularTimeWindow(0, 2, 1.4, 4.2, 8.9, 12.5, 13.0, 14.0, 14.6);
+    task.addTimeWindowsForSatellite(0, List.of(window));
+    List<ScheduledTask> schedule = List.of(scheduledPrevious);
+    GreedyInsertion insertion = new GreedyInsertion();
+
+    assertNull(insertion.findBestPosition(task, 0, schedule));
+    assertNull(insertion.findBestPositionWithWindowPreference(task, 0, schedule, 0.1));
+    assertFalse(insertion.findBestPositionInto(task, 0, schedule, new GreedyInsertion.ReusableInsertionResult()));
+    assertFalse(insertion.findBestPositionWithWindowPreferenceInto(task, 0, schedule, 0.1,
+      new GreedyInsertion.WindowPreferenceStats(), new GreedyInsertion.ReusableInsertionResult()));
+    assertEquals(0, insertion.evaluateWindowPreferenceStats(task, 0, schedule, 0.1).getTop1HitCount());
   }
 
   private static TimeWindow timeWindow(int satelliteId, int taskId, int startSecond, int endSecond) {

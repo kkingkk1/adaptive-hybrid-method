@@ -33,9 +33,6 @@ public class RunSingleParentConfig {
   private static final int DEFAULT_N_RUN = 1;
   private static final Path DEFAULT_BASELINE_FILE =
     Paths.get("outputs", "run-single-parent-baseline.properties");
-  private static final int SMALL_TASK_THRESHOLD = 500;
-  private static final int SMALL_TASK_ASSIGNMENT_STRATEGY = 7;
-  private static final int LARGE_TASK_ASSIGNMENT_STRATEGY = 8;
   private static final boolean DEFAULT_ENABLE_DELTA_FAST_REFINE = true;
   private static final boolean DEFAULT_ENABLE_LOCAL_REFINE_HOT_START_BUDGET = true;
   private static final double DEBUG_POPULATION_FACTOR = 2.5;
@@ -69,7 +66,6 @@ public class RunSingleParentConfig {
     private final Integer nPopOverride;
     private final Integer maxFesOverride;
     private final Double populationFactorOverride;
-    private final int assignmentStrategy;
 
     private RunArguments(
       boolean enableDeltaFastRefine,
@@ -81,8 +77,7 @@ public class RunSingleParentConfig {
       int nRun,
       Integer nPopOverride,
       Integer maxFesOverride,
-      Double populationFactorOverride,
-      int assignmentStrategy) {
+      Double populationFactorOverride) {
       this.enableDeltaFastRefine = enableDeltaFastRefine;
       this.enableLocalRefineHotStartBudget = enableLocalRefineHotStartBudget;
       this.dataDir = dataDir;
@@ -93,7 +88,6 @@ public class RunSingleParentConfig {
       this.nPopOverride = nPopOverride;
       this.maxFesOverride = maxFesOverride;
       this.populationFactorOverride = populationFactorOverride;
-      this.assignmentStrategy = assignmentStrategy;
     }
   }
 
@@ -229,7 +223,6 @@ public class RunSingleParentConfig {
     Integer nPopOverride = args.length > 7 ? parseOptionalIntegerArg(args[7]) : null;
     Integer maxFesOverride = args.length > 8 ? parseOptionalIntegerArg(args[8]) : null;
     Double populationFactorOverride = args.length > 9 ? parseOptionalDoubleArg(args[9]) : null;
-    int assignmentStrategy = defaultAssignmentStrategy(numTasks);
     validateArgs(
       numTasks,
       numSatellites,
@@ -249,8 +242,7 @@ public class RunSingleParentConfig {
       nRun,
       nPopOverride,
       maxFesOverride,
-      populationFactorOverride,
-      assignmentStrategy
+      populationFactorOverride
     );
   }
 
@@ -290,12 +282,6 @@ public class RunSingleParentConfig {
       seed,
       true
     );
-  }
-
-  private static int defaultAssignmentStrategy(int numTasks) {
-    return numTasks <= SMALL_TASK_THRESHOLD
-      ? SMALL_TASK_ASSIGNMENT_STRATEGY
-      : LARGE_TASK_ASSIGNMENT_STRATEGY;
   }
 
   private static boolean parseBooleanSwitch(String rawValue, String label) {
@@ -955,22 +941,18 @@ public class RunSingleParentConfig {
       );
       List<Task> allTasks = dataSet.taskList;
       List<Satellite> templateSatellites = dataSet.satelliteList;
-      int computedDefaultAssignmentStrategy = defaultAssignmentStrategy(arguments.numTasks);
-
       System.out.printf(
-        "[RunSingleParentConfig] numTasks=%d, assignmentStrategy=%d, computedDefaultAssignmentStrategy=%d, configCsv=%s, algorithmIndex=%d, mode=standalone-greedy, generationLog=%s, logInterval=%d, sourceVersion=2026-07-24-single-algorithm-optimizer%n",
+        "[RunSingleParentConfig] numTasks=%d, assignmentStrategy=%d, configCsv=%s, algorithmIndex=%d, mode=standalone-greedy, generationLog=%s, logInterval=%d, sourceVersion=2026-07-24-single-algorithm-optimizer%n",
         arguments.numTasks,
-        arguments.assignmentStrategy,
-        computedDefaultAssignmentStrategy,
+        Initialize.DEFAULT_STRATEGY_INDEX,
         configToCsv(arguments.config),
         arguments.config[0],
         runOptions.generationLogEnabled,
         runOptions.logInterval
       );
 
-      List<List<Integer>> initialAssignmentBySatellite = arguments.assignmentStrategy >= 0
-        ? Initialize.initializeWithStrategy(allTasks, templateSatellites, arguments.assignmentStrategy)
-        : Initialize.initialize(allTasks, templateSatellites);
+      List<List<Integer>> initialAssignmentBySatellite = Initialize.initializeWithStrategy(
+        allTasks, templateSatellites, Initialize.DEFAULT_STRATEGY_INDEX);
       AssignTaskOperator.assignTaskToSatellites(
         initialAssignmentBySatellite,
         allTasks,

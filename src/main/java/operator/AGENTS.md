@@ -152,6 +152,7 @@ static SurvivorSelectResult survivorSelect(List<double[]> offspringPop, List<dou
 
 - GREEDY 的普通与窗口偏好扫描使用 `TimeWindow.getAttitudeRecordTimesUnsafe()` 读取秒数缓存，先检查最小转换时间间隔，再获取姿态记录对象。缓存不适用时走原对象读取路径；候选顺序和首个可行点规则不变。
 - `GreedyInsertion` 默认是逐窗“第一个可行点”实现；窗口偏好路径会先做窗口排序，再逐窗尝试可行起点。
+- GREEDY 的普通和窗口偏好扫描均将观测起止索引限制在第二条至倒数第二条。空调度快路径从第二条开始，窗口记录数门槛保证终点也在内部。原始姿态记录保留在 `TimeWindow` 中。 [窗边界与复跑证据](../../../../vault/Results/Evidence/id3-greedy-interior-attitudes/evidence.md)
 - `PlanUtils.generateSchedule(..., true, ...)` 和 `buildPlanByLimitedInsertion(..., true, ...)` 可以把同一条窗口偏好路径只开给选定任务；`DeltaFastRefiner` 默认也会把这条路径接到有限候选插入上。
 - 如果继续优化 `GREEDY`，优先看 `findFirstFeasibleInsertion()` 的窗口内起点剪枝、边界过滤和 `ScheduledTask` 分配；`MAX_REMAINING_CAPACITY` 更偏窗口级选择，不适合作为主要优化方向。
 - 详细 GREEDY 优化历史、撤回项和 JFR 证据见 `vault/Knowledge/Operator-GREEDY-Optimization-History.md`；模块摘要只保留当前实现判断。

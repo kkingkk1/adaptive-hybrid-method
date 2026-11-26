@@ -583,6 +583,55 @@ public class PopulationManager {
   }
 
   /**
+   * Run one full-vector parent update with an exact candidate allowance and global Top-N.
+   * The parent sees the entire input population even when only a tail batch is affordable.
+   */
+  public int processBudgetedParentUpdate(int parentAlg, int parentNum, int allowance,
+    NewPopulationGetter generator) throws Exception {
+    List<double[]> parents = state.getPop();
+    List<Double> parentFit = state.getPopFit();
+    int size = parents.size();
+    int count = Math.min(size, allowance);
+    if (count <= 0) {
+      throw new IllegalArgumentException("Parent update allowance must be positive");
+    }
+
+    int[] indices = new int[count];
+    if (count == size) {
+      Arrays.setAll(indices, i -> i);
+    } else {
+      System.arraycopy(state.getCachedFitnessRankDesc(), 0, indices, 0, count);
+    }
+    List<Boolean> mask = ListUtils.fill1DListBoolean(size, false);
+    for (int index : indices) {
+      mask.set(index, true);
+    }
+
+    ParentUpdateResult update = generator.getNewPopUpdated(
+      state.getPbestSolution(), state.getGbestSolution(), parentAlg, mask, indices, parents, parentFit);
+    List<double[]> candidates = update.getUpdatedPopulation();
+    if (candidates.size() != count || update.hasEvaluatedFitness()) {
+      throw new IllegalStateException("Expected " + count + " unevaluated candidates from parent "
+        + parentAlg + ", got " + candidates.size());
+    }
+
+    // GA can reuse its offspring arrays on the next call.
+    List<double[]> offspring = deepCopyPopulation(candidates, D);
+    List<Double> offspringFit = fitnessEvaluator.evaluate(offspring);
+    SurvivorSelect.SurvivorSelectResult survivors =
+      SurvivorSelect.survivorSelectElitistBestN(offspring, parents, offspringFit, parentFit, size);
+    populationSetter.setPop(survivors.pop);
+    populationSetter.setPopFit(survivors.popFit);
+    PbestRebuildResult pbest = rebuildPbest(parents, state.getPbestSolution(), state.getPbestFit(), survivors.pop);
+    populationSetter.setPbestSolution(pbest.pbestSolution);
+    populationSetter.setPbestFit(pbest.pbestFit);
+    state.incrementItera(offspringFit.size());
+    state.addTotalUpdatedInd(offspringFit.size());
+    recordIterationEvalCost(parentNum, offspringFit.size());
+    return offspringFit.size();
+  }
+
+  /**
    * Processing OA2 Update Results
    */
   public void processParent2Update(int parent2) throws Exception {

@@ -1,0 +1,287 @@
+{
+  "id": "insert-candidates-fixed3-20261125",
+  "source_metadata": {
+    "git_head": "4cb391b6f8edef97b547f35165067f49eb56fb21",
+    "before_cwd": "D:\\Temp\\autohyb-insert3-before-ya1kgmbx.cw3",
+    "after_cwd": "D:\\Temp\\autohyb-insert3-afterscore-ekj1i3im.tbk",
+    "seed_table_sha256": "3cbbdd92cdeb2646ca7fa52a6d51e0ba472fcd74576e4f1416b23d7cf559d1d6",
+    "changed_files": {
+      "src/main/java/common/TuningDefaults.java": {
+        "before": "6bd367b21e326087584ac7abd053897db760f7d6352cbd0a5c75cf1ffcb7ed64",
+        "after": "ee71a6b600ef096d02c0cc96c15d6dc30eb6286e8670c135fba10dbdad5b1cde"
+      },
+      "src/main/java/main/AssignmentDeltaEvaluator.java": {
+        "before": "25e54112d04d58a43d684f5b5917d15d5668afa88539f47d25cb09e8443a78fc",
+        "after": "8de933288380ba20c1bc05bd210a12860d34447f62bbfecd33e24626fdceab74"
+      },
+      "src/main/java/main/DeltaFastRefiner.java": {
+        "before": "49c7ca777141ac8c3624afe9d39260730fa57e95da6290b73bcaea7768415445",
+        "after": "ac49cebaf81875dca9cb2bc71ac6eab0bc74b46563671395181fc5b53766617b"
+      },
+      "src/main/java/main/TaskAllocationCoordinator.java": {
+        "before": "27be7b56d23a0a5ec81ed0293eeea50046f997c75d8d36deaa14a00ef7170842",
+        "after": "10ab974fc6ef9426f11d96223f601d43c37db063043d509a1ea36310b930c49c"
+      },
+      "tuning.properties": {
+        "before": "9bc893255f0c564bead8ca421153ffd329470fb0937fe12ed8cfe5b3f1f452e2",
+        "after": "a09b13a39a0a0590a13ccf97a24c34e5cc89cf956410a097850fc814d5085328"
+      }
+    }
+  },
+  "conditions": {
+    "config": [
+      2,
+      9,
+      0,
+      0,
+      0,
+      2
+    ],
+    "insertion": "GREEDY",
+    "deterministic": true,
+    "seed_source": "native290002",
+    "per_run": [
+      0,
+      1,
+      2
+    ],
+    "n_run_per_process": 1,
+    "deltaFastRefine": true,
+    "localRefineHotStartBudget": true,
+    "objective": "RunSingleHybridConfig optimizedProfit with transition-slack bonus"
+  },
+  "data": {
+    "path": "vault/Results/Evidence/insert-candidates-fixed3-20261125/data.csv",
+    "sha256": "919cee430cc627601157f2a1eedff4a2977f3d7f02b118285c7f55a034fdaa70"
+  },
+  "commands": {
+    "path": "outputs/insert-candidates-fixed3-20261125/commands.jsonl",
+    "sha256": "14de739b81e3ff66621915334c1c1a4e989abf93d0c2dd8d739c145f8302dd8f"
+  },
+  "preflight": {
+    "path": "outputs/insert-candidates-fixed3-20261125/preflight.json",
+    "sha256": "4b8072c27b2b1592c569fe77a2d0b29e77d103cc4df7021cc31d90e101bcfc29"
+  },
+  "raw_run_index": {
+    "path": "outputs/insert-candidates-fixed3-20261125/runs.json",
+    "sha256": "567e9d05edcdc052d767cf420d266ab45223f1cdda9858dc2d41c789df55dd38"
+  },
+  "runs": [
+    {
+      "scene": "1000-10-0-0-12",
+      "per_run": 0,
+      "versions": {
+        "before": {
+          "seed": "1138252824073983",
+          "seed_id": 10,
+          "log": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r0.before.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r0.before.properties",
+          "log_sha256": "6d6f7680ea421a58a0357fa0a1687fa33882b1fbd6f20d9708b346b3ed04d3d8",
+          "result_sha256": "5888ce3b2c000f0b5c4b4a869327cab152202e9771b7d6ad31fc86d6d47a6350",
+          "nPop": "195",
+          "maxFes": "19500",
+          "bestProfit": "2675.0015118922097",
+          "profitRatio": "48.01654122944192",
+          "elapsedMillis": "4203",
+          "assignedTaskCount": "615",
+          "totalPossibleFitness": "5571"
+        },
+        "after": {
+          "seed": "1138252824073983",
+          "seed_id": 10,
+          "log": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r0.after.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r0.after.properties",
+          "log_sha256": "16ceafb610c3bb5ab0298af6e99caf8f076fb353079e6bf93dc74f48d0ce0e48",
+          "result_sha256": "3aca5c338125ffc2b984664cf4e3e3aba4c03c02d5640767ee03688a08466986",
+          "nPop": "195",
+          "maxFes": "19500",
+          "bestProfit": "2668.0015566981565",
+          "profitRatio": "47.8908913426343",
+          "elapsedMillis": "3090",
+          "assignedTaskCount": "615",
+          "totalPossibleFitness": "5571"
+        }
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "per_run": 1,
+      "versions": {
+        "before": {
+          "seed": "1138252824073984",
+          "seed_id": 11,
+          "log": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r1.before.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r1.before.properties",
+          "log_sha256": "179b9adfb43b988b11bbf200008780cc5b5cd74b104ab776d03a031c1d2248e8",
+          "result_sha256": "6da4c62d37342bcdc9e601fe8172cb3e7b497fcbb3dbfddaf424b2677ba2d60e",
+          "nPop": "195",
+          "maxFes": "19500",
+          "bestProfit": "2680.00152950277",
+          "profitRatio": "48.10629203918094",
+          "elapsedMillis": "6504",
+          "assignedTaskCount": "615",
+          "totalPossibleFitness": "5571"
+        },
+        "after": {
+          "seed": "1138252824073984",
+          "seed_id": 11,
+          "log": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r1.after.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r1.after.properties",
+          "log_sha256": "30be1a5d9ef1343e3fa63f8f30ad4d3e4edee8e70a9f54bd1af45b86eaa46217",
+          "result_sha256": "220254a8bd449445be6d27bcd6c0641ad30d342b4e22c18eb69286a43902c175",
+          "nPop": "195",
+          "maxFes": "19500",
+          "bestProfit": "2654.0015705139135",
+          "profitRatio": "47.6395902084709",
+          "elapsedMillis": "6325",
+          "assignedTaskCount": "615",
+          "totalPossibleFitness": "5571"
+        }
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "per_run": 2,
+      "versions": {
+        "before": {
+          "seed": "1138252824073985",
+          "seed_id": 12,
+          "log": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r2.before.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r2.before.properties",
+          "log_sha256": "916766740d9e859e6b74d51e29087a2ccd518c75f60757cc40cd03a8a58378b9",
+          "result_sha256": "521bbb0577679b3ae3bf1e05968f4eb0f56bbe7bb80478cf4ce4596b96d6591a",
+          "nPop": "195",
+          "maxFes": "19500",
+          "bestProfit": "2659.001520909759",
+          "profitRatio": "47.72933981169914",
+          "elapsedMillis": "3164",
+          "assignedTaskCount": "615",
+          "totalPossibleFitness": "5571"
+        },
+        "after": {
+          "seed": "1138252824073985",
+          "seed_id": 12,
+          "log": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r2.after.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/1000-10-0-0-12.r2.after.properties",
+          "log_sha256": "7f30556cb1094d30b5b2bb0003c6121cb9bd85d2cf0371eb3d75a70fe063be6c",
+          "result_sha256": "758060e861f9e5c3bd964dcf3c9b35f1b84c96c1167180b4e125d50ded1a8a6c",
+          "nPop": "195",
+          "maxFes": "19500",
+          "bestProfit": "2677.001463932962",
+          "profitRatio": "48.05244056601978",
+          "elapsedMillis": "3784",
+          "assignedTaskCount": "615",
+          "totalPossibleFitness": "5571"
+        }
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 0,
+      "versions": {
+        "before": {
+          "seed": "1162391149189821",
+          "seed_id": 10,
+          "log": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r0.before.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r0.before.properties",
+          "log_sha256": "5c4d563daed4a9a143d7ae9fff9d369f9221cbe176f446d624e7ad865a389b08",
+          "result_sha256": "720b50dcef1d5e68d191df933acec73bff635e805e118cfc726ec48c7f6b25a1",
+          "nPop": "403",
+          "maxFes": "40250",
+          "bestProfit": "14631.005454200531",
+          "profitRatio": "66.96725308586842",
+          "elapsedMillis": "11220",
+          "assignedTaskCount": "4000",
+          "totalPossibleFitness": "21848"
+        },
+        "after": {
+          "seed": "1162391149189821",
+          "seed_id": 10,
+          "log": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r0.after.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r0.after.properties",
+          "log_sha256": "163ab4fcaf22cf8cd4cf5387f1e0fe87948d38883a15c51c99170fa19961c689",
+          "result_sha256": "d925d569528a84cacd08c383e41c1980d8214baa302e3c4eafb56312a31a6218",
+          "nPop": "403",
+          "maxFes": "40250",
+          "bestProfit": "14633.005513529126",
+          "profitRatio": "66.97640751340684",
+          "elapsedMillis": "10868",
+          "assignedTaskCount": "4000",
+          "totalPossibleFitness": "21848"
+        }
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 1,
+      "versions": {
+        "before": {
+          "seed": "1162391149189822",
+          "seed_id": 11,
+          "log": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r1.before.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r1.before.properties",
+          "log_sha256": "20821e9837e903423fa92fed98b5fbe2e6c43695aabf85e32aba4994f860e301",
+          "result_sha256": "c13fade8de563ab61ed169d8a1969dbf9ec83dc725c1d3a1708a1a9d03416073",
+          "nPop": "403",
+          "maxFes": "40250",
+          "bestProfit": "14607.005297848535",
+          "profitRatio": "66.85740249839132",
+          "elapsedMillis": "20559",
+          "assignedTaskCount": "4000",
+          "totalPossibleFitness": "21848"
+        },
+        "after": {
+          "seed": "1162391149189822",
+          "seed_id": 11,
+          "log": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r1.after.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r1.after.properties",
+          "log_sha256": "fa17d00c21147e566a42b926bede64c152c31b064b6f42313dec4fc079fb1d03",
+          "result_sha256": "ba00e9c7c5e5488cfc29dc67d935dfce5631a2681a09bf3135850907ac3e4ab7",
+          "nPop": "403",
+          "maxFes": "40250",
+          "bestProfit": "14649.005285451569",
+          "profitRatio": "67.04963971737261",
+          "elapsedMillis": "23964",
+          "assignedTaskCount": "4000",
+          "totalPossibleFitness": "21848"
+        }
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "per_run": 2,
+      "versions": {
+        "before": {
+          "seed": "1162391149189823",
+          "seed_id": 12,
+          "log": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r2.before.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r2.before.properties",
+          "log_sha256": "c4210851cbb8ac243dfc7e6b7890bfc49b49d22d3a714769a4baa4f61dc64097",
+          "result_sha256": "e3016cf58ac4364ce2c263596615adc343c25041ef1ea39b982cb8ec1cd0f80f",
+          "nPop": "403",
+          "maxFes": "40250",
+          "bestProfit": "14598.005340545174",
+          "profitRatio": "66.8162089918765",
+          "elapsedMillis": "19045",
+          "assignedTaskCount": "4000",
+          "totalPossibleFitness": "21848"
+        },
+        "after": {
+          "seed": "1162391149189823",
+          "seed_id": 12,
+          "log": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r2.after.log",
+          "result": "outputs/insert-candidates-fixed3-20261125/4000-40-0-0-6.r2.after.properties",
+          "log_sha256": "a4b5d6f35c7820f0915992e38fda0fa5a381fba69cd857692d1a95a5d56eef3a",
+          "result_sha256": "1a390127c8f34b0f6d21ee6ccc5fc7c47ccce8848da562d5daaea699e61b19b1",
+          "nPop": "403",
+          "maxFes": "40250",
+          "bestProfit": "14630.005321675404",
+          "profitRatio": "66.96267540129716",
+          "elapsedMillis": "21443",
+          "assignedTaskCount": "4000",
+          "totalPossibleFitness": "21848"
+        }
+      }
+    }
+  ]
+}

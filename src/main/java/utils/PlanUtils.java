@@ -166,6 +166,14 @@ public class PlanUtils {
       }
     }
 
+    private void remove(int taskId) {
+      if (usesSparseFallback(taskId)) {
+        sparseIds.remove(taskId);
+      } else {
+        marks[taskId] = 0;
+      }
+    }
+
     private static boolean usesSparseFallback(int taskId) {
       return taskId < 0 || taskId > MAX_DENSE_TASK_ID;
     }
@@ -978,7 +986,7 @@ public class PlanUtils {
   ) {
     replayScratch.prepare(taskSequence.size(), scheduledIdsSnapshot);
     return replayScheduleRangeInPlace(
-      taskSequence, satellite, mode, scheduleSnapshot, startIndex, endIndex, replayScratch);
+      taskSequence, satellite, mode, scheduleSnapshot, startIndex, endIndex, replayScratch, null);
   }
 
   /** Continues a prepared replay, retaining its task-id marker and rollback log. */
@@ -991,7 +999,7 @@ public class PlanUtils {
     SnapshotReplayScratch replayScratch
   ) {
     return replayScheduleRangeInPlace(
-      taskSequence, satellite, mode, scheduleSnapshot, startIndex, taskSequence.size(), replayScratch);
+      taskSequence, satellite, mode, scheduleSnapshot, startIndex, taskSequence.size(), replayScratch, null);
   }
 
   private static List<ScheduledTask> replayScheduleRangeInPlace(
@@ -1001,7 +1009,8 @@ public class PlanUtils {
     List<ScheduledTask> scheduleSnapshot,
     int startIndex,
     int endIndex,
-    SnapshotReplayScratch replayScratch
+    SnapshotReplayScratch replayScratch,
+    Set<Integer> windowPreferenceTaskIds
   ) {
     if (mode == null) mode = InsertionMode.GREEDY;
     int satelliteId = satellite.getId();
@@ -1018,8 +1027,21 @@ public class PlanUtils {
       int insertIndex;
       ScheduledTask insertedTask;
       if (greedyInsertion != null) {
-        if (!greedyInsertion.findBestPositionInto(
-          task, satelliteId, scheduleSnapshot, replayScratch.greedyResult)) continue;
+        boolean useWindowPreference = windowPreferenceTaskIds != null
+          && windowPreferenceTaskIds.contains(task.getId());
+        GreedyInsertion.WindowPreferenceStats stats =
+          useWindowPreference && WINDOW_PREFERENCE_STATS_ENABLED
+            ? new GreedyInsertion.WindowPreferenceStats()
+            : null;
+        boolean inserted = useWindowPreference
+          ? greedyInsertion.findBestPositionWithWindowPreferenceInto(
+            task, satelliteId, scheduleSnapshot, 0.0, stats, replayScratch.greedyResult)
+          : greedyInsertion.findBestPositionInto(
+            task, satelliteId, scheduleSnapshot, replayScratch.greedyResult);
+        if (stats != null) {
+          WINDOW_PREFERENCE_SUMMARY.get().mergeFrom(stats);
+        }
+        if (!inserted) continue;
         insertIndex = replayScratch.greedyResult.getInsertIndex();
         insertedTask = replayScratch.greedyResult.getTask();
       } else {
@@ -1058,8 +1080,13 @@ public class PlanUtils {
     /** Removes replay insertions in reverse order, restoring the exact original prefix. */
     public void rollback(List<ScheduledTask> scheduleSnapshot) {
       while (insertedCount > 0) {
-        scheduleSnapshot.remove(insertedIndices[--insertedCount]);
+        ScheduledTask removed = scheduleSnapshot.remove(insertedIndices[--insertedCount]);
+        scheduledTaskIds.remove(removed.getTaskId());
       }
+    }
+
+    private void keepPrefixInsertions() {
+      insertedCount = 0;
     }
   }
 
@@ -1211,55 +1238,10 @@ public class PlanUtils {
     int maxCandidatePositions,
     boolean enableWindowPreferenceForGreedy
   ) {
-    if (baseSequence == null || addedTasks == null || satellite == null) {
-      throw new IllegalArgumentException("Base sequence, added tasks, and satellite cannot be null");
-    }
-    int candidateLimit = Math.max(1, maxCandidatePositions);
-    Set<Integer> windowPreferenceTaskIds = enableWindowPreferenceForGreedy
-      ? collectTaskIds(addedTasks)
-      : null;
-    List<Task> workingSequence = deduplicateTaskSequence(baseSequence);
-    List<ScheduledTask> currentSchedule = null;
-    // 任务级预筛：维护当前 schedule 状态，大规模场景下跳过全窗口被堵的任务
-    boolean enablePreFilter = addedTasks.size() + baseSequence.size() >= 4000;
-    for (Task task : addedTasks) {
-      if (task == null || containsTaskId(workingSequence, task.getId())) {
-        continue;
-      }
-      // 预筛：所有窗口被堵死则跳过候选位置评估
-      if (enablePreFilter) {
-        currentSchedule = ensureLimitedInsertionContextSchedule(
-            currentSchedule, workingSequence, satellite, mode);
-        if (!currentSchedule.isEmpty()
-            && isTaskFullyBlocked(task, satellite.getId(), currentSchedule)) {
-          workingSequence.add(task);
-          continue;
-        }
-      }
-      Set<Integer> taskWindowPref =
-        windowPreferenceTaskIds != null && windowPreferenceTaskIds.contains(task.getId())
-          ? Collections.singleton(task.getId())
-          : null;
-      List<Integer> candidatePositions = buildCandidateInsertPositions(workingSequence.size(), candidateLimit);
-      SchedulingPlan bestPlan = selectBestLimitedInsertionPlan(
-          workingSequence, task, satellite, mode, taskWindowPref, candidatePositions);
-      if (bestPlan == null) {
-        workingSequence.add(task);
-      } else {
-        workingSequence = new ArrayList<>(bestPlan.getTaskSequence());
-        if (currentSchedule != null) {
-          currentSchedule = bestPlan.getSchedule();
-        }
-      }
-    }
-    SchedulingPlan finalPlan = new SchedulingPlan(workingSequence);
-    evaluatePlanWithSelectiveWindowPreference(
-      finalPlan,
-      satellite,
-      mode,
-      windowPreferenceTaskIds
+    return buildPlanByLimitedInsertion(
+      baseSequence, addedTasks, satellite, mode, maxCandidatePositions,
+      enableWindowPreferenceForGreedy, null
     );
-    return finalPlan;
   }
 
   /**
@@ -1284,22 +1266,9 @@ public class PlanUtils {
       ? collectTaskIds(addedTasks)
       : null;
     List<Task> workingSequence = deduplicateTaskSequence(baseSequence);
-    List<ScheduledTask> currentSchedule = null;
-    // 任务级预筛：维护当前 schedule 状态，大规模场景下跳过全窗口被堵的任务
-    boolean enablePreFilter = addedTasks.size() + baseSequence.size() >= 4000;
     for (Task task : addedTasks) {
       if (task == null || containsTaskId(workingSequence, task.getId())) {
         continue;
-      }
-      // 预筛：所有窗口被堵死则跳过候选位置评估
-      if (enablePreFilter) {
-        currentSchedule = ensureLimitedInsertionContextSchedule(
-            currentSchedule, workingSequence, satellite, mode);
-        if (!currentSchedule.isEmpty()
-            && isTaskFullyBlocked(task, satellite.getId(), currentSchedule)) {
-          workingSequence.add(task);
-          continue;
-        }
       }
       Set<Integer> taskWindowPref =
         windowPreferenceTaskIds != null && windowPreferenceTaskIds.contains(task.getId())
@@ -1307,15 +1276,12 @@ public class PlanUtils {
           : null;
       List<Integer> candidatePositions = buildCandidateInsertPositions(
           workingSequence.size(), candidateLimit, anchorPositions);
-      SchedulingPlan bestPlan = selectBestLimitedInsertionPlan(
+      List<Task> bestSequence = selectBestLimitedInsertionSequence(
           workingSequence, task, satellite, mode, taskWindowPref, candidatePositions);
-      if (bestPlan == null) {
+      if (bestSequence == null) {
         workingSequence.add(task);
       } else {
-        workingSequence = new ArrayList<>(bestPlan.getTaskSequence());
-        if (currentSchedule != null) {
-          currentSchedule = bestPlan.getSchedule();
-        }
+        workingSequence = bestSequence;
       }
     }
     SchedulingPlan finalPlan = new SchedulingPlan(workingSequence);
@@ -1359,23 +1325,7 @@ public class PlanUtils {
     return false;
   }
 
-  private static List<ScheduledTask> ensureLimitedInsertionContextSchedule(
-      List<ScheduledTask> currentSchedule,
-      List<Task> workingSequence,
-      Satellite satellite,
-      InsertionMode mode
-  ) {
-    if (currentSchedule != null) {
-      return currentSchedule;
-    }
-    if (workingSequence == null || workingSequence.isEmpty()) {
-      return Collections.emptyList();
-    }
-    SchedulingPlan contextPlan = new SchedulingPlan(workingSequence);
-    return generateSchedule(contextPlan, satellite, mode);
-  }
-
-  private static SchedulingPlan selectBestLimitedInsertionPlan(
+  private static List<Task> selectBestLimitedInsertionSequence(
       List<Task> workingSequence,
       Task task,
       Satellite satellite,
@@ -1383,7 +1333,11 @@ public class PlanUtils {
       Set<Integer> taskWindowPref,
       List<Integer> candidatePositions
   ) {
-    SchedulingPlan bestPlan = null;
+    if (mode == InsertionMode.GREEDY && candidatePositions.size() > 1) {
+      return selectBestGreedyInsertionSequence(
+        workingSequence, task, satellite, taskWindowPref, candidatePositions);
+    }
+    List<Task> bestSequence = null;
     double bestFitness = Double.NEGATIVE_INFINITY;
     boolean useSnapshot = taskWindowPref == null && candidatePositions.size() > 1
         && !workingSequence.isEmpty();
@@ -1419,62 +1373,49 @@ public class PlanUtils {
           + calculateNormalizedSlackBonus(schedule);
       if (fitness > bestFitness) {
         bestFitness = fitness;
-        bestPlan = new SchedulingPlan(trialSequence);
-        bestPlan.setSchedule(schedule);
-        bestPlan.setFitness(fitness);
+        bestSequence = trialSequence;
       }
     }
-    return bestPlan;
+    return bestSequence;
   }
 
-  /**
-   * 任务级预筛：检查任务的所有时间窗是否都被当前 schedule 堵死。
-   * 如果每个窗口内都找不到足够的空闲间隙容纳任务，则返回 true（可跳过）。
-   * 仅在大规模场景（4000+ 任务）下调用，O(windows × schedule) 复杂度。
-   */
-  private static boolean isTaskFullyBlocked(Task task, int satelliteId,
-      List<ScheduledTask> currentSchedule) {
-    List<TimeWindow> windows = task.getTimeWindowsForSatellite(satelliteId);
-    if (windows == null || windows.isEmpty()) {
-      return true;
-    }
-    int taskDuration = task.getImagingDuration();
-    for (TimeWindow window : windows) {
-      if (!window.canAccommodateTask(taskDuration)) {
-        continue;
-      }
-      double wStart = window.getStartTime();
-      double wEnd = window.getEndTime();
-      // 收集与此窗口重叠的已调度任务的占用区间，检查是否存在足够间隙
-      double gapStart = wStart;
-      boolean hasGap = false;
-      for (ScheduledTask st : currentSchedule) {
-        double stStart = st.getStartTime();
-        double stEnd = st.getEndTime();
-        if (stStart >= wEnd) break;  // schedule 按时间排序，后续不会重叠
-        if (stEnd <= wStart) continue;
-        // 此已调度任务与窗口重叠，检查前方间隙
-        if (stStart > gapStart && (stStart - gapStart) >= taskDuration) {
-          hasGap = true;
-          break;
-        }
-        // 推进间隙起点
-        if (stEnd > gapStart) {
-          gapStart = stEnd;
-        }
-      }
-      if (!hasGap && (wEnd - gapStart) >= taskDuration) {
-        hasGap = true;
-      }
-      if (hasGap) {
-        return false;  // 至少一个窗口有空间，不能跳过
-      }
-    }
-    return true;  // 所有窗口都被堵死
-  }
+  private static List<Task> selectBestGreedyInsertionSequence(
+    List<Task> workingSequence,
+    Task task,
+    Satellite satellite,
+    Set<Integer> taskWindowPref,
+    List<Integer> candidatePositions
+  ) {
+    List<Task> bestSequence = null;
+    double bestFitness = Double.NEGATIVE_INFINITY;
+    List<Task> trialSequence = new ArrayList<>(workingSequence);
+    List<ScheduledTask> prefixSchedule = new ArrayList<>();
+    SnapshotReplayScratch scratch = new SnapshotReplayScratch();
+    scratch.prepare(workingSequence.size() + 1, null);
+    int prefixEnd = 0;
+    for (int insertIndex : candidatePositions) {
+      // Positions are sorted. Only the new task can use window preference.
+      replayScheduleRangeInPlace(workingSequence, satellite, InsertionMode.GREEDY,
+        prefixSchedule, prefixEnd, insertIndex, scratch, null);
+      scratch.keepPrefixInsertions();
+      prefixEnd = insertIndex;
 
-  private static List<Integer> buildCandidateInsertPositions(int sequenceSize, int maxCandidatePositions) {
-    return buildCandidateInsertPositions(sequenceSize, maxCandidatePositions, null);
+      trialSequence.add(insertIndex, task);
+      try {
+        replayScheduleRangeInPlace(trialSequence, satellite, InsertionMode.GREEDY,
+          prefixSchedule, insertIndex, trialSequence.size(), scratch, taskWindowPref);
+        double fitness = (double) calculateProfit(prefixSchedule)
+          + calculateNormalizedSlackBonus(prefixSchedule);
+        if (fitness > bestFitness) {
+          bestFitness = fitness;
+          bestSequence = new ArrayList<>(trialSequence);
+        }
+      } finally {
+        scratch.rollback(prefixSchedule);
+        trialSequence.remove(insertIndex);
+      }
+    }
+    return bestSequence;
   }
 
   /**
