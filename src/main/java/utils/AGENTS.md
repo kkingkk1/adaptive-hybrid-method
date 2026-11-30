@@ -10,6 +10,7 @@
 |------|------|------|
 | `TimeUtils` | 工具类（静态方法） | 卫星姿态转换时间计算与可行性判断 |
 | `PlanUtils` | 工具类（静态方法） | 核心调度引擎：染色体编解码、调度方案生成与评估；内部 `TaskIdMarker` 用 stamp 数组替代热路径任务 id `HashSet` |
+| `RankedKeySampling` | 工具类（静态方法） | 用精英任务排名采样新的试排顺序，供均匀池生成候选 |
 | `DecodeWorkspace` | 可变工作区 | `PlanUtils.evaluateVector` / 序列直评路径的线程内排序、任务序列和调度状态复用缓冲，复用任务 id marker、GREEDY 插入结果 carrier 与直评专用 `ScheduledTask` 池，避免重复集合/结果包装/临时调度对象分配 |
 | `AssignTaskOperator` | 实例类 | 任务-卫星分配算子，提供 9 种启发式/复合分配策略 |
 | `Initialize` | 工具类（静态方法） | 任务到卫星的初始分配入口，为自动设计与单配置评估统一生成基线分配 |
@@ -62,6 +63,10 @@
 - 内部类 `SnapshotReplayScratch` 维护独占的任务标记、插入结果和逆序回滚记录。调用方按约定在 finally 中回滚调度及新增任务标记，接受的调度在回滚前复制。
 - 内部类: `TaskIdMarker` — stamp 数组式任务 id marker，用于热路径去重，避免 `HashSet<Integer>` 装箱与 node 分配
 - 内部类: `ScheduleSnapshotResult` — 带快照记录的调度生成结果（finalSchedule + scheduleSnapshots + scheduledIdSnapshots，其中 scheduledIdSnapshots 为 `int[]`）
+
+### RankedKeySampling
+
+- `propose(population, selected, ranked, random)` 读取非空共享种群及适应度排名。根据前四分之一精英的任务排名估计采样权重，按采样顺序重排每个目标的随机键。返回未评分候选，由 `PopulationManager` 评分并执行全局 Top-N。
 
 ### GREEDY / limited insertion 补充
 
@@ -140,6 +145,7 @@
 DataLoader ──> model.* (Task, Satellite, TimeWindow, AttitudeRecord)
 TimeUtils ──> model.AttitudeRecord
 PlanUtils ──> model.* + src.operator.insertion.* + src.common.TuningConfig/TuningDefaults + TimeUtils (隐式)
+RankedKeySampling ──> PlanUtils（随机键降序排序）
 DecodeWorkspace ──> model.AttitudeRecord/model.Task/model.TimeWindow/model.ScheduledTask + operator.insertion.GreedyInsertion
 AssignTaskOperator ──> model.* + src.operator.assignment.* + src.operator.insertion.InsertionMode + PlanUtils + src.common.RandomProvider
 Initialize ──> model.* + AssignTaskOperator + src.common.RandomProvider；被 `main.MainMFEAMOPHOA` 与 `main.RunSingleHybridConfig` 共同调用

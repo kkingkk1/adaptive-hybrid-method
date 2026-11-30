@@ -1,0 +1,309 @@
+{
+  "experimentId": "p2-reassignment-cap-sensitivity-20261126",
+  "gitHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+  "baseCpuManifest": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-reassignment-cap-ablation-20261126\\phase-cpu-manifest.json",
+  "maxConcurrentJvms": 6,
+  "runCommand": [
+    "python",
+    "-X",
+    "utf8",
+    "-I",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\run_batch.py",
+    "--run"
+  ],
+  "sourceFiles": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-reassignment-cap-ablation-20261126\\phase-cpu-manifest.json",
+      "sha256": "a79818628816dda3cd6950e12fc19a7796621c8184ed9ace733372a5aa567b88"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\commands.json",
+      "sha256": "805a51f36a9b63efe562433c4614683d579c357c44a68f8f09595710647eb5c3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-reassignment-cap-ablation-20261126\\manifest.json",
+      "sha256": "ba2dea54231cb4e2652c82c20a0283f44111f021a073745f534a5d24e9995c50"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\tuning-cap8.properties",
+      "sha256": "f131323e1142d7d363d0233d415bf0a5c9822bd887420398ec72e6723f4d85dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+      "sha256": "562aee09fda0afc3c230f76056e49d2d93af875dd7f20955e2f8868fca07fade"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\tuning-cap16.properties",
+      "sha256": "99802c734f8c8c1b7459dcc79a8b1835736ed7ca67adfe0616040b0859b86982"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\run_batch.py",
+      "sha256": "308da4a1fc1680a4f068ec5d4cd9d55c57cbbf12415871204d34bf727c220e24"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-reassignment-cap-sensitivity-20261126\\data.csv",
+      "sha256": "e4ecc76c5d2e3fa982a6489d96aaccc2c2a11ea02a99ebf091f10e9adc62f9ce"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\summary.json",
+      "sha256": "ed246a6675660d3cad328f48fbc18cf4f803cd61293eeb30b5d7ecf956a40cb4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\commands.json",
+      "sha256": "d0665ff43dd10de334c8430e26373d1efb24bcc1e0c8a8a96c06b123f9dffa17"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\manual-first-command.json",
+      "sha256": "84626bfc45d0916233358824549b11cb1772cf5a29cc7dc3ad2dcf7248e2f7aa"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\manual-first.log",
+      "sha256": "926e90f2e5183574581097821cd728349d5081f52580b52a6b64007ed07e3ae7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\analyze.py",
+      "sha256": "589dec1fe4859136434e68f56ea28ebe462bf5c38a5cee5d2c79a869cef7b891"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r0__CAP8__try01.log",
+      "sha256": "cf25eccba4f9e0596a15ad9b45cac81296727f00d9080a898e7ec86101c65c3c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r0__CAP12__try01.log",
+      "sha256": "5369d502333922cbe9e54c4c91c3e6c13942b7acdc411c265d80c305e992740c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r0__CAP16__try01.log",
+      "sha256": "d0fd219dfceea42b2b804b86f74ee117d71b6851722a43fd86c0f5c9da855798"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r1__CAP8__try01.log",
+      "sha256": "a7ec5ece831528217c7aa635967d7c1ed56c8c392aaba8c8673a9204183ba0a1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r1__CAP12__try01.log",
+      "sha256": "c6c782f32d745a78a25bfbbb6f5ad06741c8632966cb0a1733c88ed0c8444879"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r1__CAP16__try01.log",
+      "sha256": "23dc2d95261085f33ba6065fd1aef7153f1e80f355bc88eeca60a7f90cf1591c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r2__CAP8__try01.log",
+      "sha256": "3c0795649c07ed57deafacbbf6da503a481fadf5b09a7a92e3b09e3ea0e3c288"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r2__CAP12__try01.log",
+      "sha256": "ea48c5f8584aae28160ec85832bc42b7ccc396dbbb185176ad719fe6540cb738"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r2__CAP16__try01.log",
+      "sha256": "6a4ee011475645a3385a5ce2f0a6dd7aaf10a976b713f0f5c51f0a30603aa762"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r3__CAP8__try01.log",
+      "sha256": "c32eb29967d6f8961817f99f10601506c060d0ff0648bc9e74cc85b1b82d0a6b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r3__CAP12__try01.log",
+      "sha256": "56e2880d8558b3eab7b12c46ea91e60608999e81843eec7782e7201b78022e7c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r3__CAP16__try01.log",
+      "sha256": "6d860b97a57e307782cb4536d45e43edbdd26ce0e38ab5d108043e8b12a31dc7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r4__CAP8__try01.log",
+      "sha256": "7af6234a8409005790f7941a297783fbeed7f63ef131901cedb2555ce472b133"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r4__CAP12__try01.log",
+      "sha256": "7e520afcff5ccd8f03cc37d5a4aba003851d0fb41e21b293b4687dac7ef36889"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\1000-10-0-0-12__r4__CAP16__try01.log",
+      "sha256": "5444fda0ef745302106feb8195e5b4a95890d14df78b18b790aa8a90b1fb16cf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r0__CAP8__try01.log",
+      "sha256": "6a558db35080e925a032726da73dbbe6aca4e5be49c035e287d0bcbb6ed5be4d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r0__CAP12__try01.log",
+      "sha256": "3a423c1d68d2d6809539efba17701702c9353c262d920bce6aceedde78552b57"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r0__CAP16__try01.log",
+      "sha256": "e744b3cb909e8273a8260920dad415b046940d2473ef6ce0da2738d5b27520f5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r1__CAP8__try01.log",
+      "sha256": "157682b1e301e4e18efdcb3d1ced00d84707660a2f2d1982d4ee0f2b5c7d8631"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r1__CAP12__try01.log",
+      "sha256": "e37ee12300e56adce7034948e4ea7003b45426471d82f6949ba4a6dc75a49980"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r1__CAP16__try01.log",
+      "sha256": "fc3d806c7ece040f32fb1779b7b9b0810acaa08bb27fc58c3ea4c17437cc49b0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r2__CAP8__try01.log",
+      "sha256": "7e47f557c3d8922f6f258773d1e78dd2bb4be8bc9e91649232c2fe2fb7186a2d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r2__CAP12__try01.log",
+      "sha256": "c2297f17bd4e02deafc2236b3d4dfb224c4413d12662b5d954cb63da6c98969a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r2__CAP16__try01.log",
+      "sha256": "7626cef099e4a7d670f65ee68d4f39f99be3a4ebc229e06b12af1bd90139a122"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r3__CAP8__try01.log",
+      "sha256": "38d82b12c08d02e261e7119bd5ebef947d1179d3577938b4464b41fbac805106"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r3__CAP12__try01.log",
+      "sha256": "1a39b0406ab8b1c7c3df4fc1c040e02debdf8722fc2e6b9cdece4aff871f1fb9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r3__CAP16__try01.log",
+      "sha256": "6f75f173e349a177ce02e9b4b60a2507150f3de7e30d982488f8d8953291278d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r4__CAP8__try01.log",
+      "sha256": "34c141f50a63a3ca75e063b4d2cebf79949e8840349fb3796842fd39029221bc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r4__CAP12__try01.log",
+      "sha256": "29a22430ebca4c093498e6264531561a9192fd417a9d23889ead53e5a6e6a8ad"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\2000-20-0-0-12__r4__CAP16__try01.log",
+      "sha256": "13b576479e26645b19de65e9d7e7e2583c1019e0959e2ff6901da0dfd43e2748"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r0__CAP8__try01.log",
+      "sha256": "753ea9fdb3031f9ccd51610840f61369df9fc9ee0ef823b48345592bb263a7ef"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r0__CAP12__try01.log",
+      "sha256": "0ad13d28bf4e232c78b58435bf72189a487f79e3ff12bd87da232486e8fc7c21"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r0__CAP16__try01.log",
+      "sha256": "3a59ba27d7681700b30d64291ee905f441c1bf077d8858b3679eb38e765873ae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r1__CAP8__try01.log",
+      "sha256": "e1c8e9ce4bdb75565483b066f086efa7660fffa02899f145332f97510a073963"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r1__CAP12__try01.log",
+      "sha256": "9031ef9d79586e64de9bccdccb07fe885cc13e74704e26a27899ae80f12a939f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r1__CAP16__try01.log",
+      "sha256": "cd491e548c2effb6daa0a22a3e3f7945107f66e8d77d35588ebd9ed34ac7440c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r2__CAP8__try01.log",
+      "sha256": "235ae87d7a97eb9fe421db6e7d078a11c47711de671ba9b23621ada05d357983"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r2__CAP12__try01.log",
+      "sha256": "1b4ad241c4caba772f22c243b9099d69e42542c2a6730b9e5cebe229127e5905"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r2__CAP16__try01.log",
+      "sha256": "9496f265c4c1fbbf3cdae823c6a9027c0d7764e623cfa85fdc07e7eeebf09448"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r3__CAP8__try01.log",
+      "sha256": "69d1531f83a1bf797c3263171cc1adf00e81dc8de372b17dec65ae1a69253791"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r3__CAP12__try01.log",
+      "sha256": "dfa02fb885549c1a29ed108dbeb67bec720d00b4867434d9efc533b8db6c45b2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r3__CAP16__try01.log",
+      "sha256": "02c95c93f943f1aed810d52442a1cd2808a404cdacb450bbeca8970838e1e206"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r4__CAP8__try01.log",
+      "sha256": "6bdce1152daf31f7c1511a36caaacad99c0ef40e75c6876db50fddb07098a35e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r4__CAP12__try01.log",
+      "sha256": "08026395bdc4cfdb8d40ac4ee420b475e55d2740b83fdaa0858dabf191439819"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\4000-40-0-0-6__r4__CAP16__try01.log",
+      "sha256": "f3f3e5a01518d04a9e1d261d4d1a1fe67b0ff4eb356ebae3d9af5589fc0ce45d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r0__CAP8__try01.log",
+      "sha256": "8647cc5d57dd2ad400d9c42e7d607270e2e5624b513af71d6105b216018d71e7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r0__CAP12__try01.log",
+      "sha256": "ea95671982eb08f0b96aa62a6c21266f22211c139fe6c5d266c8cb451e89f88f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r0__CAP16__try01.log",
+      "sha256": "8fa36d044a1ab465ccb260fa66f81b0480374777ccb66664c69bc3ad5f961368"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r1__CAP8__try01.log",
+      "sha256": "2ea4e4a1b5adf834c203c10c185ce932a250c1a368f5f4a055fe0ff00dd55a5b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r1__CAP12__try01.log",
+      "sha256": "f3d5ea602084d7e653b1289ab70a97153edb9e978cf3f21849c0815b940934da"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r1__CAP16__try01.log",
+      "sha256": "0f0d9e335e3f3807797a1592bb86ed9e2a4d2db4c48397242b2534a11411dcf1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r2__CAP8__try01.log",
+      "sha256": "863e5bfb852322f3f04dcbc6841e05e035f20e076eeacf6153ed67d9838f29a5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r2__CAP12__try01.log",
+      "sha256": "76467dacd37e29fca35f26f20e8c7e452dc0ce3bfecd1e21a830146fecba3e53"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r2__CAP16__try01.log",
+      "sha256": "3e30c64a1e9de7ba7f6dcfa74ff40a396ea653749e0977d2e0fd9d2b2289fe3a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r3__CAP8__try01.log",
+      "sha256": "1aedf8f117060aed3dd396cbe4b7209dbc18157bb0bae9b31a1d311d15f81212"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r3__CAP12__try01.log",
+      "sha256": "33f34ea352ec4462e446c45ed095dddd4fabf02de291b13aad4da987a3b5f33c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r3__CAP16__try01.log",
+      "sha256": "03a6cb367ca1f2a233ce572806ff42c5c6a2f63c7b90e0394e0cca0e25815dd1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r4__CAP8__try01.log",
+      "sha256": "dc54d91daaaa0d93b472563002d911f7fa835c8c02e0e5511f5dda9d580d2793"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r4__CAP12__try01.log",
+      "sha256": "86535fb98ab038d55439727cf948f191b25b78186b83db8e3238ddc65d3f31aa"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-sensitivity-20261126\\6000-60-0-0-6__r4__CAP16__try01.log",
+      "sha256": "094eeccad313f4ef18cd109eef9d0c9b5806f779aca080ba277bfbfc17c3abce"
+    }
+  ]
+}

@@ -83,8 +83,9 @@ SA 调参入口:
 ### ABC
 - `run(pop, selectIndices, popFit, config, limit, satellite, allTasks, rand)` — 主入口，使用默认评估器
 - `run(pop, selectIndices, popFit, config, limit, satellite, allTasks, evaluator, rand)` — 完整实现，含三阶段循环
+- `runBudgeted(..., allowance)` — 在给定真实评估次数内执行三个蜂群阶段，返回各阶段计数与候选评分。支持只剩一次评估的尾批
 - 内部类 `ABCConfig`: `numNoImp`(停滞阈值，默认 100), `upperBound`, `lowerBound`, `phiScale`(默认 2.0), `phiOffset`(默认 1.0)
-- 内部类 `ABCIterationResult`: `pop`, `popFit`, `limit`
+- `ABCIterationResult` 返回 `pop`、`popFit`、`limit` 和 `employedEvaluations`、`onlookerEvaluations`、`scoutEvaluations`。`evaluations()` 汇总三阶段次数
 - 内部接口 `ObjectiveEvaluator`: `evaluate(List<double[]>)` — 函数式适应度评估器
 
 ### ALNS

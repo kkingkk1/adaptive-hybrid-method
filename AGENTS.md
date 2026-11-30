@@ -1,6 +1,6 @@
 # Adaptive Hybrid Method 全局地图
 
-> 最后更新：2026-11-26
+> 最后更新：2026-11-27
 
 ## 项目概述
 
@@ -10,11 +10,11 @@
 
 - 当前搜索空间为 6D 纯语义编码：`{parent1,parent2,update1,update2,operationOrder,survivor}`。
 - `de.*`、`hybcec.insertionMode`、父算法内部参数和 speedup 开关都是运行时配置，不进入 6D 基因。
-- 默认固定基线为 `{2,9,0,0,0,2}`；单配置复现实验从 `main.RunSingleHybridConfig.main()` 进入，默认开启 `autohyb.deterministic=true` 复现实验模式。
+- 单配置复现实验入口为 `main.RunSingleHybridConfig.main()`。默认启用确定性模式（`autohyb.deterministic=true`）。
 - 固定混合入口按每次最终排程的已排任务优先级之和输出收益。多次运行对各次整数收益求平均与最高值。
 - 固定混合入口按运行索引记录实际 seed 序列。基线差值比较要求该序列及运行上下文一致。
 - G2/G3 是 update policy，G4 是 operation-order policy，G5 是 survivor policy。
-- 父算法选择实验通过 `hybcec.parentSelection` 显式启用。支持 EDA/GA 和加入 DE/rand/1 的候选池，共用 FULL/FULL、GREEDY、全局 Top-N 和单星逐个体额度。入口与诊断见 [core 模块](src/main/java/core/AGENTS.md)。
+- 父算法选择实验通过 `hybcec.parentSelection` 显式启用。均匀实验支持 EDA、GA、DE/rand/1、ACO、ABC 及扩库后保留的附加臂。各组共用 FULL/FULL、GREEDY、全局 Top-N 和单星真实评估额度。入口见 [main 模块](src/main/java/main/AGENTS.md#runsinglehybridconfig)。
 - 单算法入口使用独立 1D `algorithmIndex`，由动态重分配层直接调用 `SingleAlgorithmOptimizer`；不复用 6D 混合基因或 HybCec OA1-only 模式。
 - [自适应混合方法主计划](vault/Plan/自适应混合方法主计划.md) 记录后续路线。[项目进展](vault/项目进展.md) 汇总已试方案、效果和证据入口。继承的原始运行日志保存在原项目。
 - 防回退边界和恢复条件见 `vault/Knowledge/Removed-Mechanisms.md`。
@@ -140,7 +140,7 @@ ScenePathResolver（`autohyb.sceneRoot` → `AUTOHYB_SCENE_ROOT` → 当前/相�
           → CreditManager（按滑动窗口记录 OA 收益 / evalCost，并由 G4=`ADAPTIVE_CREDIT` 路由读取概率）
           → runParentAlgorithm()
           → PlanUtils.decode() → evaluatePlan()
-        → 可选 HybCec.runWithParentSelection(rule, satelliteSeed)（从 EDA/GA 或 EDA/GA/DE-rand/1 中选择一个父算法，由 PopulationManager 截断尾批并执行全局 Top-N）
+        → 可选 HybCec.runWithParentSelection(rule, satelliteSeed)（从实验池选择一个父算法，由 PopulationManager 按真实评估量计费、限制尾批并执行全局 Top-N）
       → 收集未调度任务 → 停滞时重分配 → 返回历史最优
     → EliteConfigArchive.saveBestConfig()（按 dataDir + numTasks + numSatellites + populationFactor + maxFes + insertionMode 的实例签名回写最优 6D 配置）
   → 单配置复现实验路径：RunSingleHybridConfig（直接评估固定 6D 配置；命令行只接收 6D 配置，DE 参数从 `tuning.properties` 或 JVM `de.*` 属性读取；默认 `autohyb.deterministic=true`，可设为 `false` 恢复并行快跑；Hybrid seed 默认使用 `native290002`，直跑可编辑 `MANUAL_SEED_TABLE_SOURCE` 切换，显式 `-Devaluation.seedTable.source=native270342|native200042` 优先；批量配对实验通过同一场景的 `evaluation.perRunStart` 让不同配置共享完全相同的 fixed-table seed）

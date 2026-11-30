@@ -8,7 +8,7 @@ tags:
   - satellite-scheduling
   - metaheuristic
   - optimization
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 
 # Adaptive Hybrid Method
@@ -20,6 +20,8 @@ updated: 2026-11-25
 ## 项目任务
 
 以 AutoHyb 6D 混合元启发式框架为基础，研究多卫星成像任务调度中的自适应混合方法。现有 6D 搜索和固定配置运行入口可用于建立后续对照。
+
+P2 首轮整场扩库对照已完成。 [P2 对照报告](Results/Reports/p2-parent-pool-factorial-20261126.md)
 
 ## 核心索引
 

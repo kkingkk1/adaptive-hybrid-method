@@ -1,0 +1,637 @@
+{
+  "experimentId": "p2-progressive-pool-expansion-20261127-holdout",
+  "gitHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "evaluationContract": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\commands.json",
+  "sceneSeeds": {
+    "1000-10-0-0-12": [
+      1103879922877097658,
+      1103879922877097674,
+      1103879922877097680,
+      1103879922877097699,
+      1103879922877097660
+    ],
+    "2000-20-0-0-12": [
+      1103879922877097658,
+      1103879922877097674,
+      1103879922877097680,
+      1103879922877097699,
+      1103879922877097660
+    ],
+    "4000-40-0-0-6": [
+      1103879922877097658,
+      1103879922877097674,
+      1103879922877097680,
+      1103879922877097699,
+      1103879922877097660
+    ],
+    "6000-60-0-0-6": [
+      1103879922877097658,
+      1103879922877097674,
+      1103879922877097680,
+      1103879922877097699,
+      1103879922877097660
+    ]
+  },
+  "perRun": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "chosenPool": [
+    "SHADE",
+    "DE_RAND_2",
+    "DE_RAND_TO_BEST_1",
+    "BIASED_KEY_CROSSOVER",
+    "RANK_SAMPLE"
+  ],
+  "pairCount": 140,
+  "sourceFiles": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-progressive-pool-expansion-20261127-holdout\\data.csv",
+      "sha256": "1de97ad61d1f91b7d1322990c3add5693180ed0130d6ac25f02c3f9c7df348b8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\audited-results.json",
+      "sha256": "d52a2f2be6fc2cec0b7d6805260024f18109306d84db1f5f94697e87c4ebf2ae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\commands.json",
+      "sha256": "1d9a1f8aa333e01952fe04d0b3db7db6aa2487d9ecdaf6fa985d81d1b3a572bf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\profile-contract.json",
+      "sha256": "e0f8079a369d67b8823180026ee654614b806ab2b8a81fd59031275dea59d2a8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\summary.json",
+      "sha256": "c263d396759c1baa4f1e42b914f3e8ed33e271ca6b1eba79852b51faf717d67d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\export_evidence.py",
+      "sha256": "2b0ff904258a5e94c6fa6f6dcb50eb0cb6e67d62853d10ef6aa9d98daff73e32"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "ee3f98831829371ac295e02c0d612912880cc7a2a523db17394962fa712f62ec"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "8ad8b499ce1c2fe6eb2252790330485e2596b9f08bee73b79efde7dfaa7bdfee"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "651cdd62fe6d9225300e06e32ab0bd359e07a9be66cfa5f1ef9e046a1e4173a3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r0__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "d7a881217b3ffdd8d922f68f8c75808c3721a1e1469bb029677f883c5898f697"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r0__five__SHADE__try01.log",
+      "sha256": "8ac8e9b9c75db5a7d94e6468d5c3c636a495c5cf3bf448056c99e1f150cca43b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r0__five__try01.log",
+      "sha256": "f5502539d63daa80b74a266aab74bb62954d6405eedc373f577a68024a5548f8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r0__four__try01.log",
+      "sha256": "6f53fa2762384c47677dd0dbab8acde8c9bb17f104e6ffedd70890e731898ce5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "d3d4d3b34c6bc49fcffce2e89fe46f8d2500847bf422a485c2c508990118599b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "eadb9507f807180ce46572de58eafedac5074e7d87f073e794459e531446619e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "63926a4d997f441e72674452af372101be72d370a56c6d8a5a7db01e1bff6304"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r1__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "5fc2f33be1a8723dd1eb13413d663853b0cc9a8ac5b718de001e20e49f9d6520"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r1__five__SHADE__try01.log",
+      "sha256": "523a7de38fe82a9a1879134364f195375e7759e68b60ebc8794e50aa006c2ede"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r1__five__try01.log",
+      "sha256": "fd630d4205b691b1cac7e7e887f85a5520246dd4e14c40f43f02dc2ee4d59c03"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r1__four__try01.log",
+      "sha256": "72a08690537932ad192437ba128756b0f12f0a8fee7a5ab101bb87fca80f992f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "748025ef6441591d5d5583b15819eb8734635f6373092be2e7f7c4bd6b36a930"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "7462344fecbb94b0e5cf6e693ab021bc06d62028340209c502a77978672651e4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "750789f5a04914c5d7d4ed9156ccac1008042ace8b5c87d2e92eab3cb1241c8f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r2__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "793e276ed52b284e08421d2003a49d75280e7752617d3b8e469f175620431bfc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r2__five__SHADE__try01.log",
+      "sha256": "4b56775a59ae811168ff55208649702f50c13c1f2d4a5367f4e323ec80dba43e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r2__five__try01.log",
+      "sha256": "1709c278cb9a464882907919fc5b4673c3f4515daf56c0543f0102c8a2aa687a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r2__four__try01.log",
+      "sha256": "dde2458e3b1ee2d58f92b9e691e99717f9fa328648a27ba0f222ade352337e2e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "3c92938bdc5661d86c021aaee62a3af301d5ab9f747bab78c2565e7fb328b155"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "a341ab1020adea3ecc5cbaeeeb8475cbf6ebbdf9cd724583c756176a12163afa"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "0a951e23110924b0688a6bc1c334f3742c94d82f2c2fb54da7557a1906b12ec5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r3__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "a1f33a2e67c5c5f236bb609547d7cb3ccb970abb0b9044a688d4ab65132c754d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r3__five__SHADE__try01.log",
+      "sha256": "54bd1f25cfccd9bf5571aad178226fc34bcf7623387f0acf5133595625cd696e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r3__five__try01.log",
+      "sha256": "b67df640a94dd13f56a881a0db25f45c47c2468a5f4e5ca3570e528b604de176"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r3__four__try01.log",
+      "sha256": "90e691e0760923f65fcc0cef7a30c6a1a9e13cf789d35df61a81124a0419775d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "99fc771e0fd44214c6530d266eff0aa6103fddec7c7853d4e56594097700eea4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "5a93a5bc792ff87f5cc89bf7887dea57ce5bbfec246223303bda08455d511166"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "328d23e170b5f97bed3bab28ddb2a2cf7f330fd33a8ad7480c48c322cf032495"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r4__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "a373f59a854abccea1389c5f9a6d06064fdfbe76099db3d723ab18d85d48dff7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r4__five__SHADE__try01.log",
+      "sha256": "084737cc2b02c959beb5c5fc60a73d037d55e91313da214fd63a0f3999c8f789"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r4__five__try01.log",
+      "sha256": "509bc328d534a47e86c3a55bb8fc1ade4f89be6a15296d4bd6b8746afcc2edb3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\1000-10-0-0-12__r4__four__try01.log",
+      "sha256": "541f62b1d6197ed58718e5ccde50134c4ce536e339fab2652e387bc07446c298"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "e189cf9167350e715768b93f921ada5f26f2af50ea0a2188e3698bd533d99328"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "92fd20bc70f49a48deb4b5a139b74861ef00434dd9506de2b88c0139fe5835b1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "d53c72235a723ce31b444a891a1c07eba5a7b0f5926b42afd31058aff178f8c7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r0__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "fe93f1c6b2b2849ea06b7aa6b42de1063782ed90da182e1b2a4a6c757f1653e7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r0__five__SHADE__try01.log",
+      "sha256": "17b06055728981c486969b76dea24dfca3f7230e07dddb7b2fb120cae19e96c4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r0__five__try01.log",
+      "sha256": "5704b25fcf069582cc575330b43c5330bb77b2aaf09c76838661208c74d60402"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r0__four__try01.log",
+      "sha256": "ecf18122463133560fd5937533b5152ebdf8f79390d563ba25b9180b2fb37b35"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "1b93db2b42ccd4f33828d6161819a42e18ee0bc5e5fdfdd1af68c9d7606defe3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "d1ba8a1b5ad7fcac2360878293affcae02f09aab39578bf54ee03f07189bdc9e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "87189d581e060a85862f73a4bd9a1930c916035aad54f94bf9bc0681ee357b57"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r1__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "396dedc107170aef533c23a2c670d67ae6405560fdd5a03589a8ef15b8d2f3d8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r1__five__SHADE__try01.log",
+      "sha256": "9a78e6ee33b4451ddca5ffa786f3f97a514975c0b8b7f2778bf94d4b17639123"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r1__five__try01.log",
+      "sha256": "5cf8aa2b3af36068525bed2a74c686f2e64a87466449fb69ed89010b9a008204"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r1__four__try01.log",
+      "sha256": "f80fece284ffd43f7bf0913a7d0bf3c63ae1f74f8138fde7239bfcb8b194e409"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "3ce135f466c50843b01b2764c5058bc341e5d53897916aeac56b9c181098ca7e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "bc88233dfff4334a470d8a649188a61da412d3b0ee05afefcdc3432ab4deb206"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "4239aa771903658d60554599b79e09f74db333eae8914bb5f2c4d98bf2ff3903"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r2__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "dbc9b63364c672d5d23ae00864fb37e58fb1321a8f87dc2e4ef8feba2513662c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r2__five__SHADE__try01.log",
+      "sha256": "54d547ea6e5f4002e004ca6587f8b263158c02eb0af75706a2998133129bf371"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r2__five__try01.log",
+      "sha256": "e0897b752e8126696309e43454eb2781c9961b8a7086f44779465ee2179c7b8a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r2__four__try01.log",
+      "sha256": "2b7d79a58629947bef4d8adf616093cde9485287ef81301a9566288eb3dc6f01"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "42cdd9ba55b30d46ec18a27bafc832713054fdd0f618d94bf1546632868d415b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "d36cb5fff249879de589fac82fb8a965daa2dbdb4aec5ec835608b330a568eb3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "7965d09068c6ebcb1f4d08fa0626a79410dbd5cbad83a9fbc4eb9a8904d728fb"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r3__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "3ef9056779229221a264435854a7aa029c5bd78b1e9211b64d11d66dbcd4fbb0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r3__five__SHADE__try01.log",
+      "sha256": "5cf3fd20b66bf8381db8be68ed04e5aba9b9a50ee3cf13c365becbaccb8ed0f3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r3__five__try01.log",
+      "sha256": "5265b79866e671c7b2a418386959cf9bebe6eba947ee85a93b06d6b3e22a383e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r3__four__try01.log",
+      "sha256": "1ae1128e3e3ac68df75b7fc10c63c153a8cc9508b121054f7f5663c6c812fe77"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "59ba5583777c40183681899e2cdeac330c46e8638e6e64b4e92a1a4c61bc9032"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "4b55bc536b27ccc83bb2aae9c9a6e08d2a59c3b73fbe91e9d8be5b93815481b9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "ccbae58b47c75225519925d3967cd3d4d6f21df3294276caeeefd843311bcf00"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r4__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "b5bd1bfd65662f82bb437248147831da8dcc6b901180da54e8470d072887e067"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r4__five__SHADE__try01.log",
+      "sha256": "352a73585fb538b8c1818551990d36de068be858ccf7800c5f88c6fceeee55dd"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r4__five__try01.log",
+      "sha256": "578c9b53e5d01c5792dd00b4d1ccc96b411f8d658083bef9adb1334bac6b0604"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\2000-20-0-0-12__r4__four__try01.log",
+      "sha256": "0949f610c4ad6f225ab94755039a9fbb47e67007d78954ed4e291afbab0cfa7c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "bd7500018c27c25462fae47d6b1651dea66507058d63cc224da3bb7c0105723e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "3a578637af3c71281732f9d5aea5a5390f164ad0fe79e1d11d5466ea9ac14068"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "901b950d51fe1dcb6451aa71faf1f2e85a9f9c968b0f328d64903e7fdd0f9c36"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r0__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "bc733764f77f95589efaaf1615ede7695e69ab44101bff9c26031efee6b9472a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r0__five__SHADE__try01.log",
+      "sha256": "3a9b932fe378b06e494d7bd0c8d88ff2c8496b3d197dea95d928b45724cdc2dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r0__five__try01.log",
+      "sha256": "199c266ce0f5a63d4cb762b6ab7f652c8f70a74b355c0d75e4cdb11b4734ade7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r0__four__try01.log",
+      "sha256": "0dbda6d96bfb57f87ad5d6d0a6d66fb6d6a91cf15e9abfb5c959241161ba3a74"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "437f80af2c6ae54e4d64b973226f3256223e2930471ce4b6c1888a4b03ba2f4e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "a178c65b5bfd495cac0ca1a08f140dee9b85dffc2fc199cf192bfbe246d49743"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "6b330987ff72a11fc4127e1a5ed125c8a487564dae5757f7c768d89e6d3cdae4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r1__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "fb4000bd8ddca1d9381dcefb969ce4e89c249c29eb9e458594b12a4060e8347d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r1__five__SHADE__try01.log",
+      "sha256": "916ceab8ac4ff1afd4178b217672cfc463ea2947fd8476a24aa34704d0d74593"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r1__five__try01.log",
+      "sha256": "4524e90c8e1da8a9456972c184178e8769b22f65d40f4bee0c776cd924250ae1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r1__four__try01.log",
+      "sha256": "f5a600d4cf542e0c2d988378e82b3a12778c143e5393328d0d4d935090aea5d3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "cc558c039c775ad7832c0acad2a6642af4b2984bba36fb3b4eacdec83c92a498"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "5cc86b3dd98632175e942d0d78c96b0c48175cb86a4fc0a2818d6bc61cd2b83f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "a2f68fd40e4a0153e21f84e16b2c7a3b7f8bcaa60f85ecb390a6c974cb96189f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r2__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "5c30eb4801ce34175e7bd9c6e86c2c53a720f6a97a229312a49741c4af6bba1a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r2__five__SHADE__try01.log",
+      "sha256": "4bbfebdf7b988f1412b43443db8c8f98a13f4aa7cad5f94c8c4efc0e2b9bef1a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r2__five__try01.log",
+      "sha256": "e21f533804410100618f7359d15a352036774279bea35f1d0ebfa74cbad722ed"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r2__four__try01.log",
+      "sha256": "1b6c6e59347c483a9cd56ad2aa95a308a73f3d97897a235e3f6b38c44bc3317a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "fa1feb777b0307ac8e0098e86c674a450f2b148b8c3563ba9c54f4b3e2497cbf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "1f4f1b8857489770e39fdf265353434f8cfd83c904e7e4440217d609349e1cf3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "0cbd7bc729e3b978451383e2dc0abe9096b3e897047229b2775c8ec8d572b731"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r3__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "5b8906f07d2452fe977374d6df283294b289d68181f90dad7e19a4e764bdc914"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r3__five__SHADE__try01.log",
+      "sha256": "f1bdbb442ed6d5bf567b6d76c2516396101d02fb24bc4bb6cbcec3fa9f997e64"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r3__five__try01.log",
+      "sha256": "20f3229f4d33b4f15d46687d74a89f24248c2e64a983eec0e816a9656cfb3d10"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r3__four__try01.log",
+      "sha256": "8c66fdd79b49ffd68bc833cab5c55666781f7f3402f8312038d444de3822c9d8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "cc5f09b8e7101242fdc415388d927307e7caac9a582f49d2651b5cc3c203874a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "367ee02ada7a8d0b72693f62601a0d3480631c168960250be72593d62a3ed134"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "af92b6be6a8dfd92b2c4c88f0c723e92531a6330fcf997c825f3d61c2d562761"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r4__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "5304aa716a02ddb49b439aecd2f6b421507ffe90ad1e927468ea396a5b15e49b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r4__five__SHADE__try01.log",
+      "sha256": "eb9b42d62cc8219ed57d4e0109a73dbd1421d64499fa5049bba09c25911f3066"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r4__five__try01.log",
+      "sha256": "42167c02e3d88ae96c4edafd0948627ca9a5bf948a9b0e59d755d2acb6af77f0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\4000-40-0-0-6__r4__four__try01.log",
+      "sha256": "f4c4835ce11441763a1facd100c5b252c4f167031de9e22629650b4d40761afa"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "12670497fc7b369e61fd6e413d7d6274c11328396abc497eb5e0de309592917d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "751fb92b7926e85e2c012e1cdce218d5f02d4e7f909eb2fa3465e6718ea378aa"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r0__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "221ed072a5057e8a2a3539fd6c2e40618ac12674c239f3a5bd61d6f3d216c305"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r0__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "f1e855f9a1b78eaf777b6bedc9b1bacc815a1f5b40962e869caa30558e3319e1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r0__five__SHADE__try01.log",
+      "sha256": "0ac2ec3b4b93b938b4238bc765368cacf05a5046e2f1e006bc7267e7c5c2ce5c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r0__five__try01.log",
+      "sha256": "f367ed9afea6e4c5ab2022b55c9028b042932886c1c7cc04448b95f9954a09a3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r0__four__try01.log",
+      "sha256": "fdeaca8a1f56bdc82bebba435ffa2eaeaa74eb8eaf5fd5c8abcd539e87104b3e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "29cc684ce6b9044406ba7d2c29302546323782bf79dd0d050223b06cc554b260"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "1ff7a20a6877cfcea9ed13b3b92314dc5af033f8d39d05ea207231bb3c94e489"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r1__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "02152a2f5a872011466747d303d9e3d0a55d0dd4fb34e82ab7f1137f5a66839d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r1__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "5b1962ee2848aa57a233ac1244def501be65497b6daa1b566c27c8314edb7653"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r1__five__SHADE__try01.log",
+      "sha256": "09dd4a684c26c8ffa49d18bff87c24b0308a920c9c858e8ee47ced39d1536128"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r1__five__try01.log",
+      "sha256": "9e91207aec3093739893bbd29b0a8e270b0f8864fb8ea14022aa276692ba32d0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r1__four__try01.log",
+      "sha256": "271f64ab2414c53dee62dbe871da6aeda3ff3ceaa71d27767f40d91da2b11b9d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "ebc51460a79f71ec43954dfbc3075f2121be5af8c6d9dff063da85f1313d67f4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "2d126afe12ac43a05311b28a5574613681178a2c24c6f79e2b636d6191043cda"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r2__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "331dab9c4f90108642ce007eaff775cc98e93b36e4331b858fcbd63964cd7e9e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r2__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "e10f96cc22e6de3c2287d571c2f6a60ef145bbeab7ef64aed4c3436ee3298126"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r2__five__SHADE__try01.log",
+      "sha256": "7d51a52013c2cd6238339d14b6dd727909d8de8b14de70802c18a4a1364531bb"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r2__five__try01.log",
+      "sha256": "20838173cde7b84c6947d4f279f3da558820184e15dd46786ebcb9ae81b47a19"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r2__four__try01.log",
+      "sha256": "0722aaf5b4ff249cb8937f29cae18746a34832a8fc918af9c69a631a42363cae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "056160e51d3eac6af088e0ba72c56717ec188ec0fa34c7b6631dafe7c8d85b81"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "b6999a58311232246ca5d0ab7d689381c799afa82ee97890b2ba5fb2e2a53696"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r3__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "91469da6ce2fc29e2c617812bd6c78423ad48a6fe17b562134f73823dbe7b117"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r3__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "90e3607150e02839c327c2519f3ba3bf3f18f38a10eed62f7ed6c12a0b173faf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r3__five__SHADE__try01.log",
+      "sha256": "c7861dccb809d7ff52c008ce0a75c1225300b65b5cc1517cb9e9fcd9246cdf47"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r3__five__try01.log",
+      "sha256": "f510758dbfcd7f7d4bba9bd9d5e724a040dcc0b738200c64be264647411c3940"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r3__four__try01.log",
+      "sha256": "4c4e46ac177c02575c31b1a09a0d8e1beb0f0f360e80672726dcebf40cfcc759"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER+RANK_SAMPLE__try01.log",
+      "sha256": "c3763ef336b6733a6e575fb423a6758ad89fcb087d3bf0a1589ef53a83e36874"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1+BIASED_KEY_CROSSOVER__try01.log",
+      "sha256": "c75b5c047a4727d1cb8f7f4ea9320718fd9d3be341b808328678d6df538fc43c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r4__five__SHADE+DE_RAND_2+DE_RAND_TO_BEST_1__try01.log",
+      "sha256": "a378ea30d4c09f2c97def12f1846eb7419c44d7a389b54ce58d1be48f769c6bc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r4__five__SHADE+DE_RAND_2__try01.log",
+      "sha256": "1238278e0ca4b63a1df182f56fbf6e50c7c5e5f38e9e43467c79f6b574fe2915"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r4__five__SHADE__try01.log",
+      "sha256": "ccab172748a5526208a4d0d0d96d0b6812cc1f1085ba31a5e70c78a853ed39d3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r4__five__try01.log",
+      "sha256": "6459a756c8f48f7a4354f25764b059ecf36518b2eeecbaf0534e9a01ec15b48e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\6000-60-0-0-6__r4__four__try01.log",
+      "sha256": "57312f251fdce1d4c0df7b41d1c29c959092b3a4b65674ce10573007c58a6c34"
+    }
+  ]
+}

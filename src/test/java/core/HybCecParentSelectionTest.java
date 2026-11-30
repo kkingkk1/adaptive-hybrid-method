@@ -96,6 +96,56 @@ class HybCecParentSelectionTest {
   }
 
   @Test
+  void fiveArmPoolChargesAbcScoresEvenWhenNoFoodSourceImproves() throws Exception {
+    Set<Integer> sampled = new HashSet<>();
+    Set<Integer> abcCharges = new HashSet<>();
+    for (long seed = 1; seed <= 24; seed++) {
+      RecordingEvaluator evaluator = new RecordingEvaluator(batch -> 10.0);
+      HybCec engine = engine(13, new Random(91), evaluator);
+      var trace = engine.runWithParentSelection(HybCec.ParentSelectionRule.UNIFORM_DE_RAND_1_ACO_ABC, seed)
+        .getParentSelectionTrace();
+      assertEquals(13, evaluator.batches.stream().mapToInt(Integer::intValue).sum());
+      assertEquals(13, engine.getState().getItera());
+      for (var step : trace.steps()) {
+        sampled.add(step.parent());
+        assertEquals(0.2, step.edaProbabilityAfter());
+        if (step.parent() == AlgorithmConstants.ALGORITHM_INDEX_ABC) {
+          abcCharges.add(step.internalEvaluations());
+          assertEquals(0, step.updatedIndividuals());
+        }
+      }
+    }
+    assertEquals(Set.of(EDA, GA, AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_1,
+      AlgorithmConstants.ALGORITHM_INDEX_ACO, AlgorithmConstants.ALGORITHM_INDEX_ABC), sampled);
+    assertEquals(Set.of(1, 6), abcCharges);
+  }
+
+  @Test
+  void uniformPoolUpdatesSuccessfulShadeParametersWithoutShrinkingThePopulation() throws Exception {
+    Set<Integer> sampled = new HashSet<>();
+    for (long seed = 1; seed <= 36; seed++) {
+      RecordingEvaluator evaluator = new RecordingEvaluator(batch -> batch);
+      HybCec engine = engine(13, new Random(91), evaluator);
+      var trace = engine.runWithParentSelection(HybCec.ParentSelectionRule.UNIFORM_POOL, seed)
+        .getParentSelectionTrace();
+      assertEquals(13, evaluator.batches.stream().mapToInt(Integer::intValue).sum());
+      assertEquals(13, engine.getState().getItera());
+      assertEquals(SIZE, engine.getState().getNPop());
+      for (var step : trace.steps()) {
+        sampled.add(step.parent());
+        assertEquals(0.1, step.edaProbabilityAfter());
+        if (step.parent() == AlgorithmConstants.ALGORITHM_INDEX_SHADE) {
+          assertTrue(engine.getState().getMemoryPos() > 1);
+        }
+      }
+    }
+    assertTrue(sampled.contains(AlgorithmConstants.ALGORITHM_INDEX_SHADE));
+    assertTrue(sampled.contains(AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_2));
+    assertTrue(sampled.contains(AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_TO_BEST));
+    assertEquals(10, sampled.size());
+  }
+
+  @Test
   void tailUsesStableFitnessOrderAndEveryOriginalParentCompetes() throws Exception {
     HybCec engine = engine(8, new Random(91), new RecordingEvaluator(batch -> 0));
     HybCecState state = engine.getState();

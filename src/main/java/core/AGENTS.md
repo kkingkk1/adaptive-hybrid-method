@@ -40,7 +40,7 @@
 | 方法 | 说明 |
 |------|------|
 | `run()` | 初始化单星种群，按评估预算执行搜索并返回 HybResult |
-| `runWithParentSelection(rule, seed)` | 按规则运行 EDA/GA 或 EDA/GA/DE-rand/1 的等额度实验，固定 FULL/FULL、GREEDY 和全局 Top-N |
+| `runWithParentSelection(rule, seed)` | 按指定池和路由执行等额度实验，固定 FULL/FULL、GREEDY、种群大小和全局 Top-N |
 | `HybResult.getParentSelectionTrace()` | 返回初始化任务顺序和种群的 SHA-256、初始评估数和各轮计数、收益、概率。默认入口返回 `null` |
 | `printGenerationLog(int, int, double, long)` | 打印逐代曲线日志，输出代数、eval/maxFes、当前种群规模、当前最优适应度、单代耗时与 eval 进度 |
 | `setEnableGenerationLog(boolean)` | 设置是否打印逐代日志 |
@@ -54,7 +54,7 @@
 | `initializeRun()` | 评估初始种群，设置 pbest/gbest，创建管理器 |
 | `reSetParameters(int D, int newNPop)` | 种群规模变化时重置所有数据结构 |
 
-实验入口使用同一 seed 为路由和各父算法分别派生随机流。EDA/GA 池支持 `UNIFORM`、`ADAPTIVE_CREDIT` 和 `INTEGER_PROFIT`。三臂池使用 `UNIFORM_DE_RAND_1` 或 `ADAPTIVE_CREDIT_DE_RAND_1`，新增 DE/rand/1 独立随机流。开启逐代日志时，`[ParentPoolStep]` 按 EDA、GA、DE 顺序记录抽样前后概率。初始化及每个已评估子代计入额度，内部目标评估为零。带机动余量的适应度用于排序。
+实验入口使用同一 seed 为路由和各父算法分别派生随机流。`[ParentPoolStep]` 按池内顺序记录每轮抽样前后的概率。规则、池组成和启动参数见 [单配置入口](../main/AGENTS.md#runsinglehybridconfig)。初始化、外部候选评分和 ABC 内部评分均按实际评估量计入额度。缓存评分随候选进入全局 Top-N。带机动余量的适应度用于排序。
 
 ### HybridLevelCalculator（有状态掩码计算器）
 
@@ -233,10 +233,13 @@ G5 survivor policy：
 | `preparePopSelect()` / `preparePopSelect1()` / `preparePopSelect2()` | 深拷贝种群并计算选择索引 |
 | `processParentUpdate()` / `processParent1Update()` / `processParent2Update()` | 完整 7 步更新周期 |
 | `processBudgetedParentUpdate()` | 按剩余额度取更新目标。尾批按更新前适应度降序取前 R 个，同分保留原位置顺序。只评估实际生成的子代，再与全体父代合并选 Top-N |
+| `processBudgetedAbcUpdate()` | 将当轮真实评估额度分给三个蜂群阶段，合并有变化且已评分的食物源与完整父代。停滞计数随保留个体继承 |
 | `processParentUpdateFastPath()` / `processParent1UpdateFastPath()` / `processParent2UpdateFastPath()` | O(cnt) 快速路径 |
 | `processParent1UpdateFastPathBatched()` | 批量 (μ+λ) 候选生成 |
 | `processParallelUpdate()` / `processParallel1()` / `processParallel2()` | 并行模式更新 |
 | `combineSurvivorsParallel()` | 合并 OA1/OA2 结果 |
+
+固定种群 SHADE 使用 `processBudgetedParentUpdate()`。候选评分后按原候选与目标个体的对应关系更新成功历史，再执行全局 Top-N。
 
 ### PopulationResizer（种群缩减器）
 
@@ -303,7 +306,7 @@ G5 survivor policy：
 
 ### 外部依赖
 - `src.common`: `AlgorithmConstants`, `RandomProvider`, `ResizePop`, `ConfigStringUtils`
-- `src.algorithm`: PSO/GA/EDA/ACO/DE/ABC/SA/SHADE 各算法配置类
+- `src.algorithm`: PSO/GA/EDA/ACO/DE/ABC/SA/SHADE 各算法配置类。`PopulationManager` 调用 `ABC.runBudgeted()`
 - `src.strategy`: 全部 `ParentStrategy` 实现
-- `utils`: `ListUtils`, `FitnessUtils`, `PlanUtils`
+- `utils`: `ListUtils`, `FitnessUtils`, `PlanUtils`, `RankedKeySampling`
 - `model`: `Satellite`, `Task`

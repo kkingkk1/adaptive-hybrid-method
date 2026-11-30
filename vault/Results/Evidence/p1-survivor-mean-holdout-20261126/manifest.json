@@ -1,0 +1,812 @@
+{
+  "experimentId": "p1-survivor-mean-holdout-20261126",
+  "contract": {
+    "gitHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+    "scenes": {
+      "5000-50-0-0-12": {
+        "tasks": 5000,
+        "satellites": 50
+      }
+    },
+    "sceneSelection": {
+      "methodSource": "p1-credit-survivor-mean-20261126",
+      "historicalCsv": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\mfea-current-ten-regional-20261008\\data.csv",
+      "historicalManifest": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\mfea-current-ten-regional-20261008\\manifest.json",
+      "historicalCsvSha256": "1edfd1bc76cbc5f36fa39cee8bc2a49089fdd4b70d72f8aa32a36879c4d54c4c",
+      "historicalMeanProfitRatio": 81.19407440186487
+    },
+    "acceptanceSource": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-final-credit-vs-uniform-20261126\\contract.json",
+    "heldOutMinimumMeanLegalProfitGain": 1,
+    "heldOutMaximumMeanCpuTimeRatio": 1.0,
+    "seedTable": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\holdout-scene-seeds.properties",
+    "seedTableSha256": "9902541eaf29b28f17922a7a959750bd20f952de3ccfa639d8e0f994b6285cc7",
+    "seedSource": "custom",
+    "actualSeeds": [
+      1146972547739811,
+      1146972547739815,
+      1146972547739819,
+      1146972547739822,
+      1146972547739823
+    ],
+    "perRun": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "rules": [
+      "UNIFORM",
+      "ADAPTIVE_CREDIT"
+    ],
+    "population": 196,
+    "nominalPerSatelliteBudget": 19600,
+    "config": [
+      2,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    "creditReward": "SURVIVOR_MEAN",
+    "minimumParentSelectionProbability": 0.1,
+    "creditWindowRounds": 8,
+    "inputSha256": {
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties": "562aee09fda0afc3c230f76056e49d2d93af875dd7f20955e2f8868fca07fade",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\holdout-scene-seeds.properties": "9902541eaf29b28f17922a7a959750bd20f952de3ccfa639d8e0f994b6285cc7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\tasklist.txt": "5d4bf1275a531bc06c02cb46904b9a8b57c4858c5b55271ef71995be94a806c6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_1.txt": "6fe5bef415974311b2b6df90525672ca77d54c6a1424190fc32f6e390f96b377",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_1.txt": "115dd46d974f1ce3909b381efd2e45c8eba9117a2cc04a24b03d6a67b7a480cd",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_2.txt": "87461b0b6c3070ec2f18da4e60ba295fefc684d79400756492a36ed621ad7dd4",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_2.txt": "927c120a37b5f046b77ffb8705f8f9a875d1cb450afd38222e0fda37a849ccd6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_3.txt": "a4ec982c799fca6b6cbdc99dde618db77c9923174617226ae2c11b000e2d6ddd",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_3.txt": "09247ed4a8dc1d86883bef8da5595cfed025e34c8b6790678912e5e101481541",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_4.txt": "0ac39ec65b732856081d22c59017115cb7e7830b7e0ce0876ba773a7aed038f5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_4.txt": "c9ca6db6ca87a83d8d0e2b5d964e836b4a852a9e710dd8472a8e7817d39c7aa0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_5.txt": "6fc6a17d0f01d0cf5273e4bb9a88a9c90931c0afa63f6f2ef53a12d68859faa4",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_5.txt": "380e146266e83f95c9c959c0f4bf43e120869544b8b69ea3821a2233660dd608",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_6.txt": "dd163f224f954eef4528cefcb41a82e90ffbc2be9d9e659becad84c4236e494b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_6.txt": "7f2375133fff7315de84733773a3e5268107e3a445e6532989faf30a90b36a70",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_7.txt": "bb72cd1645db9451588cb38e985563fded629ff32db6ab7daa4926226b7b48a2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_7.txt": "d1537ae46779b2c00e99b4003f88ea9eb53c75e8d466cc23476ca62dff74d22d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_8.txt": "cbfb6ffee31e8e8bb9ca40cdb400a73eb2f3d841818ae627799097b3c9b89f1b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_8.txt": "8987eb4de4d90fa4ab5ba6ab54d646d0f3ccf2f754e697f5bed9cc6f044e5dc6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_9.txt": "c3dfad81bf941a639fc81ef1a10f25a7167efa6249277628a56e71c03e8941cd",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_9.txt": "fc460b87b780ca23957aa978e68d7231a106fd9a679a011052e56c0150dcf748",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_10.txt": "2e10e7c208c39105c7538afb8e2e8c5198808b74820995293a6a1538956cd902",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_10.txt": "f701bfdc1b23857d34ab35db6986adc8169a1f466ab6ead6829111a3e1825812",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_11.txt": "31d133040c0c67ce91bed632ca9ddf40ade469be089f224f454653c81a9eadba",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_11.txt": "e3b8e00c74cc091055efd0636afa44b13f24f35cf69e3cf03cabf80b3288a814",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_12.txt": "3c876ed6a37d1b6a7f7d771511cc4a6876ca1472011126f7bf3c83bceee96224",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_12.txt": "9cb74a0331d206240634c853b1c32a3b7e54172319bc921fd0b5985d4d359b49",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_13.txt": "d0d9fe51c45dd7d28d9cb2f978bba7d08eaaef0e67d6b3689c05f3c86dda4525",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_13.txt": "8cb9eee31afd8e08b046760d9758c9d7cf35eafcfa3b62b8a3ff252fc3b1fc0e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_14.txt": "9fb3a0389b1b5fa95d393beefee4e08f604671acbbd6f6bdf963c8a98dbfe021",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_14.txt": "6ef2693ab38e1df85b33c66c5bc00a8bdb4b5d2074c5448adc3caf82d1f764f9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_15.txt": "a30a5986770a1ac4b75e90088867e3d03d15f2dd7ff9da15b3983f77094f7005",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_15.txt": "06fb08c9eefdadfb04159cc5d26b4e17a829b7ca42d0f86ae28f2d0208dbd9d6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_16.txt": "13abb44d6728df278f5ef9ce55e8f4561911fa5ad370d5b88ff2059106036b24",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_16.txt": "cb25a8d9fb8d556e2bf85dee48827017a6c7b283118f078670678417e9c3902d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_17.txt": "45ca262621e8a02eec00856c2377f92bdb92af6b9b4fdf89b063ceba4e67dbd9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_17.txt": "de44253b8601e8866afd4495307033bffceffa1aff625bee5763895172834e0a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_18.txt": "676038f83cb1d69f5b90a69db8992da5eb27aa5fc7b66133341409a2b91c3b07",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_18.txt": "6cffbc6311970d757c079aaaff4377c3231a6cf7070b1d3dc3318fa925b792af",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_19.txt": "7274d273a6862aafb6d2efebbaa0e64de8696befc130288ef534e46a5a8fea0f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_19.txt": "3767a994fb48fa6cf7644ef2ab50bfee2acb77673a617f403a32b457f5f3c717",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_20.txt": "a3079d4b75a9ee9b39c85245acc58f10259bcd88501de4c6bc21581180a67309",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_20.txt": "f5f668d52260d38779cea12d0cd6130d386d9e907dc65f0ea616b93c893266c0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_21.txt": "bb533c5c230f98996bf34b24a0a3f1f702359134c644dc13ea0716d753f33fe0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_21.txt": "fadf4a9dee474bda589d3e1baf3954e50c5a42bf142075298c937d0b69b7c809",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_22.txt": "e5b2bb3600113ca02f2cc6ca0656173d4dde98e89c2a5616d5290e022e5e295c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_22.txt": "707b0c8e0189e1ff6b6e9834569ad255bc1b96ce3430106ceebf25697432a97e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_23.txt": "c9b7b73224e44282f11fe286a4eaa46e98d2d6084b5ff66fb6e28eed744ecf10",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_23.txt": "428c67f2adb4194d9161d40e74757c7b77819577dd01580a344cfa87d40cbebc",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_24.txt": "be29dd6b8862b222b4d8f1c20a0e56cc6189c726f94b6b6587398f91bc37e050",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_24.txt": "8b9b9d84b5b530a1321b54fc54bb699bf90f0897274dcd9c34308a6dc306d204",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_25.txt": "a3e2518723928a4e616e505e629fd09d541879f1da8a58cd546f411e6f6958f1",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_25.txt": "e210de5506e9f3a4effcd056640a490d54f1ed154910c5dbb0b404517314ee5c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_26.txt": "6ebf83622b4c7ad43705c2c486034b5d73e03685c2b996b41e195409804f3392",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_26.txt": "15b12dbdc44e2066e28cb97963c7d771be00e530f72d8f1e794d4ac294a9adf7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_27.txt": "3d8e93cfdec0259f1d2c5b715dd929de98b1fff9d817e0a6d32e109a95c20dc5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_27.txt": "368e9514f6b81b0bcb7382fb66183db9114c0f2e59f597d1e8afddabff8fccd2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_28.txt": "31f56f76ab8ca991170a1b43acd83357d5bee4f9c2f3b0ddc41e97343211d248",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_28.txt": "e75042085edff44b2011e188470b1148cdc8d8d074a8f092edf581acce59ac90",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_29.txt": "9d09d2dd1857cb5229e8d9fa51c9390730ad89315a8203fca583b659c158c2db",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_29.txt": "0e1c25ff0836e459cd5ea395e4c6802d692c61b4e40a7349d1da390a0b2f7fd3",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_30.txt": "ddf50859a0db266ffb47fd581b76debe284a61f33f730c48885c2eee40a1bae5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_30.txt": "f2219804c4bbb710e23cb66be0da3d10ba6b09c37c8c9bd63a7f33824d4f3ec1",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_31.txt": "61f02cc6b22dd0c03e9e0d1783ef1d42a4fa83ff84b2ec3cc58df2da2d3f8d05",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_31.txt": "092ba5433990fa79cfe4cdc2d529178b31dc957b74a257adbdd621ad166297ae",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_32.txt": "57a8b1094a28be860c1b54138a5ab50a63dd4a4dad112e66662bdf86aa1e87f0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_32.txt": "99879cc5f686a6c030e4297155fa1d58be68eec189e40cc868cffec72971f458",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_33.txt": "1cf0fd142352b6ac180a133ac4271f05e74f39db4e2bb21212e3c2081dd423ef",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_33.txt": "f33ae2bed03258c5a89d06e4d81df20cc0ec6bea7d831259a14470175e7b1cf5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_34.txt": "188cd6818269ccb441b9c6fe6dbd2a7acf3cb5916ccd17531a7c9c87a24e9a4c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_34.txt": "6cc6b78f489b4800adbcce2c4896cc01b0dc53bffee9c6591bbc025956af9ad9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_35.txt": "98e00d96b7257eda311eee1ef54a09000e4b0afa2e46fc04eca47c5438ca9935",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_35.txt": "5a717e69408700e873404d98ec1bcfaf610a82c4516dee3edfeea78bc4a2a3c5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_36.txt": "5dd564ab92fb161d157aff5b8e28d3799e5c2d436b9fffe1ed01997d6b672ed2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_36.txt": "1c9ef01dc27ed4bf8ac65297f0d5263e51902294fb7024401ce4834b6c2eb691",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_37.txt": "3b1de12e83e29a7bded25d1b5b048714bd0efb863182a096d052245736d05b5a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_37.txt": "b3c7122a20d6c485c957df3c249d09cceebbb68c373d3bf39ca8c6782fff1c52",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_38.txt": "e8686f36d08a41c41e78c011a6b30acc2557a5162f0148f60c1e91d887c380d6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_38.txt": "3729f834a07b56e2fb642d39354e723df2815c47031a0a494edc9032323d1e51",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_39.txt": "740b46da73346a5061c957861784ac29a47907a7aa2a266d41a767243a44f264",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_39.txt": "b38cce11491a69d884291ad3bd37b7622ebbe4f370c302a5bc819eb69feb705a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_40.txt": "8e1690791d508f4e96bd019990199a84c4256575f9c94f68c35afb76ceafd02a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_40.txt": "7f392f2978165796aabda069fe19d1008db575a65547e28138e3c806fd9b8570",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_41.txt": "c603d9745c3c31957cc6916c04ee59e5885627a414ac231eae7c34d2235d3523",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_41.txt": "7c4d82433521c0b4651669a485dd4d3ab6277b583646022b89a266e77ac86c9a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_42.txt": "4cbb31616867dc3d16cf3673166cf8e54a757358982fb4fb1c92e21f149712d7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_42.txt": "46e12db563b0b7584e7a36b244e809a05138a689d6cd7089beb3482a3fc67cfc",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_43.txt": "1051afcc6580e024329b547958f4b8c9f4dd2cf51f1e3c21323bb866434b0267",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_43.txt": "ecec2b8bb38e4dc68e87c7f37eebe9546f288a3ed5e1bc0d7f0ac8db713304eb",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_44.txt": "99f47edb0a0decdb2098a4aa8f633578e233e4baa30aa9f9d817896d31f1b1f4",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_44.txt": "6f5f50489ec508db6e82d8f51b3f051312fdf3729ead25f9b36c486a9ac0af03",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_45.txt": "ae6cd4d7fbbb4aceb8fd287d9a9c02823cc8a7306fb4ea90f7eb885e976746f6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_45.txt": "78b22ad54c3905df2a0d6e2db343a01ef96e71ba15033ada3ea4b82bd11c18e3",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_46.txt": "28dc55f0b300003b0a56c23a0748a864840b2037caf7965edc6d0da8b4c07a10",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_46.txt": "5b418eda3d726ce5946485a496eb8cd272acd61f776c11963b1a6041fd7e147b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_47.txt": "29766b683408779f22cecbc002a5fd1de134409a62b3c4bba3b449e2e5ee30d8",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_47.txt": "30083c3490356424e083ad46230c53b3866fe62ff9a2c83273ba1d9854899eee",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_48.txt": "f9d5cd316b1750f024703695882f9915e9a5f6453500f6e186c3eff26909700e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_48.txt": "cc372a00a1f04fff265b8b93fe0ad285643c6ef625ac4643a7f843bc8466be88",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_49.txt": "a6208e3b3050b15d34345cf8ca953353e986affa81ceb69c1f0c76a1128bcf23",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_49.txt": "3b6caca7842ba515d084647022f9e5728d94a73d0a4f3e03e6ed49a68bacd3f9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_50.txt": "eced17e5e12a931e8ae39617f2c00e6cf854a33c821195f6ce74ef77b89e8335",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_50.txt": "d9e32341828e651c990614e70c212ec2be79dd9536a91ebb65593ffc22e4a305"
+    }
+  },
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "batchCommand": [
+    "python",
+    "-I",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\run_batch.py"
+  ],
+  "analysisCommand": [
+    "python",
+    "-I",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\analyze.py"
+  ],
+  "sourceFiles": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+      "sha256": "562aee09fda0afc3c230f76056e49d2d93af875dd7f20955e2f8868fca07fade"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\holdout-scene-seeds.properties",
+      "sha256": "9902541eaf29b28f17922a7a959750bd20f952de3ccfa639d8e0f994b6285cc7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\tasklist.txt",
+      "sha256": "5d4bf1275a531bc06c02cb46904b9a8b57c4858c5b55271ef71995be94a806c6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_1.txt",
+      "sha256": "6fe5bef415974311b2b6df90525672ca77d54c6a1424190fc32f6e390f96b377"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_1.txt",
+      "sha256": "115dd46d974f1ce3909b381efd2e45c8eba9117a2cc04a24b03d6a67b7a480cd"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_2.txt",
+      "sha256": "87461b0b6c3070ec2f18da4e60ba295fefc684d79400756492a36ed621ad7dd4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_2.txt",
+      "sha256": "927c120a37b5f046b77ffb8705f8f9a875d1cb450afd38222e0fda37a849ccd6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_3.txt",
+      "sha256": "a4ec982c799fca6b6cbdc99dde618db77c9923174617226ae2c11b000e2d6ddd"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_3.txt",
+      "sha256": "09247ed4a8dc1d86883bef8da5595cfed025e34c8b6790678912e5e101481541"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_4.txt",
+      "sha256": "0ac39ec65b732856081d22c59017115cb7e7830b7e0ce0876ba773a7aed038f5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_4.txt",
+      "sha256": "c9ca6db6ca87a83d8d0e2b5d964e836b4a852a9e710dd8472a8e7817d39c7aa0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_5.txt",
+      "sha256": "6fc6a17d0f01d0cf5273e4bb9a88a9c90931c0afa63f6f2ef53a12d68859faa4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_5.txt",
+      "sha256": "380e146266e83f95c9c959c0f4bf43e120869544b8b69ea3821a2233660dd608"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_6.txt",
+      "sha256": "dd163f224f954eef4528cefcb41a82e90ffbc2be9d9e659becad84c4236e494b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_6.txt",
+      "sha256": "7f2375133fff7315de84733773a3e5268107e3a445e6532989faf30a90b36a70"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_7.txt",
+      "sha256": "bb72cd1645db9451588cb38e985563fded629ff32db6ab7daa4926226b7b48a2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_7.txt",
+      "sha256": "d1537ae46779b2c00e99b4003f88ea9eb53c75e8d466cc23476ca62dff74d22d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_8.txt",
+      "sha256": "cbfb6ffee31e8e8bb9ca40cdb400a73eb2f3d841818ae627799097b3c9b89f1b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_8.txt",
+      "sha256": "8987eb4de4d90fa4ab5ba6ab54d646d0f3ccf2f754e697f5bed9cc6f044e5dc6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_9.txt",
+      "sha256": "c3dfad81bf941a639fc81ef1a10f25a7167efa6249277628a56e71c03e8941cd"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_9.txt",
+      "sha256": "fc460b87b780ca23957aa978e68d7231a106fd9a679a011052e56c0150dcf748"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_10.txt",
+      "sha256": "2e10e7c208c39105c7538afb8e2e8c5198808b74820995293a6a1538956cd902"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_10.txt",
+      "sha256": "f701bfdc1b23857d34ab35db6986adc8169a1f466ab6ead6829111a3e1825812"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_11.txt",
+      "sha256": "31d133040c0c67ce91bed632ca9ddf40ade469be089f224f454653c81a9eadba"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_11.txt",
+      "sha256": "e3b8e00c74cc091055efd0636afa44b13f24f35cf69e3cf03cabf80b3288a814"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_12.txt",
+      "sha256": "3c876ed6a37d1b6a7f7d771511cc4a6876ca1472011126f7bf3c83bceee96224"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_12.txt",
+      "sha256": "9cb74a0331d206240634c853b1c32a3b7e54172319bc921fd0b5985d4d359b49"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_13.txt",
+      "sha256": "d0d9fe51c45dd7d28d9cb2f978bba7d08eaaef0e67d6b3689c05f3c86dda4525"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_13.txt",
+      "sha256": "8cb9eee31afd8e08b046760d9758c9d7cf35eafcfa3b62b8a3ff252fc3b1fc0e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_14.txt",
+      "sha256": "9fb3a0389b1b5fa95d393beefee4e08f604671acbbd6f6bdf963c8a98dbfe021"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_14.txt",
+      "sha256": "6ef2693ab38e1df85b33c66c5bc00a8bdb4b5d2074c5448adc3caf82d1f764f9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_15.txt",
+      "sha256": "a30a5986770a1ac4b75e90088867e3d03d15f2dd7ff9da15b3983f77094f7005"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_15.txt",
+      "sha256": "06fb08c9eefdadfb04159cc5d26b4e17a829b7ca42d0f86ae28f2d0208dbd9d6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_16.txt",
+      "sha256": "13abb44d6728df278f5ef9ce55e8f4561911fa5ad370d5b88ff2059106036b24"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_16.txt",
+      "sha256": "cb25a8d9fb8d556e2bf85dee48827017a6c7b283118f078670678417e9c3902d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_17.txt",
+      "sha256": "45ca262621e8a02eec00856c2377f92bdb92af6b9b4fdf89b063ceba4e67dbd9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_17.txt",
+      "sha256": "de44253b8601e8866afd4495307033bffceffa1aff625bee5763895172834e0a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_18.txt",
+      "sha256": "676038f83cb1d69f5b90a69db8992da5eb27aa5fc7b66133341409a2b91c3b07"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_18.txt",
+      "sha256": "6cffbc6311970d757c079aaaff4377c3231a6cf7070b1d3dc3318fa925b792af"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_19.txt",
+      "sha256": "7274d273a6862aafb6d2efebbaa0e64de8696befc130288ef534e46a5a8fea0f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_19.txt",
+      "sha256": "3767a994fb48fa6cf7644ef2ab50bfee2acb77673a617f403a32b457f5f3c717"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_20.txt",
+      "sha256": "a3079d4b75a9ee9b39c85245acc58f10259bcd88501de4c6bc21581180a67309"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_20.txt",
+      "sha256": "f5f668d52260d38779cea12d0cd6130d386d9e907dc65f0ea616b93c893266c0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_21.txt",
+      "sha256": "bb533c5c230f98996bf34b24a0a3f1f702359134c644dc13ea0716d753f33fe0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_21.txt",
+      "sha256": "fadf4a9dee474bda589d3e1baf3954e50c5a42bf142075298c937d0b69b7c809"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_22.txt",
+      "sha256": "e5b2bb3600113ca02f2cc6ca0656173d4dde98e89c2a5616d5290e022e5e295c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_22.txt",
+      "sha256": "707b0c8e0189e1ff6b6e9834569ad255bc1b96ce3430106ceebf25697432a97e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_23.txt",
+      "sha256": "c9b7b73224e44282f11fe286a4eaa46e98d2d6084b5ff66fb6e28eed744ecf10"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_23.txt",
+      "sha256": "428c67f2adb4194d9161d40e74757c7b77819577dd01580a344cfa87d40cbebc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_24.txt",
+      "sha256": "be29dd6b8862b222b4d8f1c20a0e56cc6189c726f94b6b6587398f91bc37e050"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_24.txt",
+      "sha256": "8b9b9d84b5b530a1321b54fc54bb699bf90f0897274dcd9c34308a6dc306d204"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_25.txt",
+      "sha256": "a3e2518723928a4e616e505e629fd09d541879f1da8a58cd546f411e6f6958f1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_25.txt",
+      "sha256": "e210de5506e9f3a4effcd056640a490d54f1ed154910c5dbb0b404517314ee5c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_26.txt",
+      "sha256": "6ebf83622b4c7ad43705c2c486034b5d73e03685c2b996b41e195409804f3392"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_26.txt",
+      "sha256": "15b12dbdc44e2066e28cb97963c7d771be00e530f72d8f1e794d4ac294a9adf7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_27.txt",
+      "sha256": "3d8e93cfdec0259f1d2c5b715dd929de98b1fff9d817e0a6d32e109a95c20dc5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_27.txt",
+      "sha256": "368e9514f6b81b0bcb7382fb66183db9114c0f2e59f597d1e8afddabff8fccd2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_28.txt",
+      "sha256": "31f56f76ab8ca991170a1b43acd83357d5bee4f9c2f3b0ddc41e97343211d248"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_28.txt",
+      "sha256": "e75042085edff44b2011e188470b1148cdc8d8d074a8f092edf581acce59ac90"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_29.txt",
+      "sha256": "9d09d2dd1857cb5229e8d9fa51c9390730ad89315a8203fca583b659c158c2db"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_29.txt",
+      "sha256": "0e1c25ff0836e459cd5ea395e4c6802d692c61b4e40a7349d1da390a0b2f7fd3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_30.txt",
+      "sha256": "ddf50859a0db266ffb47fd581b76debe284a61f33f730c48885c2eee40a1bae5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_30.txt",
+      "sha256": "f2219804c4bbb710e23cb66be0da3d10ba6b09c37c8c9bd63a7f33824d4f3ec1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_31.txt",
+      "sha256": "61f02cc6b22dd0c03e9e0d1783ef1d42a4fa83ff84b2ec3cc58df2da2d3f8d05"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_31.txt",
+      "sha256": "092ba5433990fa79cfe4cdc2d529178b31dc957b74a257adbdd621ad166297ae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_32.txt",
+      "sha256": "57a8b1094a28be860c1b54138a5ab50a63dd4a4dad112e66662bdf86aa1e87f0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_32.txt",
+      "sha256": "99879cc5f686a6c030e4297155fa1d58be68eec189e40cc868cffec72971f458"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_33.txt",
+      "sha256": "1cf0fd142352b6ac180a133ac4271f05e74f39db4e2bb21212e3c2081dd423ef"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_33.txt",
+      "sha256": "f33ae2bed03258c5a89d06e4d81df20cc0ec6bea7d831259a14470175e7b1cf5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_34.txt",
+      "sha256": "188cd6818269ccb441b9c6fe6dbd2a7acf3cb5916ccd17531a7c9c87a24e9a4c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_34.txt",
+      "sha256": "6cc6b78f489b4800adbcce2c4896cc01b0dc53bffee9c6591bbc025956af9ad9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_35.txt",
+      "sha256": "98e00d96b7257eda311eee1ef54a09000e4b0afa2e46fc04eca47c5438ca9935"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_35.txt",
+      "sha256": "5a717e69408700e873404d98ec1bcfaf610a82c4516dee3edfeea78bc4a2a3c5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_36.txt",
+      "sha256": "5dd564ab92fb161d157aff5b8e28d3799e5c2d436b9fffe1ed01997d6b672ed2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_36.txt",
+      "sha256": "1c9ef01dc27ed4bf8ac65297f0d5263e51902294fb7024401ce4834b6c2eb691"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_37.txt",
+      "sha256": "3b1de12e83e29a7bded25d1b5b048714bd0efb863182a096d052245736d05b5a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_37.txt",
+      "sha256": "b3c7122a20d6c485c957df3c249d09cceebbb68c373d3bf39ca8c6782fff1c52"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_38.txt",
+      "sha256": "e8686f36d08a41c41e78c011a6b30acc2557a5162f0148f60c1e91d887c380d6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_38.txt",
+      "sha256": "3729f834a07b56e2fb642d39354e723df2815c47031a0a494edc9032323d1e51"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_39.txt",
+      "sha256": "740b46da73346a5061c957861784ac29a47907a7aa2a266d41a767243a44f264"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_39.txt",
+      "sha256": "b38cce11491a69d884291ad3bd37b7622ebbe4f370c302a5bc819eb69feb705a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_40.txt",
+      "sha256": "8e1690791d508f4e96bd019990199a84c4256575f9c94f68c35afb76ceafd02a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_40.txt",
+      "sha256": "7f392f2978165796aabda069fe19d1008db575a65547e28138e3c806fd9b8570"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_41.txt",
+      "sha256": "c603d9745c3c31957cc6916c04ee59e5885627a414ac231eae7c34d2235d3523"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_41.txt",
+      "sha256": "7c4d82433521c0b4651669a485dd4d3ab6277b583646022b89a266e77ac86c9a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_42.txt",
+      "sha256": "4cbb31616867dc3d16cf3673166cf8e54a757358982fb4fb1c92e21f149712d7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_42.txt",
+      "sha256": "46e12db563b0b7584e7a36b244e809a05138a689d6cd7089beb3482a3fc67cfc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_43.txt",
+      "sha256": "1051afcc6580e024329b547958f4b8c9f4dd2cf51f1e3c21323bb866434b0267"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_43.txt",
+      "sha256": "ecec2b8bb38e4dc68e87c7f37eebe9546f288a3ed5e1bc0d7f0ac8db713304eb"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_44.txt",
+      "sha256": "99f47edb0a0decdb2098a4aa8f633578e233e4baa30aa9f9d817896d31f1b1f4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_44.txt",
+      "sha256": "6f5f50489ec508db6e82d8f51b3f051312fdf3729ead25f9b36c486a9ac0af03"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_45.txt",
+      "sha256": "ae6cd4d7fbbb4aceb8fd287d9a9c02823cc8a7306fb4ea90f7eb885e976746f6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_45.txt",
+      "sha256": "78b22ad54c3905df2a0d6e2db343a01ef96e71ba15033ada3ea4b82bd11c18e3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_46.txt",
+      "sha256": "28dc55f0b300003b0a56c23a0748a864840b2037caf7965edc6d0da8b4c07a10"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_46.txt",
+      "sha256": "5b418eda3d726ce5946485a496eb8cd272acd61f776c11963b1a6041fd7e147b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_47.txt",
+      "sha256": "29766b683408779f22cecbc002a5fd1de134409a62b3c4bba3b449e2e5ee30d8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_47.txt",
+      "sha256": "30083c3490356424e083ad46230c53b3866fe62ff9a2c83273ba1d9854899eee"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_48.txt",
+      "sha256": "f9d5cd316b1750f024703695882f9915e9a5f6453500f6e186c3eff26909700e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_48.txt",
+      "sha256": "cc372a00a1f04fff265b8b93fe0ad285643c6ef625ac4643a7f843bc8466be88"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_49.txt",
+      "sha256": "a6208e3b3050b15d34345cf8ca953353e986affa81ceb69c1f0c76a1128bcf23"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_49.txt",
+      "sha256": "3b6caca7842ba515d084647022f9e5728d94a73d0a4f3e03e6ed49a68bacd3f9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputtimewindow_50.txt",
+      "sha256": "eced17e5e12a931e8ae39617f2c00e6cf854a33c821195f6ce74ef77b89e8335"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\Scene\\5000-50-0-0-12\\outputattitude_50.txt",
+      "sha256": "d9e32341828e651c990614e70c212ec2be79dd9536a91ebb65593ffc22e4a305"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r0__UNIFORM__try01.log",
+      "sha256": "e7d63e1b2310e49e0673aa9addac18590f6e52d67ad16e0bb7056aa9b7f07e47"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r0__ADAPTIVE_CREDIT__try01.log",
+      "sha256": "4a4dc82c16fa6532779d2880c5295804308bf6443819abf72b73ff80b282b514"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r1__UNIFORM__try01.log",
+      "sha256": "8d9eb9efb4edce5ab3fae67c4cbe27b034ee5b416bd9e60d69ee8ba63b8ae0b5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r1__ADAPTIVE_CREDIT__try01.log",
+      "sha256": "d1c8998b08c8d88dab773e43520599730ef0589add34c0da1d46e041e4d966bc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r2__UNIFORM__try01.log",
+      "sha256": "bbe4764e75101685904f8c65f9cb34288793953c2a7a05b8e0e55e073a2ab6a4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r2__ADAPTIVE_CREDIT__try01.log",
+      "sha256": "5f23625b97ca05b5285b1243e904c353ef6bff5beefce27c7da70b9e89ba373e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r3__UNIFORM__try01.log",
+      "sha256": "6c8e1f0611cdf78e97eb6f62f97886fb8c7b18d16fdcda64ba0288694ba1b41d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r3__ADAPTIVE_CREDIT__try01.log",
+      "sha256": "11537a643b7aa8e7751d865ff1ae42b9009f28fcb4a6d6267ea69f16fd31d7f3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r4__UNIFORM__try01.log",
+      "sha256": "5ee5be53e608afecebeb8b154a480d83978700a654fc1099d49506560a240bca"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\5000-50-0-0-12__r4__ADAPTIVE_CREDIT__try01.log",
+      "sha256": "db919f7fdb89895b9f5f2da905e6fa6a3feb3d76751deb47ae565d8a8f742194"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\contract.json",
+      "sha256": "acd0c4bc1c2bf56fd3fa9748d5c1d3ef7446955ae8e03d85ec5781eafc17a256"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\runs.json",
+      "sha256": "2db5f2584f5333e9cadf8244599c020819119d7f552c72323308dd9cc2b67fde"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\summary.json",
+      "sha256": "057fe7bf49c2642d7f78708909a167206a15dee55d6a3e73b43736a1c6394808"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\events.jsonl",
+      "sha256": "11c212910021bff7d19e524d89a74d37c2e3db94ad381253f068a4f16fc3cbdc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\manual-uniform-first.log",
+      "sha256": "87212a89b9506703aa173e0cb9d3b81520e0bca459af376491d1206a9ce85169"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\manual-uniform-first-command.json",
+      "sha256": "3df20b74ae817e826c58a06ae0bed680586271af4cf990af5f0daa09f2d12eba"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-compile-command.json",
+      "sha256": "8d84ddeea19dd7200b4b6732958c73693adda241739c008ecc57da2d3846c04e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\HybCec.java",
+      "sha256": "50694f9b2866378812cc5b286488572a99eca63cd6cb45650aea66c4a3964236"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\TaskAllocationCoordinator.java",
+      "sha256": "3ba8d136367c380ea35b57727bcc3b48059fa647caad8bf26fd99e3078ce97d1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\PlanUtils.java",
+      "sha256": "45743e1289629f868248adbe75820adf6661ebc581853e6e7ee70fd67242e6c4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\P1TerminalAudit.java",
+      "sha256": "e6e86b9bc3a006807d74824d17a3779e53653ad6743d4b4fe9b60692f38a6a46"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\run_batch.py",
+      "sha256": "3c9a0ece21328ac22d7b0ddcd9882851bc45f027e26497113de5ecd1b559e9de"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\analyze.py",
+      "sha256": "4ae3ffd231f5272dccceabc024f7ff8ec80b77b3f4846a2f08a193407e26e09b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\maven-preflight.log",
+      "sha256": "e937b330042653b76df6cda8317b4c62f7c53d000e1799af794922a798188c03"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\maven-postflight.log",
+      "sha256": "4d795788bcaf716d4b70c38b47ee904a0f8fc1d5073919f01b2e0cd98b1bff14"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec$FitnessEvaluator.class",
+      "sha256": "2db9902aef8ed6b80c88a984d1fbb6b20f94ae0ccbe8a33a3672e3e2352ee349"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec$HybCecPopulationSetter.class",
+      "sha256": "357080fea28c524015432f80f4117f7062566278c360e4e6bcfe2db8da1708e3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec$HybResult.class",
+      "sha256": "c40a33c23e1d8be2dab79a919499b6bdfed455d751f462d41f227c3bb22e75d1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec$IntegerProfitCredit$Call.class",
+      "sha256": "dacb98dafeef4e4434a9b5982de4b9faee37fc45bcd97142ae41f02342418103"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec$IntegerProfitCredit.class",
+      "sha256": "5f1d7fce7fd2b90c7ac6fbbcf443d15a0e97bdcbaeaedecfad8ec641f25ab9de"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec$ParentSelectionRule.class",
+      "sha256": "c743777dc7f72e40d7a9c7903400bf230f307d722d68d3185c4791c87c9c2a5b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec$ParentSelectionStep.class",
+      "sha256": "2125a0e6ae9747784cb1443c44bb81fc4bf222ee6e4fb5e1fe5e5d56d92e7d41"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec$ParentSelectionTrace.class",
+      "sha256": "afc7fadaca67fc895388a8ffe9e1a9635a233db7230e681eb0d9338eaacb0273"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\core\\HybCec.class",
+      "sha256": "e8dfd4e34516c428ff99bbb70033350379724082e09419e289a29707ed243b96"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\P1TerminalAudit$Totals.class",
+      "sha256": "8f49c5f33365cef11e5f52af74729af9036e620de878cb075076290003c05dc3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\P1TerminalAudit.class",
+      "sha256": "03694d491f6bcd00ff83af6aca603c309d59cb523c1e1cf9ebdcb283e8db96bb"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\TaskAllocationCoordinator$1.class",
+      "sha256": "6ea0b9031c60662f9bbed0b3c27e18973162b83057b20841401eeb7dec82d8da"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\TaskAllocationCoordinator$2.class",
+      "sha256": "3949c22f92873ee99f6d762735826f608f477b406c35e59a5f897dbbd7825d40"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\TaskAllocationCoordinator$3.class",
+      "sha256": "16ac792bee7292cc6e42d0766a962e669a13d63a9306a1143e6ff4106306c74c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\TaskAllocationCoordinator$4.class",
+      "sha256": "b1f873133565e5ead6cd41ddf1a760bedd7e18558b830c0b2baed0a699f1f94f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\TaskAllocationCoordinator$5.class",
+      "sha256": "ea41a7caae0a3cc166c38fa6dfb141995e4ffe2be52ffb7dc0cf64d6e9ab2a64"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\TaskAllocationCoordinator$ConvergenceTrace.class",
+      "sha256": "dc0a90ac62f1837234d2a8f6eb2912115ba956b93bc1b49db1de2698c40ed1bf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\TaskAllocationCoordinator$HybCecConfig.class",
+      "sha256": "24d896eee4a2a33b0528b0ac3c4660579cf8e242d87fa7948da9da97ea8bb945"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\main\\TaskAllocationCoordinator.class",
+      "sha256": "af6e62220a66cc89ed131a28980ba8cff053e6cf321ac32ae770dbf322e4a0e3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\utils\\PlanUtils$PlanResult.class",
+      "sha256": "b650f66687fbfd3af0364067ee8abcecf3b597a3f681d64255a319077009951e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\utils\\PlanUtils$ScheduleSnapshotResult.class",
+      "sha256": "3fd6e60357e776ee824848da68205d9eabd31f60a0dc0cdd83ac4b495734918d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\utils\\PlanUtils$SnapshotReplayScratch.class",
+      "sha256": "f3173f5cb56c1b688998091b9cd87ddce0198620f07873d6ddd9f4f174098013"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\utils\\PlanUtils$TaskIdMarker.class",
+      "sha256": "3796418b522511bf7c281d12659dbcfeeecff3ec3249cf7bb0a96a2241129cd6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\utils\\PlanUtils$WindowPreferenceSummary.class",
+      "sha256": "fbc3d1c30ec0fb087fc5b589e696e25b762d896cd61e01175d4af3483621bb43"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-survivor-mean-holdout-20261126\\audit-classes\\utils\\PlanUtils.class",
+      "sha256": "82e026fe44bacc2025821997a1107926631de3acebfc5e7f43eda6318a003b8e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\mfea-current-ten-regional-20261008\\data.csv",
+      "sha256": "1edfd1bc76cbc5f36fa39cee8bc2a49089fdd4b70d72f8aa32a36879c4d54c4c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\mfea-current-ten-regional-20261008\\manifest.json",
+      "sha256": "f7770a29cb7ce9d71512e5b35d6d683faa695364553e70136020352a81e7dff2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p1-credit-survivor-mean-20261126\\manifest.json",
+      "sha256": "2577a53c10b0c2f66f267958caad9670fab7ac37bef214c80fdc6e365d665f7b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-final-credit-vs-uniform-20261126\\contract.json",
+      "sha256": "ad840929c47e0d7972e36d3170547be5012581a15abf2a9c35e3669cb25ae273"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p1-survivor-mean-holdout-20261126\\data.csv",
+      "sha256": "264da16ffb5432f49640785e5a658f57cb7eeaf78394bf980af71022da9ab713"
+    }
+  ]
+}

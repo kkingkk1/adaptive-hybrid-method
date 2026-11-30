@@ -1,6 +1,7 @@
 package core.manager;
 
 import core.config.HybCecConfigManager;
+import algorithm.abc.ABC;
 import algorithm.shade.SHADELoopBrief;
 import common.AlgorithmConstants;
 import core.HybCec;
@@ -13,6 +14,7 @@ import utils.ListUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Random;
 
@@ -244,11 +246,14 @@ public class PopulationManager {
       return;
     }
 
+    updateSuccessfulShadeParameters(operator.mutation.DEUtils.maskToIndices(indToBeUpdated), newPopFit);
+  }
+
+  private void updateSuccessfulShadeParameters(int[] indices, List<Double> newPopFit) {
     SHADELoopBrief.SHADEConfig shadeConfig = configManager.getShadeConfig();
     if (shadeConfig != null) {
-      int[] selectIndices = operator.mutation.DEUtils.maskToIndices(indToBeUpdated);
       state.setMemoryPos(UpdateProbSHADE.updateProbSHADE(
-        state.getPop(), state.getPopFit(), selectIndices, newPopFit,
+        state.getPop(), state.getPopFit(), indices, newPopFit,
         state.getShadeSF(), state.getShadeCR(), state.getShadeFreq(), shadeConfig.archive,
         state.getGoodFit1All(), state.getBadFit1All(), state.getGoodFit2All(), state.getBadFit2All(),
         state.getMemoryPos(), shadeConfig.memorySF, shadeConfig.memoryCR, shadeConfig.memoryFreq,
@@ -618,17 +623,78 @@ public class PopulationManager {
     // GA can reuse its offspring arrays on the next call.
     List<double[]> offspring = deepCopyPopulation(candidates, D);
     List<Double> offspringFit = fitnessEvaluator.evaluate(offspring);
+    if (parentAlg == AlgorithmConstants.ALGORITHM_INDEX_SHADE) {
+      updateSuccessfulShadeParameters(indices, offspringFit);
+    }
+    return finishBudgetedUpdate(parents, parentFit, offspring, offspringFit,
+      state.getLimitABC(), null, offspringFit.size(), parentNum);
+  }
+
+  public record BudgetedAbcUpdate(int evaluations, int candidates) { }
+
+  /** Score the bee phases within the exact allowance and merge only changed food sources. */
+  public BudgetedAbcUpdate processBudgetedAbcUpdate(int parentNum, int allowance, Random rng) throws Exception {
+    List<double[]> parents = state.getPop();
+    List<Double> parentFit = state.getPopFit();
+    int count = Math.min(parents.size(), allowance);
+    if (count <= 0) {
+      throw new IllegalArgumentException("ABC requires a positive evaluation allowance");
+    }
+    int starts = 1 + (count - 1) / 2;
+    int[] indices = Arrays.copyOf(state.getCachedFitnessRankDesc(), starts);
+    ABC.ABCIterationResult update = ABC.runBudgeted(parents, indices, parentFit, configManager.getAbcConfig(),
+      state.getLimitABC(), fitnessEvaluator::evaluate, rng, state.getABCWorkspace(), count);
+    List<double[]> offspring = new ArrayList<>(starts);
+    List<Double> offspringFit = new ArrayList<>(starts);
+    List<Double> offspringLimits = new ArrayList<>(starts);
+    for (int index : indices) {
+      double[] candidate = update.pop.get(index);
+      if (candidate != parents.get(index)) {
+        offspring.add(candidate);
+        offspringFit.add(update.popFit.get(index));
+        offspringLimits.add(update.limit.get(index));
+      }
+    }
+    finishBudgetedUpdate(parents, parentFit, offspring, offspringFit, update.limit, offspringLimits,
+      update.evaluations(), parentNum);
+    return new BudgetedAbcUpdate(update.evaluations(), offspring.size());
+  }
+
+  private int finishBudgetedUpdate(List<double[]> parents, List<Double> parentFit, List<double[]> offspring,
+    List<Double> offspringFit, List<Double> parentLimits, List<Double> offspringLimits,
+    int evaluationCount, int parentNum) {
     SurvivorSelect.SurvivorSelectResult survivors =
-      SurvivorSelect.survivorSelectElitistBestN(offspring, parents, offspringFit, parentFit, size);
+      SurvivorSelect.survivorSelectElitistBestN(offspring, parents, offspringFit, parentFit, parents.size());
     populationSetter.setPop(survivors.pop);
     populationSetter.setPopFit(survivors.popFit);
+    if (!parentLimits.isEmpty()) {
+      rebuildAbcLimits(parents, offspring, parentLimits, offspringLimits, survivors.pop);
+    }
     PbestRebuildResult pbest = rebuildPbest(parents, state.getPbestSolution(), state.getPbestFit(), survivors.pop);
     populationSetter.setPbestSolution(pbest.pbestSolution);
     populationSetter.setPbestFit(pbest.pbestFit);
-    state.incrementItera(offspringFit.size());
+    state.incrementItera(evaluationCount);
     state.addTotalUpdatedInd(offspringFit.size());
-    recordIterationEvalCost(parentNum, offspringFit.size());
-    return offspringFit.size();
+    recordIterationEvalCost(parentNum, evaluationCount);
+    return evaluationCount;
+  }
+
+  private void rebuildAbcLimits(List<double[]> parents, List<double[]> offspring, List<Double> parentLimits,
+    List<Double> offspringLimits, List<double[]> survivors) {
+    IdentityHashMap<double[], Double> byIndividual = new IdentityHashMap<>(parents.size() + offspring.size());
+    for (int i = 0; i < parents.size(); i++) {
+      byIndividual.put(parents.get(i), parentLimits.get(i));
+    }
+    if (offspringLimits != null) {
+      for (int i = 0; i < offspring.size(); i++) {
+        byIndividual.put(offspring.get(i), offspringLimits.get(i));
+      }
+    }
+    List<Double> next = new ArrayList<>(survivors.size());
+    for (double[] survivor : survivors) {
+      next.add(byIndividual.getOrDefault(survivor, 0.0));
+    }
+    state.setLimitABC(next);
   }
 
   /**

@@ -1,0 +1,844 @@
+{
+  "experimentId": "p2-reassignment-cap-ablation-20261126",
+  "contract": {
+    "gitHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+    "p2Source": "p2-parent-pool-factorial-20261126",
+    "scenes": {
+      "1000-10-0-0-12": {
+        "tasks": 1000,
+        "satellites": 10,
+        "sizeGroup": "small",
+        "seedDonor": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native200042.properties",
+        "actualSeeds": [
+          1138252824073986,
+          1138252824073990,
+          1138252824073994,
+          1138252824073997,
+          1138252824073998
+        ],
+        "historicalMeanProfitRatio": 48.16732102547441
+      },
+      "2000-20-0-0-12": {
+        "tasks": 2000,
+        "satellites": 20,
+        "sizeGroup": "small",
+        "seedDonor": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\mfea-current-ten-regional-20261008\\data.csv",
+        "actualSeeds": [
+          1146972547739811,
+          1146972547739815,
+          1146972547739819,
+          1146972547739822,
+          1146972547739823
+        ],
+        "historicalMeanProfitRatio": 59.8581426636409
+      },
+      "4000-40-0-0-6": {
+        "tasks": 4000,
+        "satellites": 40,
+        "sizeGroup": "large",
+        "seedDonor": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native200042.properties",
+        "actualSeeds": [
+          1162391149189824,
+          1162391149189828,
+          1162391149189832,
+          1162391149189835,
+          1162391149189836
+        ],
+        "historicalMeanProfitRatio": 66.94070571575679
+      },
+      "6000-60-0-0-6": {
+        "tasks": 6000,
+        "satellites": 60,
+        "sizeGroup": "large",
+        "seedDonor": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\mfea-current-ten-regional-20261008\\data.csv",
+        "actualSeeds": [
+          1146972547739811,
+          1146972547739815,
+          1146972547739819,
+          1146972547739822,
+          1146972547739823
+        ],
+        "historicalMeanProfitRatio": 66.84105393756249
+      }
+    },
+    "perRun": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "population": 196,
+    "nominalPerSatelliteBudget": 19600,
+    "seedTable": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-parent-pool-factorial-20261126\\p2-scene-seeds.properties",
+    "seedTableSha256": "34bf28e4fa1ca93997832dbf2d5b13b16369b0935bc45ff9d0783743814215bb",
+    "hybridConfig": [
+      2,
+      0,
+      0,
+      0,
+      4,
+      0
+    ],
+    "standaloneConfig": [
+      4
+    ],
+    "rules": [
+      "UNIFORM_DE_RAND_1",
+      "STANDALONE_DE"
+    ],
+    "parallelProcessesPerPair": 2,
+    "timingScope": "The shared TaskAllocationCoordinator.scheduleWithReassignment call",
+    "inputSha256": {
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties": "562aee09fda0afc3c230f76056e49d2d93af875dd7f20955e2f8868fca07fade",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native200042.properties": "653a55cd709d01e5cfe03ceeb425e95f64238c5260195fe7df86cef3b5468f49",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\mfea-current-ten-regional-20261008\\data.csv": "1edfd1bc76cbc5f36fa39cee8bc2a49089fdd4b70d72f8aa32a36879c4d54c4c",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\mfea-current-ten-regional-20261008\\manifest.json": "f7770a29cb7ce9d71512e5b35d6d683faa695364553e70136020352a81e7dff2",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p1-final-credit-vs-uniform-20261126\\contract.json": "ad840929c47e0d7972e36d3170547be5012581a15abf2a9c35e3669cb25ae273",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\tasklist.txt": "22e79dfd1caeee47627fa552ed1d2958d192f86c7611bf791ff2aed6b6997e81",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_1.txt": "c77918526ff44edeaceb0a344bb5dc1de05fbafe43350bd6a69a6317e815a52f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_1.txt": "2e9c2ad11090b720a03534c75f4331c3669e529683e5d3ee5f1d46263ea1f410",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_2.txt": "9fd8bdef383e590d8498e054ad441049c70d4c4f8b286fecad34bb1db7ad4d0a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_2.txt": "6b7e5c51831ec64eebd099971a082c35a787ef16fc52a1d1a1157158f8d69c07",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_3.txt": "c432c431514463b9d144a23b4f404c766938dcb1f3cff877df46506f470ea54a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_3.txt": "efa04973dcebf3bba680ee3dbd352806c1fc2f61e423e42467385ff4c38b6bb7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_4.txt": "be92d61af6527b44291c422563cf4ca666a8aaf6a5e8358061e5c930c779baf3",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_4.txt": "3444a13caebb6326d623a91ddf7c63f24bc0986769b3197dc0138fff6c3bda7d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_5.txt": "38449e025af31c38516d3a5148bc99917054bac2a42856f6971ce95f7a32eff2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_5.txt": "eb4871fcd54e929a2970d3d999061381d928dba04bf312f880b389589ad9240a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_6.txt": "f3a93173d6a2de1f1898abbe0bf6734efdb724973ef04710d434568c432c0988",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_6.txt": "84a01c1c44a9ea02d7d36fdb6046797431ab3d80236342ccad2811cd2b743964",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_7.txt": "e7dcee66accb41ef5580198c56d965c11bdabb7d84766c837ac06e31a267d81b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_7.txt": "600602d1b83b545a060390c8d85fdbe2e2079c29ce8df40ea4dd88a83f15dfed",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_8.txt": "4ca321e9f18932ad9a85ad6bf0bab4ef51bb8dfe3fa4b91cb8e1b01cd1421212",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_8.txt": "94bf5ee81adea9a7d29807c973087189646fe13d7bd53a5e4a422bbeba43e116",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_9.txt": "49d0eef81f420dead10649a9baf8a6cd8c0f267aaff8d1600282771ab56e16e0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_9.txt": "ddd10ec84b3e383efaf4259e0a43eef577da9839ce8560c8e43e90a7fad3c161",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputtimewindow_10.txt": "544606e7f423d4657802b411cb889cde52e17194a661c5a4c6e799a1e0750e9d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\1000-10-0-0-12\\outputattitude_10.txt": "084bc6520462c0139f6de125e194bd6a1c2dd54ad651d9a0fe465c1a9ffdfe2a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\tasklist.txt": "cce2ec085558bce80e9e9b6015b6a5f19bdbaf2a9730df7c934d00ede8c4ae26",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_1.txt": "835e403b5f1158d055ffa952cc348638d10c80dc0060baf17df1558e1fc2771b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_1.txt": "ca652bb1dc92cf9cac03d492cf138a6652cc273790218b7a435806ba4fc702eb",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_2.txt": "af9563c5c30728d9b321e5fbb63872f66c182b24616a0e797f39f0bcb5e281b7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_2.txt": "1d6869928d740fd9cd938d2c2ea1ec8572bb90641b26ac71a28530fb7b76e4e0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_3.txt": "4258f1e6ecd27a4c4209541dac128018ac80ee3a09cc2f96816a7bc553071ac7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_3.txt": "73607971cd041fd9b29e577168e066cd9967c2ec64164ce3f9370ad767ce8330",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_4.txt": "7a104336c4d4a9f90d3cc5badb4d3d90a1d1bd3cd60a26b7b229d3c0837c8a13",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_4.txt": "655980e30a847241d3c10c7038c14a612ba6b029d8cd31eb43a13421d20301b1",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_5.txt": "7d55bfcd1708b8650e224890ed99d51c9c6f8723447d7da4a57f7c7edb8d789c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_5.txt": "340b44f271f896120b7f0c5160040a05d3a6bf3acb85d5f10671f1a3bd9cd336",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_6.txt": "fef8d87fc77d23d0d038c6966ebd7a9bc523687b11755057b9b5258f3659199d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_6.txt": "ed21e7ca18f3499732b3e8053486fab7071674cc9978d5828862329439eb984d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_7.txt": "0244bef673cc746a7a334fc710945c84200ab8b45e79101698585c5913082f79",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_7.txt": "b8ee8b594f4f95f6b0785363adc373cb33c5af4c5a92671a564e20e2c7d1433b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_8.txt": "13f7b3c1d3d7a27a48c4e4c2614465f053a609f6097b3ea395f00c7d7931dafa",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_8.txt": "16f398b8859123e73308adb2ddffd3dcaf68aab2d3379fb3fbf55b3563c07d6b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_9.txt": "b4768be66c904c1a70f7b535a649b7c7da1ea0d02b303083f4c17e01cb19c18e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_9.txt": "8ef3520e69eec4de49d46d71aa23f70207f9127edecc2cec9a72be4f7f2b1613",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_10.txt": "092075a19e9ba06d3ad9b8552b64faabc9b5e54707718174cda8e596a226581a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_10.txt": "fc468e3cf7dc0337a94066929504603e09ce3231e959a0ff779de29559cdbfe2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_11.txt": "e8083b602042b6a2e7a91b1489839b250f06dc1e3121e20888734c67206e057b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_11.txt": "7c0762b1c2a5252b03908d3d084491e37a33e19bc0d526a526a93cab7b8e999a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_12.txt": "b727de31023f0fddb8e6fe464d351259e8496260711298defd60f8d11dd2669e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_12.txt": "00a94e79770499bc2447aec2036fb0fa2114856a60dbccd02e27db6f7b4c2151",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_13.txt": "bc8d406425db90d03ac2f51f5f9fcf71f1dd729b2368d43b33f67efb857d567a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_13.txt": "4580a8ed7c235b871f980f00a358369c1a7557a2422859749b6f654e770e57e8",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_14.txt": "17be704fec7ab704ecceabb4cf0be4f029c09231930b5a1277804358992c00e2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_14.txt": "cf80ffb3e41dc4c770cd35342fd2bae6e21bc7413efd0aab8c58a2b5174a9377",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_15.txt": "7e1e5dc67cdee10ab59c9525c397752262bb0f852cba4827eba40ae32ce03594",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_15.txt": "08baaa75a43ca23d3c3c19db7aac1c02db69e43ab3f3d87b348b74ae8a14f4d2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_16.txt": "a6b74d7e3cc70a4134e986765880bcd1e8275dc67b3a9a90acb555fc97d1733c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_16.txt": "97a1b80adbf96e0c20ecbb9acbf3c6e72110f42bd3cb1d3fe97b303812ac417e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_17.txt": "bac2176a4906704717bd6a16e51749cb4c28e18c281e148bc4c82ac883bab45a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_17.txt": "86bc99c89389b3995e5795c54333a4949a44142105c526f220f79ed506b1191d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_18.txt": "ac6db81304433cf09388bc13d026fa435592ba8125dc5d3ec9eca290482b105f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_18.txt": "2cac47953192ce9937d8eca205497f97f629085e0e182ce295eccc9737286925",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_19.txt": "84d24cd1ec59c9205aaefd7be4187bfa553356aafc6f23b1c1b6f957c62f6378",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_19.txt": "d2a8745691e5f184d1054da611e91c3d07aa09fc4340dfa736e0b8ca10c82b04",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputtimewindow_20.txt": "21a47abb95f519cfce981c239fdb9bbe1b6de3a37f3d53fb11d0a3b8a74e901c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12\\outputattitude_20.txt": "951b33a71e70b3a6ae4aad25b4057a5fdf0491e1e43958f9b55b20525d2a0d9a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\tasklist.txt": "c1061d0938f05f60df11c3abc5289c3ce027cecf02594bac52e0b3b16b2ecc4b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_1.txt": "dfdebea30a42b8d57ff2466a6ed30382a2e52829e8ab52890893b68f85673ba0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_1.txt": "96fb9f9d7c464ec65cb4956fff0f237e69c858e2c8b3ae4ac20dcb0562b80cc0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_2.txt": "96ef9f54afbee32a674e58b396a8ffb7539d6125073c20ef9e679ebe5e04ded7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_2.txt": "3c3106a5a5655fb8b6df5f71667a28b68ce65044e742ed7d2cf7e2079af2b0a8",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_3.txt": "6ad644505a04cf783846fdffb0534f791279e5706438379761822c8707a41a80",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_3.txt": "b08bae2d260b98891ed47bf9b196b0ef86809e7c671a5c2537602fbd10699029",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_4.txt": "ac3d710dd8981cf9605a63c186ba9c2f6422d1486aaf214c2feca9fe7e967a23",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_4.txt": "372ca5513d88c18edcfa208c618b01c94cbcea88a9bf27fc399e9531e95bbb96",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_5.txt": "7e0c985ac70b43e84d2842ec48623a49c2784d614a0ae7dff289262b709e8934",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_5.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_6.txt": "523ef8e0d6b7c493ed262084e2a31646a26571b41101f5384593ad8f2bc57474",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_6.txt": "bdcf47651150b1bc0ce532c3b09984b3f2c2ebf23f3c12a4102698fc086e617f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_7.txt": "3bc1f3226a4792fbb82e6365b836c745dca13f5d23b13c74a997b52295e48edf",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_7.txt": "81d756c9b5add7281a8e9b4f574a86ff4051730ebbd0b0d83eacdc6d36a7579f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_8.txt": "032fb976822a30d0708af29d925cc986920df3ef0ec6ced73f613886c4f19c77",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_8.txt": "f53c0e4ee1be6a6198f74452880ae7f1d3d2b585e491b34750328c9f531ce617",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_9.txt": "6c2f4c6ae952a79d4952740c44a819ca3bd05c2cc5d6f9a1b3f3300b5dab3f39",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_9.txt": "4d2bcbf93ebb43ca56ec9ac9e88aad381abdf3acb9f4c028ee4d21c5204c97d5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_10.txt": "0bd81bf236122bda29dfee9fb3d1f2ce0b3a1c01b31503f92b64df1a960af3dc",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_10.txt": "c453e4c9d2e887c1230b88eb14b601f15c3f5f67a04bd840d83ca5f2d0141cb2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_11.txt": "984241e9592b0eddc016adb4a88b48b9f7b3c06af4a2763a26f55d2758c40b95",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_11.txt": "fe5ac8afdeeb794c0c0ed9cb1e9e7545067f14cd3cd5ab3b10bacc5d41fbc506",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_12.txt": "b37b1d072e1159542962dce9b0d9172e5edf709fc0ee1352b9233971795eec9b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_12.txt": "99d8556bd6cab139b1b20b216bf8d0c0bf41aaa76438217811447b461bc6cd0a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_13.txt": "16224fc18b37c3ecae398cbfdd55102eea19e7b85dd96ece1ef8537cab646d51",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_13.txt": "2f8cdef3cc88ab2f8df510b61a2be5de6a16939e5502f307c359eaea1ecb50f6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_14.txt": "d3d4acb12160ae1afc0ea3f2d6bdf622ee6ff2c243010968a71251bf617fd2a7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_14.txt": "a73ceaab761aa22137041451a60df51ecc761867af782dba929fdc336494e9ed",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_15.txt": "fb745a83923ae5900e8da3456469c4726b1d0c519f578c1e5ce0f528cffd1261",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_15.txt": "2a16f16474ffb28e240c706ab3f6c68d6366e0aef552cf558abee361cb2be786",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_16.txt": "969ac940cdf71e0bbc98a66045cb4079e53e3b761646c3f099bcec8da5f0121b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_16.txt": "6b895f9e6a2d3855161d10760e633bdc545509ea339c0d842e607b6f0915bc24",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_17.txt": "5e0fc05389f89d29c3eef48cf660e54a7a5d95a3653d7398374daf0d07bafc02",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_17.txt": "b716ef9797544b51121b42cc551ab627807d024e928a0d96ffa42c0d7c4b046c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_18.txt": "790c28a1505d4fb1d24aad2d649ccb9c99b15f07a779dc07405a44f391d29e7a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_18.txt": "f8bd5f5c9b246709e7ef5202ecfa24ca7f4de0f03ecc8cd7f066fd28abc9d30c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_19.txt": "a1ac8a756d9cb44ff9c5f49ca9d1fb83c15b99af1ac6e05bd427fb274418e8c0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_19.txt": "74d1bf132e13488c95705feb8df667915e279fdf89769da264d60ce860daf535",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_20.txt": "7cb45cabca28132f9d2487fdd7735b73c9ffb0a588c3a78384474744e0130d14",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_20.txt": "8857a3b99f8731fb7f161a477a7ab5ea82c2b2ba30455ee401d6f4917cd3b8f0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_21.txt": "b0d817f80163f302541531e6b13f8a5c4ab6bee1df35aa3b9bc1018e915800ac",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_21.txt": "51ff088eb536fc8d434b82f9fa8d0e7bd378f49a7e15ebb325a2d61d06378e2c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_22.txt": "a8679ff9f78fadcbcf1e5b7a5ddd05d544fa40aab022850abceb05d33063bf92",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_22.txt": "142faef39b08732c2436880eadf546c8dd7bbf4503cf27bdac13b9357d21cc8e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_23.txt": "cc2f247128de58893400905cfcbb730b6b69cc562de0a466354f9cf22b86b40a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_23.txt": "3f720bc485d7620ebde8a987cd56b7dfd46d0c3b9309f06d218df38fec474baa",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_24.txt": "7de28620b87b1b923c4530cd771a18b88a914cb5fbf05e9ab30dfb4313c33fd2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_24.txt": "cd93a100596d8411c547e08cab47c90c4b17d3d68b47d765ea4c36d6a71c611a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_25.txt": "d339bd1d534406a22780c2e672d2a0e5ab67dbcd0da08b667efeb99acb80a304",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_25.txt": "27460856cb20d3d66276d2305c2984a1da4c05f7225479e94a1c9fdebdb47ea9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_26.txt": "081d2adc54bca687f9a8c4090eaf37a74f96abfbc9463a21fc967618569d9392",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_26.txt": "e9b7f7a7eb3702be7f88d1093ca0caeb6edbe4e16d8549dad517b5b8c38e388c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_27.txt": "2443884bd52de041e1f499e52fb08b638086c4991086fe4ce9bfeae25dea3d10",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_27.txt": "b2dfdc56990ee6ca7b9047728c5938dea1d0bc482ea9dd1b03372af63f14e240",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_28.txt": "3406251110fb85e50360b2362dbf03ed15c0f141fd0fe9540308237b75f1b8c2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_28.txt": "e926e90e3d8bfbe6b080ad9e663bddf4294ef8800a3f7d6c71cb8f54f9548b10",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_29.txt": "87552c987fa79e25be68dd72cf5ba3e32cea1ade97ed5d7cb7b3aab7b82b1812",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_29.txt": "14f5214a5c6de0dcb5c0e9628880ea8951df47c4d9cc55cac1c853327c5476d5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_30.txt": "23d32c87bbce158cc386f38733871ddced3960a08d05aa14d7528059996d5617",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_30.txt": "bff7d4fb7a763fa8dce173fe3733b1170142e73093cc6435781f0572343098a9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_31.txt": "e1727ad9cc0ffc4ef07b246137093e4a204a04962bb2156b8fa49c98d6032686",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_31.txt": "907364f72b022655c7a29d3254dd3a32780899d6623ad17fa43c4c813e1de1cf",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_32.txt": "a955f50f4b4f58cb130367a837def5fa35faae969cc5aad40dd410da50f61456",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_32.txt": "e5e9406dc381c80b0378db9516011d06dfdb5a868920279525e3b8912fe3e214",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_33.txt": "70e7692ed9c95a05b5089efd0f53ed65b413276c469fa00dcc7124ae25bf32b2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_33.txt": "f96216309e1b25d350788993a04ca26b6e995f283bae1bcb6b30611beb1b711b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_34.txt": "05129d9c9768cfaf494d1ea79d9ae95d7b1df22c984daad5041371303aeb4c54",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_34.txt": "d8240b9d4bde6228714a3871270466a07a158c6086bb625bd11b55f1f3c79bc2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_35.txt": "9a7452b05fbebe6594552c7185d1a50aaa5923e9c51b7fec31d19fa437423236",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_35.txt": "58cf3dc711e2cc6e15a01918220411aa1594004667c6b3817bbcb2ab2edff545",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_36.txt": "3944025e23880bb98a2aaa5be223368415ddf5f0bfaaccce8a7befe878e785a9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_36.txt": "465e645cce9ead210290d3b0b2bea0f1ff8d2a433a881360b36a06905dcd716f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_37.txt": "6e895010d89f9ba506e47c6f6747ee13796c63b0ae3700d9b3f45f55331bf29f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_37.txt": "943866532287e458a471dafe59f0a7a64aea44348d8b5240ba41bdecd9e0e0b9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_38.txt": "6a384f819f9148445527fc0fdeb07907eae36c40ffed3830e9d0bde1ca523a81",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_38.txt": "c8a83724f90b371d882f9b29a49d4353edb0232caf8b0875491a9eea4ccf5791",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_39.txt": "1f3dffb70d7475119d5359ce53a54bac0b89d55726cdf64210acd603b08e30a9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_39.txt": "fe5288ed25d7c749cd1e1dfbe2622efc65442fba2c5adc31e8776a2dc78bc7f7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputtimewindow_40.txt": "2ee491bbc4bf4281b469f76436e01a6b1f688281152565a03d4d4eb5eac09d8d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\4000-40-0-0-6\\outputattitude_40.txt": "a5cde1e71fa08007530493f90d07fa82c925a48703b64fea6b12799a4f3bd481",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\tasklist.txt": "be3866a73957895dd3d43fe57e46155f3d48324dbb551a190a743f4057db1245",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_1.txt": "141d9d1c1a3ac11740345de6934fca1e6b8d6efe40dc012e534d04b9344952de",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_1.txt": "b93927f36a8934fa639302b0efc2f33d452a8f3e30ad1ba24b95d2e6f8fa0ab6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_2.txt": "2abc5fdac70deecd2cebb83580395fa58d3f0607af94efbf00657c9e152823f2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_2.txt": "7b26fdd91ec2dc7cef4af09a65615e5279430092873fbc7b4f0e36cf465a4426",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_3.txt": "cc419b96f4a9f54f6c262435d45222b245222a9dd21c7500259bdd42230ad53a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_3.txt": "6c8a72753bc026331d723fbe47d5f147cb5fded5b11d0612c3f5004e4fec1bcb",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_4.txt": "cd628c7553d6db6e6834eb1415e0b39663dd0c854257b1f1d83e3c06fdebf3d5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_4.txt": "a436ae7ff740aba60c3d07ab31cf48eb9ea955a7bd1df0ade1f8a3d675a9ea32",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_5.txt": "c4c8704e82572861225c40c1a8bfa1ac43d57e513679df791eb832e73dac01e7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_5.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_6.txt": "58df197c92b9a2f13acfb5b33735d647a780b8ddfe26123faf9f9bfc985bd858",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_6.txt": "47daaad8bf10354601673f8e53e52f77bfa06e390fe0be2fa0e1bcabdb9c8375",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_7.txt": "c73ed699605b2d62ad651057d6a681ee483f622454656f13b6386dfa688d7474",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_7.txt": "96c233e972fe9c53812d5c14ed5978395de25201056c8689d7cf406eaeca60f2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_8.txt": "f3ac08491d243a6e439c0d1c72520ed2e08b0939fe879922d9525fd3671535f8",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_8.txt": "be3acb1115637f589421b34dc25cd57e2e9d70c936c1442274bab4ce038ecc6e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_9.txt": "fe6e697cacfee4e2ec35c897e18222471ceb32a057b703afcde7abbe11edd16c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_9.txt": "423bdc227439454e864b97952e152646ca4adf6e30d906331a561f4cf0d24758",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_10.txt": "91f3c697ffc48c8eda6246f1c10fb7ca7a248f9f2624f91b859d00d6ad525723",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_10.txt": "32ed0501a11ba121dd394d952e50e5e21f28495603b965f495b47976f47d8a86",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_11.txt": "0e62039bd4b5487163f469be4fe2bbbbda1fd5276f176310c27e2c68f72aa28e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_11.txt": "91ed5e0e4e838f82e1022a009b23199738577b21d8745479c22a6113fe7d577a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_12.txt": "b41aef3bd7e2fac36bd034ad6fae43923d8c18cdacf3d6bd58976747c0629db5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_12.txt": "018b124af4234cc883e70dfffd74efb0315c48d12cc29048b72de82ab9c4f0fd",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_13.txt": "c33808a442a593d1ee5fc1e8266efd5a0484d661b038764fcb2e028a527df132",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_13.txt": "d1c76948bc4b38e0b74d7c7a567bb4edf8c94640b2f9a608167f37c797c0cdbf",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_14.txt": "c009a24f30b91e80e75744ec9c75270a66df42cbdaf6b4a402a1207c8131553b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_14.txt": "32fab1f209af5462797a148aa350be56d4d8c5f800b3749debafa303e7b6fd07",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_15.txt": "12a6fc292f12fc643ebc1a06592ef137700163dffac943ff401528b549b0d6c3",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_15.txt": "2345931dee981ae4040b608c206c3ce477c35ff93f8e876ce2df0423643f1a5d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_16.txt": "4f15a20590031d5a2a8ed82e3c2c278650c82bd310aa0a6f3a98380a48b50a98",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_16.txt": "1e5150394ecd0d1b56d88db2394578b6ed21ec1783ab85396c8ae34684cb864f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_17.txt": "9d96b8bbacd22973d6002b060339b2dee2e31db9e2edb21d6e4e9f247db4823f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_17.txt": "844b8b0f116357427c64f1703908957812193527f6bd8c45345d94a3fda2ff04",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_18.txt": "b5fa5be85999a1159fa40b099589f884b16b2e1305af45d516a590eaeed56a05",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_18.txt": "f1248fa33eb492df3c6ba125cdb2b71b0739a1a464cfadf4a4ba585ee55388e9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_19.txt": "b6e795b3f81205a913836f1237dc64c341017bc690393944afc6be2f38f27087",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_19.txt": "d360b6dca3fd538f62870418665bcdf60e89f8f421e70937312745ac090197d5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_20.txt": "f5d8b6bf45a535d11f331afd2901de50b0154351d64646ed92c22dbc812cdfc5",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_20.txt": "d4b489afa307ea462f9fdaa9816cae37d94f0b6271cb2695e96f8e675584d858",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_21.txt": "2f8a5c57e50306d0bd0128cd647a7c09d440d5e8e4bb8a7ea07dd8bacaa41ed6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_21.txt": "4bf3ec898f57f7bcd488fb5e1f971c9dc20fcb9342324af58e6bf786d26c372a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_22.txt": "3ffbad11eae5011882a64094e996e70a329f161fe88b37bff0ff9598fa3e2737",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_22.txt": "5fe14b205d101011b5da9549eb1614ae33d8b0f893dbe91fd6210b7f8ac33304",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_23.txt": "965100723aa1c00285108d1f8b68dba79b9c8c22ae255517e1813eb58824e51b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_23.txt": "63cce92571d3ff5f67c7c7bc0e61c5445842001f430686a61921d971ee461c05",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_24.txt": "48b265a80d22ed6f62f1b6c888c5089ecfb165ceca514d90b0d8dde619291595",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_24.txt": "d3036c00275d2dd4376650a963ee76546ae930d1349f81a04bba01ad9074701f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_25.txt": "473774d24ffb8a9ecbd9d38809bab1d3395e27bf97709bacc8e30ffc6dd0181f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_25.txt": "4634475db340d11eff3959e102ab5c605f1222bb13cac60c8fdb3719fa4c3adb",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_26.txt": "a22a610ec43c7ca1ba46cb382a3d8ecfaf9eb42329ac9f8f5941fc2f6107f0b4",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_26.txt": "8be2290f34b9a73d8069c6b53539edaee55bce0cd9e810ddb494fce3d9455c59",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_27.txt": "eb28faf994a282b2846761d85172d1866162a3705cf15b432df899573fb9b659",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_27.txt": "b354130fdc512d609a7674f04e6ddf1a9d049f7ffe9c991c8515cfdc92adf43b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_28.txt": "eef975ddfd09eb8e0b4abf6c2c2ba59e5e22ad73932ad7511cd4b1b20f0a9c4c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_28.txt": "5c127f658233573774957d49d6b33b3885063660a4c6cc3952f02d958d869eed",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_29.txt": "baaae66b7504e84aca2bc86f1058988bd649bc9211b749287ce81f5889cd49cb",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_29.txt": "317c5562d4cece111540183a1a06c20e05884a92e51a59978e538db27975e773",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_30.txt": "42b1cac1458a77b3d7dd6de7aa326ab9fbd8009dc5f6c9b71a988d74e7742054",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_30.txt": "0766d745801ddb1a5ab0f152954c4675b217611e21b1104d11852d469dfca8fa",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_31.txt": "19514b36d3a62ca84470d29984e03a0bf148b396a01911bfa0c4ab7758e5a4b7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_31.txt": "0988524bdecbb7dce8d0194eb8ca6220dfae94f99740e908fde63804e73cfaae",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_32.txt": "8d0ec5491ef4ec711e2198bc604d1e81d5b800a2099487088a5f1fdd803809ea",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_32.txt": "e54f463b1fbb1bc062483c9fbbdff2356eba455d1dcbe26bdc74db98cffa3406",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_33.txt": "0642a2638fb9b3d50046e7cad6be8b326b2f65896af8bb45ddf31a57ef816cfd",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_33.txt": "4a49ea56e8edc69a893d50d2b5c195737b9c288935f4f8f736e2af77c6644ba2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_34.txt": "301248369a0ab22dc752945b491f06f433348eefc08e47902e9f3c3296b1d661",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_34.txt": "060c62f8069234bf46ab1a4c8dbc63fe10ca9373588e449a1eab1b033efee015",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_35.txt": "45e452f346bad11101df335f1f148b5cbf8b0395d105cdccd9892d9972427f2d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_35.txt": "411dd76d3532589b0dafb52a38119ca479d807264847f2632538f4dafd29ad31",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_36.txt": "9e65bfeade95b05332da932134f1656378f6cc788abcfe593f44b0ca951897ec",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_36.txt": "f75763216bd57a9be8524267796a82814aa439f491c936452585b9ad91cef1bd",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_37.txt": "c36524928437a2f7ec7c5457e7423ed082cd90b940858c80c7c9a0b1e7bea6e0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_37.txt": "e895c6fed33c4a008dad0a896cc81cb7dcc83f83f6ea9c763f80162a1a75da96",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_38.txt": "84e9af670f391e1a532556c3d9df0f8dffccd95c28a98c01fbc91886d28ff1c6",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_38.txt": "c4c51fecdf4aa29be9bb5660ae1c0b3fc8c5d53b7b901f661b2b62ad191c794d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_39.txt": "fc6c577044ea16d4c43c10d13e1de930a29b5e9cfd101dc70bfff7552a775df7",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_39.txt": "b497640e1f34a9836f272cd6785a7028a22ef1981903e2312e0e11648f2bdb94",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_40.txt": "db932e2d552b24abe9dc2aead4474a785182749dc1b0a03ccfc92d4680e4bc2f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_40.txt": "da0cdfaf61f0bad7f8cd5aabd643c04012812e6da0c3c75eff0c9bfe3db350bd",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_41.txt": "0b0aeebe7c52c6d040f9b11b6c7f5bb2e82027ef5375754c554a7f9bcf5cd519",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_41.txt": "ab2202fd773d156cd687ecbeb85ceb6907fddadf8421fb28bec2b98e70b8d125",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_42.txt": "6e068d413486bdc11da39dbb8e194d9e54f4bf203016110c7fdc922eedbdf905",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_42.txt": "b1edf61ceec59ecbefcd3b080b928654981f900e025b36cadbf9898ea2cf0233",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_43.txt": "95a03badf466dd7446cef9d73593d33409f3b633598c1a7c0af728078ef96892",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_43.txt": "95bef6e1a969f81f4127ec3385f858f65528595435fe1aa69dcb96965aafe25d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_44.txt": "1981a9fcaf720cf96e198727ed5cd0464bae84ea835075c1892e405125cd487e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_44.txt": "71fbc17a71f4204f857d543eb8d04a8fa1a76b8d74910a955670c03b26d0ad03",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_45.txt": "7a55ff021cb7de318455566c16c5ef2350ba7223e1d8974e0719338562b1ac4d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_45.txt": "ea73b76b19f3750481a1496d7486c8879cb403bae1b0dc5818615601fb1832de",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_46.txt": "2736e2f2ac9aace48ae4213ebb5391ca2030545f0ca851d7077cbf67f92443db",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_46.txt": "c306c659af9950b8c8692c201d269adf2b93f7a080f883df1cae0c1564cb2b9d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_47.txt": "818e52dc10ace408fac85650382c4f0245f515cb775be3dc6072e79bbab7c661",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_47.txt": "84a190210a0c022cdd2d3598cffc3eccb1b051361b4f42c693a1f34cc6e4466f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_48.txt": "02d255561549f609d4d253f54d65259cb73cb0cab6a7d4b868929e15bee09633",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_48.txt": "7ad5b52adc790c84c05fdc62664dfbaecca4b1cc8bffd4818886142289b78afb",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_49.txt": "0b861a64036727b858b07feefec04b8da22faf5df0e42d6ad4b6805eaa38fe7b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_49.txt": "f1580ece67b1ad83272d8a059c13a81d5f9f050447159e0ca5f708ee772dc21c",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_50.txt": "0b47312c32835fe84713011b1f3ace3e6e8326c64b11f91c8ffd51b2259730d9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_50.txt": "616852aab97a01eeef6d9b81b0e5db13ea01500beb22f1351308d3f4254e5638",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_51.txt": "1723fa44b214cdc928c42ca9a85fabd6449e0f56ca295bdac807980990ad0b87",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_51.txt": "66806b8bebef59d83e3d8afc0ed3d6d98d1a8498a0e5f5733ad2d8c650d7bccf",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_52.txt": "7b937a641c5b6e9659ad9c73fb56624cbd9bcfd120f058a372a6e91c1e76a846",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_52.txt": "2318ea87bc1488b7b7507ad71c2c6f70f6267ee654e79e7eb38e0f8d528c37ad",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_53.txt": "ff713a7ab1d484017cb64db4528920ce484ebcb89bddebea9c01162ed25d85d2",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_53.txt": "15a88ce8268428798eeac4df4987620deec3300f6db5b20be03e4f8a714200b0",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_54.txt": "4216f874e406fb9165005d22d6cc5813b76542dac2a2945a1924e4af4384d86d",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_54.txt": "6d77594004ae51ecc7aff3c5c8e8792077e5e522dcdef86043bbd6ece65051ab",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_55.txt": "d0e052b5cd6cb07e9b7370142c6808bc660c74489e0e2152ffa00f67eeb447fa",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_55.txt": "68f8e1dd6d7348ffff462da8cd0d9686e795c2242c395e73663f8172bb4ff3ea",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_56.txt": "a9348d52498e82a652a4d7c46c0d6323d229fe4c71a90a5e0bea729c35431cf9",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_56.txt": "9c0abe8a586e0966551568d12ae3d76b1220108d5d123b028fcd6b69205b1995",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_57.txt": "57bee4d1ddcbbc21ee46f9f54055d2487352e6a1e7820263594c0b1eb4764d1a",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_57.txt": "017103a9da0c426fd32dee91e162a7d56c64563fb1e92935c8ad79ac65d5ec2b",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_58.txt": "918852b34623bf8e71faf7e2adfb264cd69ab085527dce01dad860f6a729dc0f",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_58.txt": "2ea005cf3de800e186f52ab4b573191f14a8dde04c9d06500c3d70122eb85e41",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_59.txt": "ad319de2af2b7b11cae5a3f3498922e3bec9ab41e235ef6597817dd6ff52a650",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_59.txt": "b0bc50238b176c1eb8f5793d149f329699152ab8301ec5218e2412d9d8e4f1f8",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputtimewindow_60.txt": "8abc371f8751b0b09abd73286d805dccb3016dd31db0e5d7936b187eba214b0e",
+      "F:\\OneDrive\\project\\static_determine\\Scene\\6000-60-0-0-6\\outputattitude_60.txt": "3f8e0178a29c1c5bfeed31a255318f5d83298796906884b280053938c78ff997",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-parent-pool-factorial-20261126\\p2-scene-seeds.properties": "34bf28e4fa1ca93997832dbf2d5b13b16369b0935bc45ff9d0783743814215bb",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p1-survivor-mean-holdout-20261126\\manifest.json": "081ef3dc17e3e5e18f29913d8890d2e1bd8c36b90d41e12cd6c5ac3bc242b1ca",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-parent-pool-factorial-20261126\\HybCec.java": "f91acd6282043ec00edd42df4c309918ce14c33b2ee0122df15d86d8825a664a",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-parent-pool-factorial-20261126\\contract.json": "2202fb87977511ebab3f065c86fb3cb02b1c7509c5e06a2335b448b0e512a88c",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-parent-pool-factorial-20261126\\data.csv": "6a115d96003bfbd36eee79686c2604d6ab3fd94ef012181fae5e2b0fed8f02c1",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-parent-pool-factorial-20261126\\manifest.json": "7b5fd4df52c1ba151a3cb448f6472e2f05721a826dd012940409c0c756d57415",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\src\\main\\java\\main\\RunSingleParentConfig.java": "de428461d4e567bf80eebbc83b5f6718980ceee52b7a925c71fc4dce70936080",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\src\\main\\java\\main\\SingleAlgorithmOptimizer.java": "baffe01a7afd076746887753aba73b682663e25b8a7b83f1689c66a27d9b70ab",
+      "F:\\OneDrive\\project\\static_determine\\6D_dynamic_version_mfea - 副本\\src\\main\\java\\main\\SingleAlgorithmOptimizer.java": "baffe01a7afd076746887753aba73b682663e25b8a7b83f1689c66a27d9b70ab",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\HybCec.java": "f91acd6282043ec00edd42df4c309918ce14c33b2ee0122df15d86d8825a664a",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\PlanUtils.java": "45743e1289629f868248adbe75820adf6661ebc581853e6e7ee70fd67242e6c4",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\TaskAllocationCoordinator.java": "bcb3733802200d4b25e8a98600c8d0ae60d90bab5f5b9de7e10e7362ca975b48",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\P1TerminalAudit.java": "c77b53fc5a372006dfc4b6836a49025c5a527775210d196bac3c9e0658ceb520"
+    },
+    "capExperiment": {
+      "sourceManifest": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-uniform-vs-standalone-de-20261126\\manifest.json",
+      "capByVariant": {
+        "CAP12": 12,
+        "RATIO_ONLY": 2147483647
+      },
+      "ratio": 0.2,
+      "concurrentProcessesPerSeed": 4,
+      "inputHashes": {
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties": "562aee09fda0afc3c230f76056e49d2d93af875dd7f20955e2f8868fca07fade",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\tuning-ratio-only.properties": "77b0e50783cdd21677d45c37506fb7ccc9c3985b93775605404200e2d7d6b6bf",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\run_batch.py": "45527f35d72bab518be97f53a9976d063f5bcdcfbbbf2c93c612e41d2c12c4f7",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-uniform-vs-standalone-de-20261126\\manifest.json": "6085c98ecedc8064247591bd1316771012bf97d8297b4d0cb06957417b0adfe1",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\commands.json": "cb620f2a586529abff25d98d2a6d44d98510caec0ae342329bd568b7a52cde6a",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\ReassignmentOrchestrator.java": "aeea7db8522065f737699cf0bd1742338eefd17b42f211d110e15b6e4b0911d4",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\PlanUtils.java": "005b5b5edf87e4dc857d761759677b9efc92fe56ffc4cd9e2018e8b258f99235",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\main\\ReassignmentOrchestrator$Context.class": "aa5125011fb80cb93a583258b2ad3f174c941d0c89eebac072ca3c667c3d847d",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\main\\ReassignmentOrchestrator$StandardMoveSelection.class": "7e93429b603ba11b2e9ad925e702ce84eeaf24e368604f80bdbca1b48caf307c",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\main\\ReassignmentOrchestrator.class": "c539e961f083e3d47a6e97a9630422efffd9142fcc76c111476002f0d8ade22b",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$PlanResult.class": "6e35c790f5bd3e8e8474f0d9d95dc41c15b961fbac665db4c819d8db70a314a6",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$ScheduleSnapshotResult.class": "205006df23641767af746dbd2b44df1ae719027b50bd7f466e072825130d14f2",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$SnapshotReplayScratch.class": "b3c2388bacf075706a9ca42864bc1322cd594cb33fcaa70f9366b6238ef0a990",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$TaskIdMarker.class": "3c115e33a884fedd18b993c19c4cfb141081543bf26ea556c29ad8af008b6833",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$WindowPreferenceSummary.class": "0fbe2a2b31f4da45b842442cbd7ce84b888383e66c784be2622704b22ad12af8",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils.class": "7ebdc25d3b86ac494bb2c0f60f656f4fdf65bf405cda24c8815f206035f64d91"
+      }
+    }
+  },
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "runCommand": [
+    "python",
+    "-X",
+    "utf8",
+    "-I",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\run_batch.py",
+    "--run"
+  ],
+  "analysisCommand": [
+    "python",
+    "-X",
+    "utf8",
+    "-I",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\analyze.py"
+  ],
+  "sourceFiles": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+      "sha256": "562aee09fda0afc3c230f76056e49d2d93af875dd7f20955e2f8868fca07fade"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\tuning-ratio-only.properties",
+      "sha256": "77b0e50783cdd21677d45c37506fb7ccc9c3985b93775605404200e2d7d6b6bf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\run_batch.py",
+      "sha256": "45527f35d72bab518be97f53a9976d063f5bcdcfbbbf2c93c612e41d2c12c4f7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-uniform-vs-standalone-de-20261126\\manifest.json",
+      "sha256": "6085c98ecedc8064247591bd1316771012bf97d8297b4d0cb06957417b0adfe1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\commands.json",
+      "sha256": "cb620f2a586529abff25d98d2a6d44d98510caec0ae342329bd568b7a52cde6a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\ReassignmentOrchestrator.java",
+      "sha256": "aeea7db8522065f737699cf0bd1742338eefd17b42f211d110e15b6e4b0911d4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\PlanUtils.java",
+      "sha256": "005b5b5edf87e4dc857d761759677b9efc92fe56ffc4cd9e2018e8b258f99235"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\main\\ReassignmentOrchestrator$Context.class",
+      "sha256": "aa5125011fb80cb93a583258b2ad3f174c941d0c89eebac072ca3c667c3d847d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\main\\ReassignmentOrchestrator$StandardMoveSelection.class",
+      "sha256": "7e93429b603ba11b2e9ad925e702ce84eeaf24e368604f80bdbca1b48caf307c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\main\\ReassignmentOrchestrator.class",
+      "sha256": "c539e961f083e3d47a6e97a9630422efffd9142fcc76c111476002f0d8ade22b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$PlanResult.class",
+      "sha256": "6e35c790f5bd3e8e8474f0d9d95dc41c15b961fbac665db4c819d8db70a314a6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$ScheduleSnapshotResult.class",
+      "sha256": "205006df23641767af746dbd2b44df1ae719027b50bd7f466e072825130d14f2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$SnapshotReplayScratch.class",
+      "sha256": "b3c2388bacf075706a9ca42864bc1322cd594cb33fcaa70f9366b6238ef0a990"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$TaskIdMarker.class",
+      "sha256": "3c115e33a884fedd18b993c19c4cfb141081543bf26ea556c29ad8af008b6833"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils$WindowPreferenceSummary.class",
+      "sha256": "0fbe2a2b31f4da45b842442cbd7ce84b888383e66c784be2622704b22ad12af8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes\\utils\\PlanUtils.class",
+      "sha256": "7ebdc25d3b86ac494bb2c0f60f656f4fdf65bf405cda24c8815f206035f64d91"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\analyze.py",
+      "sha256": "93fbaa9a31244bcf814557412df6c234981835dab92e50b814309ac7051252ee"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\contract.json",
+      "sha256": "370acd15cad9861ff3991d4dfd426eb5945aaac3d28f78a0cfff0fd00e168e46"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\runs.json",
+      "sha256": "e131e626dbf3630a9049e3c9fd1274d403db5d6847e6937a8eeaffd7b75a99f2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\manual-first-command.json",
+      "sha256": "96ce27a856901b7e9e35a99c3527bce31d0448bea6ef7da80188c5ed2705d85e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\manual-first.log",
+      "sha256": "5cca3f0f9a0f457eedb5a4640b07a4bef91a95b44e6a53475bcd4375c0d2e4dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\summary.json",
+      "sha256": "bb9e76ec7ffef6e8710ac5f6b1c9d4bde0c623e1e0f4f03f3ac09c02cdf89c59"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\events.jsonl",
+      "sha256": "01abb9e2da3a32416e3d428a3e1db5ae7f5f547ae23439a138b5099b1039faec"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-reassignment-cap-ablation-20261126\\data.csv",
+      "sha256": "4af7a88068263a7879be34ef8f54f9e65257adfbeb2ed90e95a8524c21002055"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\analyze.py",
+      "sha256": "589dec1fe4859136434e68f56ea28ebe462bf5c38a5cee5d2c79a869cef7b891"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r0__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "4dd3485c30933d92591d8426b37ba09a98f3e66d76a95c03a135d43e204b9c55"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r0__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "5fe3c440d889b15b66211bd42af34a1dfac7156740fa433d2bade7e0553c256e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r0__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "87fb1e9e1c90df8d6c8a041162115200f0f31ca4931a3c9b6f9944fe1a657907"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r0__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "b5408a657d9c808c49bed43a10ceb4181ec391d8d80e14fedac8970a2d64ad38"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r1__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "e47a61b5371985dfd19539e06c5f4b2c5f9ce89791c2f30abecdc80977980aee"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r1__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "eff0cef4770a7e079b96b88a214915a1ce5c77320bfb4e30648c9ffb1d449738"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r1__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "a0f39bdd1e221059c5d50df79ca46b098c29e36d1a17376a958855bfcb702a29"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r1__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "011fc52a56352a3366457a1105780ba82eb0a22cacff9c8ae403fbe9c81c0ec4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r2__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "ce61ecaeeab638933535e96e9ea40c2aaa5d9bf0212b6075d39355d2bc51b70c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r2__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "8d9849ef95222681645bc18f1a3d163ffbde56eb140965eda7ee4261d0e23842"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r2__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "a7a66ab7fed3374f277470038d55badde111f73a87ccd09e33ed4c3ba076590b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r2__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "e7093f58e31c27125d20f530fa752582e677cc203ac4aad00c46a5aa3e28f620"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r3__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "9252200b75fd4f849612d4396cbea13432a5c36c010272128083945d83f4d572"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r3__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "831a1fa9671937246e8cdd0e3876cc85a93380db085f57954d52122e6698fd50"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r3__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "b29a9f00e58fbbee983763139e2dc7283712b0a1ce5972c308d1d9a95061b69d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r3__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "b2d301c68c3063d67c86a6cfddcb355949cbf0844329e3ca6e6bf81ceb58c9d8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r4__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "4cf46846ecad77a05f53cae05f416baa52ae5fb0253fbcefbe3ceddaf7f696d1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r4__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "dff1bf16ad27abb61fbc807f4e24a2a5b70633425c67678e12624d2cebc66835"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r4__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "c466e7d9cbdc2582ea8b276f037d9ba14454ec26c8e5c6ff1c686947084b3d4c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\1000-10-0-0-12__r4__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "6d1b43e9aab044189eb9197f61518ab9903f7639cccf3841c681817d0d4fa4a5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r0__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "3e182d2ba740dbcaa7f80f9434a9c20639e963d7d2fb6e9cc42faf6ea9753203"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r0__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "f4379069475b412176b9ad016ed8fa75b14cb1acdac3c3fd01b7e4b400099f95"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r0__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "08cdb9ccf402f3e6640fd51c4368356cdd054c558e9e4c8fec838f82153344a7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r0__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "093515795a45f6b85993335b15efb84a402acc54dfb0f4b2f9fdc90f26f7fc75"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r1__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "7771e06e2fd9dd11728342205dce6ccbe1bd0506cfe1403cd96a2c91f35ac416"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r1__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "c0ff3a9aa1fd26a199eb93f4f150b386fd521255bdd52eddabb43a65713dbfd8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r1__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "a380cbf61a4bcc6639f4e5204fc375839adad780dfbe40e0db173ad47321994f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r1__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "5060fbb043e1c4f871704763cead52b816eb7a6b276dfee2c439ee58c74286f8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r2__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "ee8a75304e2dce3b29398f083a2c2b6f1a57075b8e6a178187375211a4273d0a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r2__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "5855db4a46da40c183e9f1153c9788fc2eadc13852cfbd83d48b9c7aeb4bcb65"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r2__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "7e1bb0e460b8648f08f609b555948de5319d1fc384abfcf263b19289749a91fc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r2__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "5cde66da49eb83e0c697b1f0e81b1f55f6f712c2ff380e96376e84a0950a2c70"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r3__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "bd7087c0f5f8a1556fb7c95dd2ac14d8f9128ce9547521076192411ed6d69236"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r3__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "e80b62817a838ac5f3834ad86b1bcaa7ff18f1165a1100e00c975f5dbfe438b3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r3__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "dcd5cd26524817689075e1be52216f4ce96a3731b8e4ea2a2aeb9fd746149c75"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r3__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "6fb6a5d0c5077a964f217ad702b557ac707298aeeeec0e9ba68b4f5a05e423b0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r4__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "e238299a9f2beade0c3ce6d1af391ded73c8ba7f4c4791671cbf5476837a4fa5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r4__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "1cf12f260f8f9fd09607d4d311466fe729d25f96fb1b059325e9029c549ba7d6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r4__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "8c6c1141f15c1cddbcceed14ffcd8c6cfe6cc4f8a22322e4f49d817e91708a50"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\2000-20-0-0-12__r4__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "946f8a3b2e01067cf453d342597328def50b4f252686da4f5a06c2b8f42b15d2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r0__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "a18b8b788f091972fde2e27bd30885d89ee72aa7e122137c6aeba9a6e94e2bdc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r0__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "aee6471ecdd2be4898720fad846acd4a27c07c5ad08cc82b0cbe91f75da6a30f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r0__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "4b054e4468a974855986e60bf28e666eecb1a927049338dad064ec392ff92633"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r0__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "86e149edaad64946542abcdac9d3408752565eddc79ce8e6bb091be488e048a5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r1__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "5d51736e9c6294829b18555b04bc2e48fd3c23c699b9cbfa3efd116da34e6176"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r1__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "9756595b5f98a9c57f4b370591d15623994f5392b115703a749e4829f0d1e3fe"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r1__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "abe7aea5d509b62ac956da9628b50e4e40324525438205b083225b6df21ff52e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r1__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "71f5e78e52e54fee0aa5e1f5844fac42908d361aaa4a14fce1de4c6b09dcc0dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r2__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "cace1971d9fe9cf33064ef3a3cf9e0d5d378b6dd901ea4d2033376cb04d3085f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r2__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "dd3b5f364a2bd27ce4af5b1af1548b7682f0e75a2bcf5d13212d5edc9133cbeb"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r2__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "ed4b6fcba45bbf76c344aad49f6fa138e9c82c8aaee77cc46735d09b7d83aa12"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r2__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "d161ccc0beea30c278350c7120b0a4b0d850af612ddb405dc96273c66e661bfd"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r3__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "23d1a8a2c8791bbab2588dd16677da5be7598752e7556364a6c02080dd26a1fd"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r3__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "27352bc1dd63815396a47d7501bb50238eb81f37f7146fe237b33b0e37aca6bd"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r3__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "89cd00e41caad7386225726e4c27e649eb69b9947544cf1b5864b4a5b6cdef97"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r3__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "960dd293be9dc1a7ddec0d25f0eb0f6a6db59cb49301f595af2fead595018cb4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r4__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "2ed530ebd67384e5973d44184e5b8261cd6b546a9dd04cd6ed65bef47fab2c7d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r4__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "877198aae9e0a48ffb3642b833fb49a97156a778bf02296dab2c21cfbcb12940"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r4__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "78ae4ea8a62c9d48ea13200de0d433c2290a794c2a0301876616b42e8ba922dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\4000-40-0-0-6__r4__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "4b4a5f68f34d96e4cdf8fb6a30898baac9e98aadc2f5cd05da2790aa64741377"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r0__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "b21d58c3755a7a5c6e377326183cecdb0a20fa13cd04246fb0d97c516a016bf4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r0__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "d0def78315963703821e6bc28c7e35e6f5aee05a60301f06009213a02dd5104e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r0__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "1593b8475e03ab05fc4142dbbeb88ca192c94b9dcdf224e8f88129258100f4b7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r0__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "dd551ea4613bf27413f1f48bfc6d3ab125a9fd8f577906bfdb02cea66c51eaf8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r1__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "3d14a1ce1419f19b192a774bdbe2ba8e0f6decde31d049198ae441b91934c1ea"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r1__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "df1cef993e2b437c415fa9ce5825aba4afd510d79820601aaf0ff9816175b6af"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r1__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "a606e609e25b4af743cd197d724ac85ed2af3aa6fc89aa8a9d541a6b5c33fc0d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r1__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "d9f8f4840e4053a115bffc783b085ab8e13ea90609fcdeacca471da862f1728e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r2__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "a49f25102ff45536a3dde3209c22c3a85b9b8f40aba7b8ba0b4c4096f7d99b6e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r2__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "4b06580b90dd059565163cb610dc4ebe48d8dca9423e26d61292bf2949fcc540"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r2__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "e145a61f1911da34bfdddc79a4071fdc6dcfffc094afee09908b4d58f2d2b4f2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r2__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "b8d2b96ce13978fd67f6c7513513e07541188173f02a6f20448c3248f2860ac3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r3__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "cc4fc4c8649cf04324d4c29c4a1e3f99926e09a886811f7ace7a8570f276ae6e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r3__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "ad2e1ce8ee9aa37dd5595d1cfc0fffd332d8a946d240648c3202b1da6273a599"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r3__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "2fcf7ccee55894866e86faf94c7de1f273a46cc73528e5e86213d1c3cc7363ef"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r3__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "74aa888b6cdce1237288728be7aa70cab6159bc6f51e1589ecf591dc058b84e4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r4__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "702874a8dca02ae8a1a89db2ae796f6f10d3d8ddb47821bd1f89bd852787a2d2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r4__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "66b399484ef72e5db7770e6f1f9b52f90c43013800a7ddbc72f67f1a60e38838"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r4__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "1b0756d5d92d99d5881cef450a986aa5afe239ef92b5ba707e1b6f63178ce75d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\6000-60-0-0-6__r4__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "874c68bf3065f3388b883c8b81d7a9a3364e1f112c225ddd6c6c8445a14809be"
+    }
+  ]
+}

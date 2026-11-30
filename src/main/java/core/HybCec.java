@@ -42,6 +42,7 @@ import java.security.MessageDigest;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Objects;
@@ -54,6 +55,7 @@ import operator.insertion.InsertionMode;
 import operator.mutation.DEUtils;
 import utils.CandidateArchive;
 import utils.PlanUtils;
+import utils.RankedKeySampling;
 
 /**
  * HybCec - Hybrid Evolutionary Computation Main Controller
@@ -208,8 +210,27 @@ public class HybCec implements StateUpdater {
 
   public enum ParentSelectionRule {
     UNIFORM, ADAPTIVE_CREDIT, INTEGER_PROFIT,
-    UNIFORM_DE_RAND_1, ADAPTIVE_CREDIT_DE_RAND_1
+    UNIFORM_DE_RAND_1, ADAPTIVE_CREDIT_DE_RAND_1,
+    UNIFORM_DE_RAND_1_ACO, UNIFORM_DE_RAND_1_ACO_ABC, UNIFORM_POOL
   }
+
+  private enum UniformPoolAddition {
+    SHADE(AlgorithmConstants.ALGORITHM_INDEX_SHADE),
+    DE_RAND_2(AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_2),
+    DE_RAND_TO_BEST_1(AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_TO_BEST),
+    BIASED_KEY_CROSSOVER(-3),
+    RANK_SAMPLE(-7);
+
+    private final int algorithm;
+
+    UniformPoolAddition(int algorithm) {
+      this.algorithm = algorithm;
+    }
+  }
+
+  private static final List<UniformPoolAddition> RETAINED_UNIFORM_ADDITIONS = List.of(
+    UniformPoolAddition.SHADE, UniformPoolAddition.DE_RAND_2, UniformPoolAddition.DE_RAND_TO_BEST_1,
+    UniformPoolAddition.BIASED_KEY_CROSSOVER, UniformPoolAddition.RANK_SAMPLE);
 
   public record ParentSelectionStep(int parent, int updatedIndividuals, int internalEvaluations,
     int evaluationsUsed, double edaProbabilityBefore, double edaProbabilityAfter,
@@ -473,21 +494,24 @@ public class HybCec implements StateUpdater {
     configManager.initialize(state.getFlagPar(), this.maxG, this.nPopInit);
 
     // Initialize SHADE runtime status parameters (if enabled)
-    if (configManager.isShadeActive()) {
-      state.setGoodFit1All(new ArrayList<>());
-      state.setGoodFit2All(new ArrayList<>());
-      state.setBadFit1All(new ArrayList<>());
-      state.setBadFit2All(new ArrayList<>());
-
-      state.setMemoryPos(1);
-      state.setShadeGG(0);
-    }
+    initializeShadeState();
 
     // ======================================================
     // 7. Initialize data structures
     // ======================================================
 
     initializeDataStructures(D, this.nPopInit);
+  }
+
+  private void initializeShadeState() {
+    if (configManager.isShadeActive()) {
+      state.setGoodFit1All(new ArrayList<>());
+      state.setGoodFit2All(new ArrayList<>());
+      state.setBadFit1All(new ArrayList<>());
+      state.setBadFit2All(new ArrayList<>());
+      state.setMemoryPos(1);
+      state.setShadeGG(0);
+    }
   }
 
   /**
@@ -1077,21 +1101,46 @@ public class HybCec implements StateUpdater {
       throw new IllegalArgumentException("Parent selection requires a fresh fixed population and budget >= population size");
     }
 
-    boolean expandedPool = rule == ParentSelectionRule.UNIFORM_DE_RAND_1
+    boolean retainedPool = rule == ParentSelectionRule.UNIFORM_POOL;
+    int[] additions = retainedPool ? resolveUniformPoolAdditions() : new int[0];
+    boolean abcPool = retainedPool || rule == ParentSelectionRule.UNIFORM_DE_RAND_1_ACO_ABC;
+    boolean acoPool = abcPool || rule == ParentSelectionRule.UNIFORM_DE_RAND_1_ACO;
+    boolean expandedPool = acoPool || rule == ParentSelectionRule.UNIFORM_DE_RAND_1
       || rule == ParentSelectionRule.ADAPTIVE_CREDIT_DE_RAND_1;
     if (expandedPool && nPopInit < 4) {
       throw new IllegalArgumentException("DE/rand/1 requires at least four individuals");
     }
+    if (nPopInit < 6 && Arrays.stream(additions).anyMatch(parent -> parent == AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_2)) {
+      throw new IllegalArgumentException("DE/rand/2 requires at least six individuals");
+    }
 
     try {
-      int[] parents = expandedPool
-        ? new int[] {parent1, parent2, AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_1}
-        : new int[] {parent1, parent2};
+      int[] parents;
+      if (abcPool) {
+        parents = new int[] {parent1, parent2, AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_1,
+          AlgorithmConstants.ALGORITHM_INDEX_ACO, AlgorithmConstants.ALGORITHM_INDEX_ABC};
+        int baseSize = parents.length;
+        parents = Arrays.copyOf(parents, baseSize + additions.length);
+        System.arraycopy(additions, 0, parents, baseSize, additions.length);
+        state.setLimitABC(ListUtils.zeros1DList(nPopInit));
+      } else if (acoPool) {
+        parents = new int[] {parent1, parent2, AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_1,
+          AlgorithmConstants.ALGORITHM_INDEX_ACO};
+      } else if (expandedPool) {
+        parents = new int[] {parent1, parent2, AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_1};
+      } else {
+        parents = new int[] {parent1, parent2};
+      }
       if (expandedPool) {
         int[] activeParents = state.getFlagPar();
-        activeParents[AlgorithmConstants.ALGORITHM_INDEX_DE_RAND_1] = 1;
+        for (int parent : parents) {
+          if (parent >= 0) {
+            activeParents[parent] = 1;
+          }
+        }
         state.setFlagPar(activeParents);
         configManager.initialize(activeParents, maxG, nPopInit);
+        initializeShadeState();
       }
       SplittableRandom seeds = new SplittableRandom(seed);
       Random routingRandom = new Random(seeds.nextLong());
@@ -1134,9 +1183,29 @@ public class HybCec implements StateUpdater {
         Random parentRandom = parentRandoms[arm];
         enableOnlyParent(state.getEnableParents(), arm);
         state.resetIterationEvalCosts();
-        int updated = populationManager.processBudgetedParentUpdate(parent, arm + 1, maxItera - before,
-          (pbest, gbest, algorithm, mask, indices, pop, fit) ->
-            runParentAlgorithm(algorithm, pbest, gbest, mask, indices, pop, fit, parentRandom, true));
+        boolean useAbc = parent == AlgorithmConstants.ALGORITHM_INDEX_ABC;
+        int updated;
+        int candidateCount;
+        if (useAbc) {
+          var result = populationManager.processBudgetedAbcUpdate(arm + 1, maxItera - before, parentRandom);
+          updated = result.evaluations();
+          candidateCount = result.candidates();
+        } else if (parent < 0) {
+          updated = populationManager.processBudgetedParentUpdate(parent, arm + 1, maxItera - before,
+            (pbest, gbest, algorithm, mask, indices, pop, fit) -> {
+              int[] ranked = state.getCachedFitnessRankDesc();
+              List<double[]> offspring = parent == UniformPoolAddition.BIASED_KEY_CROSSOVER.algorithm
+                ? biasedKeyCrossover(pop, indices, ranked, parentRandom)
+                : RankedKeySampling.propose(pop, indices, ranked, parentRandom);
+              return ParentUpdateResult.unevaluated(offspring);
+            });
+          candidateCount = updated;
+        } else {
+          updated = populationManager.processBudgetedParentUpdate(parent, arm + 1, maxItera - before,
+            (pbest, gbest, algorithm, mask, indices, pop, fit) ->
+              runParentAlgorithm(algorithm, pbest, gbest, mask, indices, pop, fit, parentRandom, true));
+          candidateCount = updated;
+        }
         if (updated <= 0 || state.getItera() != before + updated || state.getItera() > maxItera) {
           throw new HybCecExecutionException("Invalid parent update count at evaluation " + before);
         }
@@ -1149,7 +1218,7 @@ public class HybCec implements StateUpdater {
         long profitImprovement = Math.max(0L, (long) bestProfit - (int) Math.floor(bestBefore));
         double fitnessImprovement = Math.max(0.0, state.getGbestFit() - bestBefore);
         switch (rule) {
-          case UNIFORM, UNIFORM_DE_RAND_1 -> { }
+          case UNIFORM, UNIFORM_DE_RAND_1, UNIFORM_DE_RAND_1_ACO, UNIFORM_DE_RAND_1_ACO_ABC, UNIFORM_POOL -> { }
           case ADAPTIVE_CREDIT -> {
             storeAdaptiveCredit(arm == 0 ? fitnessImprovement : 0.0, arm == 1 ? fitnessImprovement : 0.0);
             double edaProbability = state.getCreditRatioParent1();
@@ -1171,7 +1240,8 @@ public class HybCec implements StateUpdater {
           profitSum += profit;
           slackSum += fit - profit;
         }
-        ParentSelectionStep step = new ParentSelectionStep(parent, updated, 0, state.getItera(), probabilitiesBefore[0],
+        ParentSelectionStep step = new ParentSelectionStep(parent, candidateCount, useAbc ? updated : 0,
+          state.getItera(), probabilitiesBefore[0],
           probabilities[0], bestProfit, profitImprovement, fitnessImprovement,
           profitSum / nPopInit, slackSum / nPopInit);
         steps.add(step);
@@ -1195,6 +1265,43 @@ public class HybCec implements StateUpdater {
       throw new HybCecExecutionException("Parent selection experiment " + rule + " failed at evaluation "
         + state.getItera(), e);
     }
+  }
+
+  private static int[] resolveUniformPoolAdditions() {
+    String configured = System.getProperty("hybcec.uniformPoolAdditions");
+    if (configured == null) {
+      return RETAINED_UNIFORM_ADDITIONS.stream().mapToInt(addition -> addition.algorithm).toArray();
+    }
+    if (configured.isBlank()) {
+      return new int[0];
+    }
+    String[] names = configured.split(",", -1);
+    int[] indices = new int[names.length];
+    EnumSet<UniformPoolAddition> seen = EnumSet.noneOf(UniformPoolAddition.class);
+    for (int i = 0; i < names.length; i++) {
+      UniformPoolAddition addition = UniformPoolAddition.valueOf(names[i].trim());
+      if (!RETAINED_UNIFORM_ADDITIONS.contains(addition) || !seen.add(addition)) {
+        throw new IllegalArgumentException("Invalid or duplicate uniform pool addition: " + addition);
+      }
+      indices[i] = addition.algorithm;
+    }
+    return indices;
+  }
+
+  private static List<double[]> biasedKeyCrossover(List<double[]> population, int[] selected, int[] ranked,
+                                                   Random random) {
+    int eliteCount = Math.max(1, population.size() / 4);
+    List<double[]> offspring = new ArrayList<>(selected.length);
+    for (int index : selected) {
+      double[] elite = population.get(ranked[random.nextInt(eliteCount)]);
+      double[] other = population.get(ranked[eliteCount + random.nextInt(population.size() - eliteCount)]);
+      double[] child = new double[population.get(index).length];
+      for (int gene = 0; gene < child.length; gene++) {
+        child[gene] = random.nextDouble() < 0.70 ? elite[gene] : other[gene];
+      }
+      offspring.add(child);
+    }
+    return offspring;
   }
 
   private static int sampleParent(double draw, double[] probabilities) {

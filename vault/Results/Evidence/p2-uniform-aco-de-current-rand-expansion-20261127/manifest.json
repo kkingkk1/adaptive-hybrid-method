@@ -1,0 +1,273 @@
+{
+  "experimentId": "p2-uniform-aco-de-current-rand-expansion-20261127",
+  "gitHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "maxConcurrentJvms": 4,
+  "runCommand": [
+    "python",
+    "-X",
+    "utf8",
+    "-I",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\run_batch.py",
+    "--run"
+  ],
+  "sourceFiles": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-uniform-aco-pso-expansion-20261127\\manifest.json",
+      "sha256": "678832ed884a03ef8d475e70cfc00d80ecb6ecc6660a18b5c815790c148f19ae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\commands.json",
+      "sha256": "0c37df8e160202a2a69664a70fc7db4c0bc6052326c7225eb0e7af1f2d3809ad"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\contract.json",
+      "sha256": "370acd15cad9861ff3991d4dfd426eb5945aaac3d28f78a0cfff0fd00e168e46"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+      "sha256": "562aee09fda0afc3c230f76056e49d2d93af875dd7f20955e2f8868fca07fade"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\run_batch.py",
+      "sha256": "2899117d8a1fa15815055430f324ffa3d95a05f9b4a50cf4e725586ad8152ee9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\HybCec.java",
+      "sha256": "2568eea9248f32bfd0d12efd2b92c7f19292a69bfd194edcdf4e006557f51acb"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\strategy\\DECurrentToRandStrategy.class",
+      "sha256": "097c03ec39e1079a715ef6215abfc611a396c5e322530918c316db2194ec429b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\algorithm\\de\\DECurrentToRand.class",
+      "sha256": "e57b6c10b52218afc822b1918ee45ac6148d17f3730120078e80a45fa8625fc1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec$FitnessEvaluator.class",
+      "sha256": "2db9902aef8ed6b80c88a984d1fbb6b20f94ae0ccbe8a33a3672e3e2352ee349"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec$HybCecPopulationSetter.class",
+      "sha256": "357080fea28c524015432f80f4117f7062566278c360e4e6bcfe2db8da1708e3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec$HybResult.class",
+      "sha256": "cebb079822230687ea44358190eb76bfa5bf0233e30189e35a6e6d722adbcc1c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec$IntegerProfitCredit$Call.class",
+      "sha256": "419f36d1dcaf2f72bca030c6b3fcb4778c75047a6474d167b20e74df7877b332"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec$IntegerProfitCredit.class",
+      "sha256": "6a04e11c76c3dcd1fcd4cd93cf754fde32e69888428d1d65aee4fe3035d7542d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec$ParentSelectionRule.class",
+      "sha256": "d422ed07725e039d17a18e5a773bc7f46223a7420486f9f2cf6eeed31839c26f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec$ParentSelectionStep.class",
+      "sha256": "099456864994366f5f0fcc3ef86e14cc246518056f461a19595e0826d330fcfe"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec$ParentSelectionTrace.class",
+      "sha256": "787e6ba6475905e91da46b4de1c0164a8e2c1ac30adff4c7eae278ec7eb1a879"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\audit-classes\\core\\HybCec.class",
+      "sha256": "605f4191f13c9a30fa2dacd04519163dc23621910e52188303ea9d70820a980b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-uniform-aco-de-current-rand-expansion-20261127\\data.csv",
+      "sha256": "85a6f5247081311261f3a13b567271d465b289c0a1e13a29a3d697706f3d393d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\summary.json",
+      "sha256": "972842f3acdf6913c05dd660013158cfe4aa98845df405b2cfab0b0cfcb36958"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\commands.json",
+      "sha256": "bdf76a285ddf8c5c2dd30aeaea6e726bf778085a85afcdebd51f804eb3b3b1a7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\manual-first-command.json",
+      "sha256": "1a6f2189cc2c50dd8cdcb81de3d2af9f7dbb24a0e4ca9a28fb2aa5300976a0c2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\manual-first.log",
+      "sha256": "9e3eacb7c5f79c92b7010d84ec7b248e3b572b7216c427954be8ba42d27bcd7c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\analyze.py",
+      "sha256": "589dec1fe4859136434e68f56ea28ebe462bf5c38a5cee5d2c79a869cef7b891"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r0__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "2da85cdeb1f9ca9ea6bec3140d9f4560b1404e8da660711d0eb577253b22013a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r0__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "e672b7445948684e814356d62ca67e8862fafe15662f62e1c1c5abf853650624"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r1__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "89979ba85c3d34e35ff18c7684786014e7146686d226ba39c0b310343b5f16bc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r1__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "cddcdfce922dd869def32d662eabec723d199af819ace784469926638fea26ec"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r2__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "c46e50bb709f86051041a20d88ab85483484d89b15ddfb70fd3ed807b184ab04"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r2__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "fdbb0250ff8a37e8a4d508cbdb4b3ceb03871392720462e5663ca8ea7928169c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r3__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "031741676ce03b4e6406ec1f2d07552ffd7a4b3d3a8066e13ffac081e98940cf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r3__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "e2cc1c256c58101b269a905386fac35723211c5997c845f1cfbe2f6fa2f4b8c9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r4__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "4f4f8d02e8f4171d1d0bff5b5af82f72ed7351a4e6ac99d831904057318d246c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\1000-10-0-0-12__r4__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "89f35b1536e0855e4cc265aad7ab35eaac727b04206827bf50c69a9e624438ea"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r0__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "670fe4d5f6ebd25401240ea3348b271eadac457004aad83a9240e3cb58ad4e70"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r0__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "fd961d4e0718b6054e3953cd0c8ca1781b71aa2f282f2076b2ade6bb55b14c72"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r1__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "d4fd091e0087ab4723ac0b0b45fd6afe7ae59f8019b02121dfd00136ea3f3504"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r1__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "e2bb3e2b69dfbcb774b4ac33cef8b47332178c29a9fdb36b8e317ac19aa102dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r2__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "c794f96f31ee4154c1765e80e893649c4f8a69eb503a808a97ef4c5296b083c1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r2__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "49b1647f9a9cee0bc8ec83a59940b7491708957db2cf58a2f2acae8ce145b8a3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r3__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "da4a6980590e05df26e316012d296f7ba7577755bda529b537a807445c383ff1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r3__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "8900f4dca041c19412ab2d8c56c1659a22436417aef31302170dc1ed992f7e96"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r4__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "640cbd626168a67db0465a081fead1858356abb6667aac5fcedd9afcc61a7c1d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\2000-20-0-0-12__r4__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "52820504aeebb7977c0c56d82d0cb18b1ac59cf0a8a2b4e44d4d74fe598a003d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r0__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "9e07d73d314e9510ea7f8d891c1bc5f2f4fe19e33b8b0af32313d0cf7b7c3491"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r0__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "f67968e4eab859a8ea46d1ce7596a8d131858b62a3762f9a49182428de416a98"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r1__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "00fbc0f3e92ec9f75439848a44cb87e07ec62b363e9719b9b4a7fd3d3183a7ac"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r1__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "b93f272c1842297a1221ebd8a1ceab2f0baf22412a8636565761d192561b9809"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r2__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "33f836df05a041d154bbd2d33ec3e0f8ecbc34e89c5bf9a8ed32449bb146cfee"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r2__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "870c33874a3b6d0c01b770a570fd4477c60b5a7c5bc6081a2d93030be8bcd6ae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r3__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "9c1d46235c3ea4f8cf84cc31ab4b54f6fae101fcd8a41dc96f7916082c72c8bb"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r3__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "896498b2010ac5001f1464b9478add55619f5ed31af02d1ea398a588eea8246f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r4__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "bc2b81bdffc1a03e76ac99d0f149f2273897fc5dd314f25761435605b6288a99"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\4000-40-0-0-6__r4__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "6e58f6497cb2717d35ae4fbdcc01c398c5041d4f0608b8af53b4c87f12f2eb18"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r0__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "d24f92c7b4be28f0ef5529177acae4319cca46e943a0cb0708b0a64f933f43d4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r0__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "43705c2f7fa5a0d404d08e5f82c9a9cd268962729f9863fb17a96d5b9e5fe352"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r1__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "4ab1ebbbef27475dd4b15607fc857606347e97bfac6f83bead98a6d0befb3758"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r1__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "032f27750f5cf18e3a37a1c8442e89d814c921dc7d28f4b592b6ca467e1cab0b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r2__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "6b427cc6b184181edc8dfb96e5f641e2d8a0a7a928e12637c5800cdfe2027c4b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r2__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "a907fc49631f5643685e995a747f7211963e48f1f0017b38b5800ed7a20d3e8a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r3__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "51ca68f2844c6e111080008d5c0edbb1b2f390b0635c46deb0b699e785ab74fa"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r3__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "f7d81efe43197f78bf661afaa705f8b2fd983e089f43b48c4f73ab54d06f6f2a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r4__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "1fe0f3bf2ec24c22694b8d68bdf8e7ada4bc51700c319495872231f658e12506"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-de-current-rand-expansion-20261127\\6000-60-0-0-6__r4__UNIFORM_DE_RAND_1_ACO_CURRENT_TO_RAND__try01.log",
+      "sha256": "9ff9f4e3ca1821d58a2091d6343991a308e4f467e1498377ca37c83a446f1e49"
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "experimentId": "p2-reassignment-phase-cpu-20261126",
+  "sourceExperiment": "p2-reassignment-cap-ablation-20261126",
+  "gitHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "concurrentJavaRuns": 8,
+  "runCommand": [
+    "python",
+    "-X",
+    "utf8",
+    "-I",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\run_batch.py",
+    "--run"
+  ],
+  "sourceFiles": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-reassignment-cap-ablation-20261126\\manifest.json",
+      "sha256": "ba2dea54231cb4e2652c82c20a0283f44111f021a073745f534a5d24e9995c50"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\TaskAllocationCoordinator.java",
+      "sha256": "59e26c817612e9f81a9a0da4c4433f1b09ef6aba2b82d55861cb916acb89f3a0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\run_batch.py",
+      "sha256": "6720c590e8edabc980255ae302752dd6c3289381bc865134c0badcd06898afb2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes\\main\\TaskAllocationCoordinator$1.class",
+      "sha256": "fbb1db66ed02e5cc2c6b999fe1a2991b822571f3098f6b7f518145d33a4f8540"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes\\main\\TaskAllocationCoordinator$2.class",
+      "sha256": "7e1ffa321cdaf0c9b583def5cab1397ff95987d43bac47d8ba1dc9b4d77bcf6b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes\\main\\TaskAllocationCoordinator$3.class",
+      "sha256": "6862396f5c1c9f22f59a468b00a93096c53188d719d14854e9f6e544f0ef2e3a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes\\main\\TaskAllocationCoordinator$4.class",
+      "sha256": "050a749215836b986ad8c9b38b9a1e3ad0c45d9e6cc367110d6b1dc376dd3fd5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes\\main\\TaskAllocationCoordinator$5.class",
+      "sha256": "800f195f04168fe5c84f27d3dfab9b2204e7cd0774a3e85902afd0ae20412bb2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes\\main\\TaskAllocationCoordinator$ConvergenceTrace.class",
+      "sha256": "0068d5abf4f0dbf8ae7fcfa7f850f577589647087cf90dbddb3a6a955f32fe97"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes\\main\\TaskAllocationCoordinator$HybCecConfig.class",
+      "sha256": "1205f2d2ad21417c5199650759662a76e3b70b825346eb631301072ca7669159"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes\\main\\TaskAllocationCoordinator.class",
+      "sha256": "24c4ee1753cba8215aadbb298f5cf336052e09b321c8cea095b1a986c4c6fac6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-reassignment-cap-ablation-20261126\\phase-cpu.csv",
+      "sha256": "5ee8176d504086feeef11b62b061de894330d548d50e36799a1a36eaf0c7726c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\summary.json",
+      "sha256": "1a5d1976fe3b5940ef8fb1c82d1a8fb9496174ed50326df6c49e2735b65541e4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\commands.json",
+      "sha256": "805a51f36a9b63efe562433c4614683d579c357c44a68f8f09595710647eb5c3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\manual-first-command.json",
+      "sha256": "5aef90999225594e1d812482d8e61a241505a1b4124ad5f524d4542f485ca953"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\manual-first.log",
+      "sha256": "9c26034fc39c51d36eaa2177c4db6ed4969e061245bc1f1017069ca65a4fb8c9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r0__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "82c530d2ba9ba5d99772d7200451e47b93d16418c76999c9311d42ea9bba32e9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r0__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "34c155be4423d54742dc748c0b6d3980a1a6b68f83b961bd7051ef88a53a8a2b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r0__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "916a98e8ef54cb49f17f65b7b96af597b724fba1c3b13020c23e6cc37f4688b8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r0__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "7f7edb8f348f9dc5d84caf84d16ca0ab91a15fca1ffe1b29ac62e96f4eff4a3c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r1__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "0d9d4b168472da3afafbb1a15718bc619d075612f4986d3fa8dbe4540e051b18"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r1__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "7829c9fe06320650c5741ac42a1077a269768a4a0853fa436b7d2169795afd1c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r1__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "e346e5d29098bd75742c043c3538aafb0217f41e5231f05ed4b4aefdc3bcd876"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r1__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "f7fc8aa5d547109b2f6467e77388ae63563d2ba665d082a0ae19efd87c009b66"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r2__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "552f33de0ba3cfdec8a08ace6e74ce06e20c09b89f04c37ae625ba2a9965c7bf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r2__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "b1bc97a090b8dee72e68c4a75ab773f9ebade5d78ba553743034d660ffcb6ff7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r2__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "f5254620ebfb85bc521ed583a3944bb12c1d1592409ac9f40e845ac90684646c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r2__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "c92a24c4be5111cd3716e80948e8a3e4fedbde83c205eef6439ac63937884a56"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r3__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "ba076927dfb98b9de644cce42457617395ed50a8e2b474f96a0197cf96a430e3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r3__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "c78a6b6d2c0011e0a7c16a770d853ef906406e4f12ef7d9c263ca6df32c1eb8e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r3__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "4c6210eda760d679f7d34f8d14ad2b7a06ae4b92a9da36c45859030c90dda968"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r3__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "be195fc15b34be45970622c22e7afca778964efeb7ed8abb9504926aee30aa83"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r4__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "2ccaa18c9ca118d3a85ca90bbe45246efa3f61cdfdf343681f7176d0606c68d3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r4__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "e9805843e7080cbc8567304a690dbd7204f875e5d89f5767180546c1ebad89bf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r4__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "0ad89713cc10ac6b8a84d6dd3593cc923bd3503465fbdf4a8c70340b4e302c5d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\1000-10-0-0-12__r4__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "5154663593f934c0ad5b94b88e2e046ceb602fb0b43d55b1b6bb8d8acd769c79"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r0__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "56d735e64ddcc958d89d11b8ea4e333a517c29b58b47b484cb45eac28475b5e3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r0__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "0d43605ac1fb2b4c36d79c727db5f8b72122e489b2a9406886dd6065a5cdfb5a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r0__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "68f951b83b25720832f095a8ae7045d97e90bc6e5a0afc89b70e46fd807284c5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r0__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "a4769a98d9df41aa91dff228c2ea3ec0b6d226476083bb8f48cbb62dcb19c2c8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r1__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "b0e87aa18febdd70b6a7caaa166a12d302c96c25242f79978e58213f4eea5258"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r1__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "5ee08cec2c675d84d1fbe3c582d2f81e369c1a8783e591fa10fc7942ea797b4e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r1__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "883777587bfcb866860198013dcc18627c1ad83bea7d5bafc1a47016d78a0c7d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r1__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "41d2d4e71bb8e3a68c7fe91c4b8fb8982e071e495d7b2ab58355ab1ef13b214a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r2__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "d0101cbfdcec59c0569f57cd7fede6e27b53048ee26933d5fbb24d7ff568ff09"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r2__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "23866c506c4215fb9857c2aef4fcc444e1b2022faa99c3e549cbd77500551aa1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r2__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "f2d2c3ca115bd59da88f1e356020cebbc63a7419bb5d991a44929c42781dcfd9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r2__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "788d89de01a34e7ccae7f646f113f5b9e46ba4d3874c15d86aba2ecac4918354"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r3__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "50735893a448f130de355bafa1e0aadaf77391ff28c357cc21d4f18aa17ae617"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r3__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "6f362240adbd5bc97d76c42d4a66a7cf3cc914f15d435804b08865c3741a47dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r3__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "8adb50beaa8f191f990855bef7d1e49b6a2ac9e4ab8a25478a0703725f5270b4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r3__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "fb6b6eaf3b7244fa2310de3fc04df04b32f51fa1332b12e76bb772dfd1375d78"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r4__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "ec7154320eb6ca356ec3650ad6c052c818fc57d39b88c09ccf15293cbedcf07f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r4__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "557f5c95211dde78512452925ae34e0b360e71a1071616ca6df2863433f75a20"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r4__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "bed771dc1e2288ac320d58b8688e2603afb0e8fe636945a35bb81d670652e096"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\2000-20-0-0-12__r4__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "0caa97fcae20d1341d178806fdac3b4bef9ba31dddf56540318294c69ff9b204"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r0__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "fdf833c437ca5aca3051bb3236d8a283073629a5e00bda45b6741fc3e8439e04"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r0__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "5adee5b10952033b21e6889862c9eb7b9581cfbe63f89b4e4f52b1f0a234ed52"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r0__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "cd98cb0acbae0eb0204a3a0eb43e41de2ea6eb7e2e2ee57fc6790bf7cdae084b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r0__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "8edf7f9789e4a9c7f52f8f83fc91e0504332d8c3498f1bf2b409dbe06dae23d1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r1__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "b68b12a97e6222dc9361b53a34203460959c007040f3b81bbef8929c1828a44c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r1__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "e11e297615f0cc02c59064b27cc0b93a981519204e64d1ef30c39df2956e9ebc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r1__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "e8deeba0c3468855e2f3a3631d6718d65dc6a0998ccb03e6fda501cabca96920"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r1__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "a3c071529fc121bdbf4c3d2ac03004280ffc745b8161bf7ef896f03c1020d0b0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r2__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "7dedd2c0c928a7325630cf6c7d69bd380c6aa420db1d9a8fa83f88e55221b75e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r2__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "ed826ae2297613b0a175d44eee2dc7a60da6981f4832909dce412dea8607f3e6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r2__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "0462a92f6efe35d06efb12a4650761e5dbe928676a3b23317e7e58555c47ff76"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r2__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "bbcc7f7728092a9a6ba9fb9187a8af65f957337c6574c71943e4ee05e3777d0f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r3__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "d99436e8f1a0d316bcc24a944dce7b2f3e6d67a4ec5cf3a2974e3f826c192af3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r3__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "c913bc295729d18f607b64e826d92e9e0d541816d532843b30087f59f01f6d21"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r3__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "36399e23979b6e45c28f7a5cb30242e76e067d37318b4207a89471dcb6d60c72"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r3__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "eed58729e28d3cb6152a1eee508f746867d9e6505566430af243175b0ed245c0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r4__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "c60f5fb6af1bd5b5cb760ff4828af6f5290e871dcade039329813adbdba26ac6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r4__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "9970406ecd00d377455c65b92eaea3a578b37654ed8d68ed57cdd0ad07ba0367"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r4__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "2252dc44e319753f31ccdf5e543289ccfada432202097c32202c6a1cacca81e6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\4000-40-0-0-6__r4__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "bc390d753d696177e840aa2c18f08905f62cbf787e1c4e4c1df4ff9e0813fbb1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r0__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "c02ab69bda82b0ec4d6fc2817d20afcea6d01da17197752242ec5030b726f5e7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r0__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "98c037c8549a69ea22c032dec92a66ddc08b4d5572a6c8d8c88b133c465f78c8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r0__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "2ca46d1a8e080c739b6cf5e86c345c293c1ba9346a4fa4228dc817f5cb012eae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r0__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "c7b455a30be7f7eded243667e25a5636098bd8ff6f883af98d8142e496c7edc7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r1__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "bf7caf628b2504951e23179e38004ba295cd1e21f0d6d5b051634a81f1093e7a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r1__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "a2aa0292d082a6880eb251a2ef3dc74977f7569cd28f30a179145e15ea194326"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r1__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "8a475c66e35f72466883cdb3a2d4a0853857b9a078eb62159cd2b0b3c92916c9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r1__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "0b9d751e88c62cb9b1af5fc72ee9c614610a07df53decce13fb196cf9a5738f4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r2__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "3cb85a2278d85cc7e0dd0d1c8fd21431de1a572b5935cb7bd5d2f3ed4fda57ae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r2__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "37257f5ba44a1a7c7f4de9e8c3395314e9939f584a6b006ade396500db456c12"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r2__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "94bf60ad1adf0e166ab9d83576c51fd9b2a96068151c4cae2fc753b1dccad5ff"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r2__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "2ff8375bd8b3e6f7c02c66bb2865c3ee631331a6024b629a0a761c5e430a0f9d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r3__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "ad80e6a39465403b7472f4e385c2671ad858a2efd129bbdba76ce624ecb1c83b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r3__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "58f6539a9e4afb3d5e2da258515cfd44fa9c0ce9734f5470727b58ca4f39c93c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r3__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "a8fa0de3faf5b80a92534a2c6944b8fea5ca317d14f37386bdcf7dd3927262d0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r3__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "9a713d705432a5d85dd895c99ec8396eacaa4edf872754c12e81ece0240971f6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r4__UNIFORM_DE_RAND_1__CAP12__try01.log",
+      "sha256": "cdc8651e20a71bab623d7451ea14ea6eec89d9fd7cdc6a3916439e07e3d9c7da"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r4__UNIFORM_DE_RAND_1__RATIO_ONLY__try01.log",
+      "sha256": "31b66753771b4c59fd8a870b9ce5c910a3df5b98518ce8fbe88e116b1eacca85"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r4__STANDALONE_DE__CAP12__try01.log",
+      "sha256": "4e41b65c6d50c10eca34e07468e91e9210806787e5b1a82e3455840cbe3d29b3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\6000-60-0-0-6__r4__STANDALONE_DE__RATIO_ONLY__try01.log",
+      "sha256": "22efbfb777d289650a8ac4c6a297e9446e1c82511326f187146f065addae3880"
+    }
+  ]
+}

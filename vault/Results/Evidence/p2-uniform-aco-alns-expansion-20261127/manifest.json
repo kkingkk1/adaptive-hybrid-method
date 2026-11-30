@@ -1,0 +1,373 @@
+{
+  "experimentId": "p2-uniform-aco-alns-expansion-20261127",
+  "gitHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "maxConcurrentJvms": 4,
+  "runCommand": [
+    "python",
+    "-X",
+    "utf8",
+    "-I",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\run_batch.py",
+    "--run"
+  ],
+  "sourceFiles": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-uniform-aco-pso-expansion-20261127\\manifest.json",
+      "sha256": "678832ed884a03ef8d475e70cfc00d80ecb6ecc6660a18b5c815790c148f19ae"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\commands.json",
+      "sha256": "0c37df8e160202a2a69664a70fc7db4c0bc6052326c7225eb0e7af1f2d3809ad"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-cap-ablation-20261126\\contract.json",
+      "sha256": "370acd15cad9861ff3991d4dfd426eb5945aaac3d28f78a0cfff0fd00e168e46"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+      "sha256": "562aee09fda0afc3c230f76056e49d2d93af875dd7f20955e2f8868fca07fade"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\run_batch.py",
+      "sha256": "d2ec67aeeeb4703a726c7538c1297c7b8105bf1195d8755f01e30fef00c73f5d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\HybCec.java",
+      "sha256": "b71d200d8766f2adeb402ac070fe954c19a20d34fab8ca24ef6fb5ce63582aca"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\ALNS.java",
+      "sha256": "2d7c37e89b510f05e55b50530aedca1a0d421ab146c86f8f6518fa2ad3bfd9a8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\PopulationManager.java",
+      "sha256": "42661a8c73db8df729e7b7fdc82d9f3e069d5cac158bccf4e4014729bb032fc4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\TaskAllocationCoordinator.java",
+      "sha256": "a380532a38ba62a2b31a9f05dbf1d4ce867b740660e2666eb232df038d4c547e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$ALNSConfig.class",
+      "sha256": "dd0c75474ad2821f8b1b7cd9158810a75df44f1719638535089266331afaf54c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$ALNSResult.class",
+      "sha256": "acd23597fc912356fafef6e6867507e7b26ee46e82430308ae3184a9a8d50cfe"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$DestroyKind.class",
+      "sha256": "7e5b79dbabd36229eb52e299cfa9154e8270854e8e2767b4dac9d07f50990598"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$EvalCounter.class",
+      "sha256": "9b5817c1779c579bb0d22107e6c241812bd1a587f9ee18d94dbfe9aa9e559517"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$OperatorState.class",
+      "sha256": "5fbf2c3f33acb1372cf739eab8e9b786cfd02c06564ca62bc36c44122ab19c58"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$RefineResult.class",
+      "sha256": "09c4ceffc2a10a3ab9d687697e7484e2416a0fd06eb67520fd5138142b6bade0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$RegretChoice.class",
+      "sha256": "a105ff5cb23ef9456797cdabf64d272e471b367858ad29cdc9b5b00b23771aba"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$RepairKind.class",
+      "sha256": "89fbb18825555647a22f796e1f5e0a187574962aa80fec687972e7a352f6e9fd"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$SequenceScratch.class",
+      "sha256": "96540a9de49b19a21e578335a3251b501caddfd5ee136d1b157642672ad9927b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS$TaskIndexLookup.class",
+      "sha256": "161cbbed8462afe7a85b3738b9b958935475615902b5c570be6bb929ce3d539f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\algorithm\\alns\\ALNS.class",
+      "sha256": "62c724812e6550348c4b1a7766b178f64d377260cbe6bdc0ca0f86f7c84ab6d3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec$FitnessEvaluator.class",
+      "sha256": "2db9902aef8ed6b80c88a984d1fbb6b20f94ae0ccbe8a33a3672e3e2352ee349"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec$HybCecPopulationSetter.class",
+      "sha256": "decdd8622746fdd13b8471491feb61cfe02c6695a7d9cca309a4fffd70b06ade"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec$HybResult.class",
+      "sha256": "d93355b22df7a06d447dd8f3e6f4f2434c6975cbfb7956b87017b88b51ed9833"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec$IntegerProfitCredit$Call.class",
+      "sha256": "026f7a2e65dc4d278159d22eacbf7c167ec95ea637162fd2edb094f10d59891a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec$IntegerProfitCredit.class",
+      "sha256": "65281420eeb44279973c525d5099a81ec631d46c5627fe4d960785d05d28715b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec$ParentSelectionRule.class",
+      "sha256": "52cbc8db340da7507666a130d9a95b087be7e574dcc539485a5ff0a9f1d03908"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec$ParentSelectionStep.class",
+      "sha256": "3098a1d51807fc95c2125d70d5721f4f1ee58ef9c490657dd5a5975b8ce6b743"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec$ParentSelectionTrace.class",
+      "sha256": "bbd84f554de31f51a832889f3a3f1c35765e0be007928d609f67faed98b3f80d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\HybCec.class",
+      "sha256": "933c7542600a678b773c8bba36c52eb9c70fbe0c60432d554083de53688c3430"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\manager\\PopulationManager$IndividualWrapper.class",
+      "sha256": "d569e93e18b8b5c37c423858a098d7c1f115cbc4a8265dac00a4f85eac6dc9a2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\manager\\PopulationManager$NewPopulationGetter.class",
+      "sha256": "0ed8d79c06ef04509fd31b8101436915dd986aadddf44b722113d5d30d835ede"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\manager\\PopulationManager$PbestRebuildResult.class",
+      "sha256": "17bd1522764532f00ea3e048ea865a0aa159c7fd724f67d077ab80fd9dc92420"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\manager\\PopulationManager$PopulationSetter.class",
+      "sha256": "6c997d00b2e745d8b288de051c83f08e5320566d263d079e50fc9d37e839d2fe"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\core\\manager\\PopulationManager.class",
+      "sha256": "2c1e8c93c51fdee8318ed1542344236ef18b6396272b9dd37b1a5b04bd56247c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\main\\TaskAllocationCoordinator$1.class",
+      "sha256": "fbb1db66ed02e5cc2c6b999fe1a2991b822571f3098f6b7f518145d33a4f8540"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\main\\TaskAllocationCoordinator$2.class",
+      "sha256": "7e1ffa321cdaf0c9b583def5cab1397ff95987d43bac47d8ba1dc9b4d77bcf6b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\main\\TaskAllocationCoordinator$3.class",
+      "sha256": "6862396f5c1c9f22f59a468b00a93096c53188d719d14854e9f6e544f0ef2e3a"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\main\\TaskAllocationCoordinator$4.class",
+      "sha256": "050a749215836b986ad8c9b38b9a1e3ad0c45d9e6cc367110d6b1dc376dd3fd5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\main\\TaskAllocationCoordinator$5.class",
+      "sha256": "800f195f04168fe5c84f27d3dfab9b2204e7cd0774a3e85902afd0ae20412bb2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\main\\TaskAllocationCoordinator$ConvergenceTrace.class",
+      "sha256": "0068d5abf4f0dbf8ae7fcfa7f850f577589647087cf90dbddb3a6a955f32fe97"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\main\\TaskAllocationCoordinator$HybCecConfig.class",
+      "sha256": "1205f2d2ad21417c5199650759662a76e3b70b825346eb631301072ca7669159"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\audit-classes\\main\\TaskAllocationCoordinator.class",
+      "sha256": "d2ac391557b05ead447ad1bb03248b05f8e756867117f7e32cb2732246ae0df1"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-uniform-aco-alns-expansion-20261127\\data.csv",
+      "sha256": "7d5dcaf7e628df808360b2c2b2252756ac260aa95916bcb93a1efe8d20e6ac68"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\summary.json",
+      "sha256": "46e52927e8f51551eec9afa8b70bab4945bca08048ad7406e2c1ff6b5fb4d275"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\commands.json",
+      "sha256": "8bec58808361e3a58d4adf3a027184df6da0e1668ab4978cfe3dbe530ca793c9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\manual-first-command.json",
+      "sha256": "00ff419f13adbb8c8823b39c3c433f251351f95b5b9703b1f10e63b35c2d1482"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\manual-first.log",
+      "sha256": "6bec2c64d8edd302c33d4db4621bc00f91e3c3970d972b68aee93bcb141a6ff4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\analyze.py",
+      "sha256": "589dec1fe4859136434e68f56ea28ebe462bf5c38a5cee5d2c79a869cef7b891"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r0__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "af2cdc05f155fadf5c7085ee9b4a3c155448024af00dfd2ab88e905d39e6c269"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r0__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "a8b492a538df9c28f4e421c2a35fcb26323394436468825bd184928bea80136b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r1__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "c3a55d1c040c678dff522ee6f4c47d2cde987bb6a469add6fbbd37da5c3261fb"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r1__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "96fce34d7d472dd1474457767b8b7777ec7d52c99e31b0d7e8e6b4ce17ee1336"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r2__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "8d6e0a7b6a3ceead90156b5289b0ff42c6d8a0fb9875f731ab3bee3d195a9873"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r2__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "8df33932968ae16cb85018c2ec094950f779e93d3f07dde36720774712383109"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r3__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "9c011b0145c42cce92b9e3ac9634bc8bee3808fb8160d085856e7836d194faf2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r3__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "db3f87a68fa5ff35e6f302c665010f62256b165ef904b1fa062ef690ae0c0c53"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r4__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "2788b389639eaacf0c710c24c332c0b0edc9a198e4c88cb9df0678a17f4f4f96"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\1000-10-0-0-12__r4__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "52a4c95318144bb6e846ef1ec7413e7803e997017845d93f06cbf4b841f6df7c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r0__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "07b93ba3c55040244e5dbd41f5aa6c7a2c7892cc9b5f92d1e7da73a716b607e0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r0__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "87f57a82bc391c099411196332d697b4c4c0e463af32e4360cd7c9d48d43f956"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r1__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "f94a8190859fcf978df5f6ab5cedda1ebafb60a1c8033352fa59e403939cd32e"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r1__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "5cd37dc5462e185583236d1b2b4b08a7798311c7ec6f673bfe187d880422d1a6"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r2__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "0458c342bab683378530197b666a51f7b38e1a6208a725ae114e0ed40740d582"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r2__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "a38bbd7c4ca38f6fc34533519200a801abc2ba10036eb6c6a59e22ad5562b4e5"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r3__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "3c379d83df3f99256b7ffc991cb3dcb80a70102e06d580e2f3dfa461ad77b441"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r3__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "5e66280d58f31143d8dccc4df3671e112a102390e97664bf88a8a8b237dfb7dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r4__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "b8c250cf2a93d5cc45e0abf741171eaed90e2bd57b6c5727af99f6c441873cfc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\2000-20-0-0-12__r4__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "5e2814ff0c12d89c1539e861b6bfba112d0bbb837c0b104d2e208ddb9f94c90b"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r0__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "d5590f5448e8f4af67ca2f7805096264399f16595581d25a94c8873b51829182"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r0__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "ed506c024c032218d02b7115b92d844f704894a2e24f472bbfb360061a19b0f4"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r1__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "0c4f18165d97b7474194426a73e73627e98455996a1b9d8013cdc18add4d3e5f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r1__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "02095ac20a2f9f90ac274b08cb924ccf54c9f48b49e3985fd9df9d0c626540c0"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r2__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "45c366cac1117bc25dd8acf0d185a0711c3b20ac657eb163156804e32945d8fa"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r2__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "a29e19ddf3ad8379eb45a4dda3bb4eadcb759a798424db8f69af3b7ff15665f2"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r3__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "2171cb003e7ad64b1030007ad3d50e52baa3b2a52fed80673c8f993680e125ef"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r3__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "d093e2bd18c7c430a1ebb43eaa1104a7bad624a99ab9f9a2352b36501f2d6b54"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r4__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "aea562f89c157b6247faffd4a47cd6c2bcd8be3aca1cbb7f0e5ec03835ed71f8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\4000-40-0-0-6__r4__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "14f22b8f933e39e34d38983b1e6329445448b1bbf0f5a73d191bade0e3756b56"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r0__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "44fc2227ca577eaa2a111fc3350b98c131f6a7c1d347a440c0a5118b822e7ede"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r0__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "c2124e1ca00f6ff7a4cfc45c2e859ac77bf8e6af3ab2f8e1fded8d5d288ba4ac"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r1__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "d29f2337e998f0e39a41cf1fd30238ec425905a55870be1eabeb3f9df968db6f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r1__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "8e2f9ee37fb5a12eee48f85f47f2e787a8b060ed6cc080c80ca6f18982be19bf"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r2__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "1f92630cabc27a7975c7f7f04de0670d04ad5736c234a27d865d27c81084be63"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r2__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "eb47b5805a42d64c2db4331c087af81812310ebdfa54eabd9fc4297e13d540dc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r3__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "1f26ca85b6637c472b695556ac604a0ca325b9dff892cb6a65091771bc1cd02d"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r3__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "ba2aa2f803e962caad782dd90fe99440611e414f0ce0377ec2b444590987d8e7"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r4__UNIFORM_DE_RAND_1_ACO__try01.log",
+      "sha256": "2e549ae02c6ab2dda2ddb4f19fa3ff8605cb15a4ee6ee2ed71e78b4e2e2c8765"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-alns-expansion-20261127\\6000-60-0-0-6__r4__UNIFORM_DE_RAND_1_ACO_ALNS__try01.log",
+      "sha256": "61c32f81f30e3a8929627696f81270523ad700295e92607140162f88f8e26b81"
+    }
+  ]
+}

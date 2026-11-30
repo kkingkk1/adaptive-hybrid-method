@@ -88,8 +88,9 @@ public static void main(String[] args)
 - `--baseline-file <path>`：覆盖默认基线路径
 - `-Dhybcec.insertionMode=<InsertionMode>`：覆盖本次评估链路使用的插入策略；默认 `GREEDY`
 - `-Dhybcec.parentSelection=<rule>` 显式启用父算法选择实验。规则为 `UNIFORM`、`ADAPTIVE_CREDIT`、`INTEGER_PROFIT`。使用 `GREEDY` 和配置 `2,0,0,0,4,0`，沿用原 G4 值，由实验规则接管路由。设置 `-Dautohyb.generationLog=true` 可打印每轮 `[ParentSelectionStep]`。ID3 单星筛选由 [配对脚本](../../../../scripts/run_id3_parent_selection.py)直接调用单星执行器。
-- 同一实验开关可选 `UNIFORM_DE_RAND_1` 或 `ADAPTIVE_CREDIT_DE_RAND_1`，使用 EDA/GA/DE-rand/1 池及相同的 6D 输入。逐轮三臂概率见 `[ParentPoolStep]`。 [ID3 扩池脚本](../../../../scripts/run_id3_de_rand1.py)
-- 默认配置：`{2,0,0,0,4,2}`，即当前 Auto-Hybrid 的 EDA + GA、FULL/FULL、PROCESS_NO_IMPROVEMENT_SWITCH、PAIRWISE_GREEDY
+- 同一开关的三臂规则为 `UNIFORM_DE_RAND_1` 和 `ADAPTIVE_CREDIT_DE_RAND_1`。四臂 `UNIFORM_DE_RAND_1_ACO` 在 EDA、GA、DE/rand/1 上加入 ACO。五臂 `UNIFORM_DE_RAND_1_ACO_ABC` 再加入 ABC。逐轮概率见 `[ParentPoolStep]`。 [ID3 扩池脚本](../../../../scripts/run_id3_de_rand1.py)
+- `UNIFORM_POOL` 在基础五臂上加载 `HybCec.RETAINED_UNIFORM_ADDITIONS`。复现实验可用 `-Dhybcec.uniformPoolAdditions=<附加臂>` 按原顺序列出附加臂枚举名，以逗号分隔。空值对应基础五臂。启用 DE/rand/2 要求种群至少 6 个个体。 [保留池定义](../core/HybCec.java)
+- 默认配置为 `{2,0,0,0,4,2}`（EDA + GA、FULL/FULL、PROCESS_NO_IMPROVEMENT_SWITCH、PAIRWISE_GREEDY）。无参直跑执行一次。
 - `MANUAL_PER_RUN_START`：直接运行 `RunSingleHybridConfig` 时的源码手动 seed 行选择，范围 `0..19`；显式 `-Devaluation.perRunStart=N` 优先
 - `MANUAL_SEED_TABLE_SOURCE`：直接运行 `RunSingleHybridConfig` 时的源码手动 seed 表选择，填 `native290002`、`native270342` 或 `native200042`；显式 `-Devaluation.seedTable.source=...` 优先
 - `MANUAL_RUN_SEED_LOG`：直接运行 `RunSingleHybridConfig` 时是否默认打印 fixed seed 元数据；显式 `-Devaluation.runSeedLog=true|false` 优先
@@ -112,7 +113,6 @@ public static void main(String[] args)
 - `coord.reassignmentPruningEnabled` 默认 `false`，试排所有受影响卫星。设为 `true` 时，适用的多星移动在目标星未提分时跳过其余受影响卫星。各场景读取同一设置。
 - `RunSingleHybridConfig` 直接使用 `RunMetrics.scheduledProfit`。该字段为每次最终排程的已排任务优先级之和。单次输出 `Optimized profit`，多次输出 `Mean optimized profit` 和 `Best optimized profit`。平均值可有小数。终端继续输出 `[RunSeed]`、`Hybrid config`、`Optimized profit ratio` 和 `Elapsed`。
 - `RunMetrics.runSeed` 保存每次调度实际使用的 seed。`--record-baseline` 按运行索引顺序将这些值写入 `runSeeds`。基线收益口径、运行上下文和 `runSeeds` 一致时才打印差值。缺少 `runSeeds` 的旧文件会跳过差值比较。该选项始终把当前结果写入指定基线文件。
-- 当前基线：`{2,9,0,0,0,2}`；无参 `nRun=1` 默认读取当前场景固定表的 `perRun=0` seed
 
 ### RunSingleParentConfig
 
