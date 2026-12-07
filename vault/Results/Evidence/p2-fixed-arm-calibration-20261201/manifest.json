@@ -1,0 +1,702 @@
+{
+  "experimentId": "p2-fixed-arm-calibration-20261201",
+  "gitHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "data": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-fixed-arm-calibration-20261201\\data.csv",
+    "sha256": "a76fcf5322b9457e6c7b2f6ce669b13419c72df770b20e09da90e29295aef02a"
+  },
+  "sourceData": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\results.csv",
+    "sha256": "a76fcf5322b9457e6c7b2f6ce669b13419c72df770b20e09da90e29295aef02a"
+  },
+  "archiveScript": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\verify_archive.py",
+    "sha256": "9b176d4374f392433cdbf48ca5a420ca396376b69246752a47c4be062b19b5bf"
+  },
+  "archiveCommand": [
+    "C:\\Users\\a_wei\\AppData\\Local\\Programs\\Python\\Python313\\python.EXE",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\verify_archive.py"
+  ],
+  "runner": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\run.py",
+    "sha256": "e9ebeb9eb3ae55c58965903a9f9dae3e8d8a13514bb49ad1a6a4473f45b97034"
+  },
+  "commands": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\commands.json",
+    "sha256": "28e3386d2aed31d42d8d2d4732777978b158a9dd5c38f4414fbe3749e452141b"
+  },
+  "preflight": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\preflight.json",
+    "sha256": "209bd40df6290aa4cdda34b697f1018954eaae3b14382b5f90b56e44035e3ec0"
+  },
+  "buildLog": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verifiedFrozenInputs": 427,
+  "seedTable": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+    "sha256": "3cbbdd92cdeb2646ca7fa52a6d51e0ba472fcd74576e4f1416b23d7cf559d1d6"
+  },
+  "fixedArmOverlaySource": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\HybCec.java",
+    "sha256": "349a4c9d081858f0e74280a3360a40355cdda73c1dc63e35a738a3151349cea7"
+  },
+  "productionCoordinatorSourceObserved": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\src\\main\\java\\main\\TaskAllocationCoordinator.java",
+    "sha256": "a02d31840eae27817a5acf01a753e590879b2cd2f95ea20078f4abd0e9d82ec3"
+  },
+  "testedProductionCoordinatorClass": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator.class",
+    "sha256": "85ffde36e10321c66074e05d7d0850f1e53939117c89bf2f9e35f0e22aed012c"
+  },
+  "upstreamProductionCommandReference": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\commands.json",
+    "sha256": "402cf5ccd7b32729b3e4c01befb585f0deb383fd7882d5d2959d150a5a0336f4"
+  },
+  "population": 196,
+  "initialParentBudgetPerActiveSatellite": 19600,
+  "calibrationParentBudgetPerSatellite": 9800,
+  "comparisonContract": {
+    "modes": [
+      "u10-off",
+      "u10-on",
+      "eda-on",
+      "biased-on"
+    ],
+    "scenes": [
+      "1000-10-0-0-12",
+      "4000-40-0-0-6"
+    ],
+    "perRunSlots": [
+      16,
+      19
+    ],
+    "matching": "shared initial assignments, populations and exact initial/calibration parent FEs within each scene/seed",
+    "estimator": "equal mean of scene means of 100 times paired legal terminal integer profit difference divided by scene total priority",
+    "boundary": "descriptive four-cell comparison; local reassignment score counts and intermediate legal phase profits are unavailable"
+  },
+  "cases": [
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 16,
+      "mode": "u10-off",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1138252824073999"
+      },
+      "manualPreflight": true,
+      "initialSolves": 10,
+      "calibrationSolves": 10,
+      "parentStepCount": 1480,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-off.log",
+        "sha256": "7db86813bee8df11276dc94242454b7a5590ada2cd99dc81778543377583c78a"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-off.json",
+        "sha256": "caa3f1c541748439b630ac5cd38148e74987dd51d676d3b12216ef9af236c75d"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-off.process.json",
+        "sha256": "facebc18df1339d463ceee4a681ebac62de70aee716033427cc293e4f870c4b8"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 16,
+      "mode": "u10-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1138252824073999"
+      },
+      "manualPreflight": true,
+      "initialSolves": 10,
+      "calibrationSolves": 10,
+      "parentStepCount": 1480,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-on.log",
+        "sha256": "db16aded505567e2766e359aabd6125527eb6d8f895534c5acacf08132f8c36b"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-on.json",
+        "sha256": "40e69c85a6a7cece229fe770ba92930ead4b2853c594f0d7e2af9a357e250f7f"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-on.process.json",
+        "sha256": "dc0cf0b5636d465ee54caede7837011e2821f57fd14aded8ef8f53a436894f27"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 16,
+      "mode": "eda-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1138252824073999"
+      },
+      "manualPreflight": true,
+      "initialSolves": 10,
+      "calibrationSolves": 10,
+      "parentStepCount": 1480,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__eda-on.log",
+        "sha256": "9c50ffc1ebdd84e42948d9b468c39ef484159314096d932f40c8133d5f45f600"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__eda-on.json",
+        "sha256": "5fc41841cd408e97ad4d695f5072fa8b66fcd82440851c4b0315636c441a5e07"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__eda-on.process.json",
+        "sha256": "b419e0b43ddb47b582c16f5403a2ffeab208d193a075dcdac57c6419e7e48e7f"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 16,
+      "mode": "biased-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1138252824073999"
+      },
+      "manualPreflight": true,
+      "initialSolves": 10,
+      "calibrationSolves": 10,
+      "parentStepCount": 1480,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__biased-on.log",
+        "sha256": "9e6f4ed65f5a7649818ea2af6f76bd212da799b4e0d639f02e3339b37aa13ce8"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__biased-on.json",
+        "sha256": "ad22421f117df6b9d048c7da4a49540f0a17e2785e7185439bdadf82e37b2a80"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__biased-on.process.json",
+        "sha256": "7d07c62ef1b35bd9de2a01a040ca98b10dbd0fcadd09e31b2737604f5e2051e6"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 19,
+      "mode": "u10-off",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1138252824074002"
+      },
+      "manualPreflight": true,
+      "initialSolves": 10,
+      "calibrationSolves": 10,
+      "parentStepCount": 1480,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-off.log",
+        "sha256": "148ffae9416c39e82eac8d47a9ab6844a62c9e180c46924c6577d0a7dbf56a31"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-off.json",
+        "sha256": "3b30913267fffa26781d8a6a281909c4573d4296e82f4dc07c2566e8e31f8ab2"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-off.process.json",
+        "sha256": "431130cbe720809560d44694022e85ac64e389fa49a47199d1539e79f5af067c"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 19,
+      "mode": "u10-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1138252824074002"
+      },
+      "manualPreflight": true,
+      "initialSolves": 10,
+      "calibrationSolves": 10,
+      "parentStepCount": 1480,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-on.log",
+        "sha256": "a3fb8ca116490abd7e93b9d4a3ebb10935a86d66f41ec308653c93b31cf0f3b7"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-on.json",
+        "sha256": "935096b410c68843a43c556cbceaa745d32f59564047c6dddc57d9ebc8fec69e"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-on.process.json",
+        "sha256": "809a75fe8e72af0e90a2ef290a62da4e884301735d13e5f3fe77215aed304a3f"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 19,
+      "mode": "eda-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1138252824074002"
+      },
+      "manualPreflight": true,
+      "initialSolves": 10,
+      "calibrationSolves": 10,
+      "parentStepCount": 1480,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__eda-on.log",
+        "sha256": "cf81a10a856b8945cd03ce86d4cd74988bfe7a2ae61ed51456b1d86de566f382"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__eda-on.json",
+        "sha256": "9bdaf61f597c901c565f355f955b650ddccaf62740aa25e35839c8d3d6f108b8"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__eda-on.process.json",
+        "sha256": "7c75050f6903a5a133ea3eb6d07eec404eeea7c677f4bfa3e5f8d6760e727874"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 19,
+      "mode": "biased-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1138252824074002"
+      },
+      "manualPreflight": true,
+      "initialSolves": 10,
+      "calibrationSolves": 10,
+      "parentStepCount": 1480,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__biased-on.log",
+        "sha256": "d8415354106a3d9e7b7f19b6823ffd83ac142ddfdda8169ea3a30a095d28c45e"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__biased-on.json",
+        "sha256": "26e557bfe5cafaeee547631c97f8a98d77253ee6ed11141588c416f1d014beaf"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__biased-on.process.json",
+        "sha256": "b260af4709c97040bbd1c1b90e442d2653377129a99e9cf927443842bea4ad24"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 16,
+      "mode": "u10-off",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1162391149189837"
+      },
+      "manualPreflight": false,
+      "initialSolves": 39,
+      "calibrationSolves": 39,
+      "parentStepCount": 5772,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-off.log",
+        "sha256": "864ebaf1dcd2ea495b4b1a02724ce7d7a419f195485dd67fa07d229937bff087"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-off.json",
+        "sha256": "10a7b3499b8a3d1f823e6017a6f757799b83fbf0ef354e7a400a5b10ad117fff"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-off.process.json",
+        "sha256": "9f2949b598deeb4f0a6730a9e6565b63e72c4729edb1c60746c1340a11431b0d"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 16,
+      "mode": "u10-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1162391149189837"
+      },
+      "manualPreflight": false,
+      "initialSolves": 39,
+      "calibrationSolves": 39,
+      "parentStepCount": 5772,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-on.log",
+        "sha256": "284e6bf9e0c08abc9ef08450d5fb65fb13571ad6faac9a7433178c1318a1b332"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-on.json",
+        "sha256": "c43c9a008645eb1ecc9d5ba9fb78f18c594404413333c889396147fefbed46f1"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-on.process.json",
+        "sha256": "364e20ea01326893e38ed301d0b34b3ae89bfb056b9f017980114f620bb3433b"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 16,
+      "mode": "eda-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1162391149189837"
+      },
+      "manualPreflight": false,
+      "initialSolves": 39,
+      "calibrationSolves": 39,
+      "parentStepCount": 5772,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__eda-on.log",
+        "sha256": "82d27afc2c063f45240fae0f7088769aa6e971eee800626edf63bf30d8a9d77f"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__eda-on.json",
+        "sha256": "1fa92dcab3c7a8ad3a170798908405cdcfca5a14b39c3a0646d54434348624ac"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__eda-on.process.json",
+        "sha256": "7e37e6477342d6fa4a91f4e4b6a632b14392ed186155b26bbf843c5b152da236"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 16,
+      "mode": "biased-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1162391149189837"
+      },
+      "manualPreflight": false,
+      "initialSolves": 39,
+      "calibrationSolves": 39,
+      "parentStepCount": 5772,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__biased-on.log",
+        "sha256": "5f186c194186040133c10cdc0ebcf98cd0b3a518b38553865b70574dcc87c9be"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__biased-on.json",
+        "sha256": "2fd3eb476047dbe8ef875d85bd87bd3401420412829696373873fddb6e6b4a8f"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__biased-on.process.json",
+        "sha256": "96319653b6282cb3365ee130408f9c7a4cbdd0b2756e35dbe17ecc35dff4ca23"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 19,
+      "mode": "u10-off",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1162391149189840"
+      },
+      "manualPreflight": false,
+      "initialSolves": 39,
+      "calibrationSolves": 39,
+      "parentStepCount": 5772,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-off.log",
+        "sha256": "a56d06ca5ac98ac4da7c7728a751db6ec57f1bdd055f524be083b53bc7c96bf4"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-off.json",
+        "sha256": "dd854b8cd4aa1f3644e1a20e36903fd81d641192d57b1b760ab87e5f33618363"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-off.process.json",
+        "sha256": "c4be10d5cb591df4bfcc19296fb46c74cb401bc2cf1b676075305af5a99bab40"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 19,
+      "mode": "u10-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1162391149189840"
+      },
+      "manualPreflight": false,
+      "initialSolves": 39,
+      "calibrationSolves": 39,
+      "parentStepCount": 5772,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-on.log",
+        "sha256": "17483b52cf2b625ab4995fb192076143fe0b38e415779ce427a68c6dd88167d5"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-on.json",
+        "sha256": "cd824a5ef592bed15830ad5751a566f3930521353162cd22e9c843b3a6f286c9"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-on.process.json",
+        "sha256": "e5d72f7c5a9f7b374ca72c18d8e4d5aa36e3819253e09eb684d70558ab104fe6"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 19,
+      "mode": "eda-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1162391149189840"
+      },
+      "manualPreflight": false,
+      "initialSolves": 39,
+      "calibrationSolves": 39,
+      "parentStepCount": 5772,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__eda-on.log",
+        "sha256": "5274daabf5ec497529454be93f6b127157fbf18ac60ed4276f678fd9835f675c"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__eda-on.json",
+        "sha256": "149d6aaa7a7b3637bbcb1dab2ae62dc76219f35dc1d507b86a2133de4f4599f6"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__eda-on.process.json",
+        "sha256": "bfc5ec05a2c00672c74e769ce92aa65e85b75af51de1d8f3972f4e34d715530d"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 19,
+      "mode": "biased-on",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1162391149189840"
+      },
+      "manualPreflight": false,
+      "initialSolves": 39,
+      "calibrationSolves": 39,
+      "parentStepCount": 5772,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__biased-on.log",
+        "sha256": "4adc9820f0597ee66f9c9abdccb9b99c37b70898cb1d5246db046a4f980deedd"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__biased-on.json",
+        "sha256": "233db414482a68a77d73f9eb2b934f16fe5e9e6fc7cc8e3df74ff70affbd1266"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__biased-on.process.json",
+        "sha256": "16479b0d5e97fca64460480a4ac66a315b57d62f62fc10890d67eeb3b4c61f5e"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "trial": "u10-on",
+      "control": "u10-off",
+      "pairs": [
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 16,
+          "seed": 1138252824073999,
+          "integerDelta": 7,
+          "deltaPercentagePoints": 0.12565069107880095
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 19,
+          "seed": 1138252824074002,
+          "integerDelta": 2,
+          "deltaPercentagePoints": 0.03590019745108598
+        },
+        {
+          "scene": "4000-40-0-0-6",
+          "perRun": 16,
+          "seed": 1162391149189837,
+          "integerDelta": 57,
+          "deltaPercentagePoints": 0.26089344562431344
+        },
+        {
+          "scene": "4000-40-0-0-6",
+          "perRun": 19,
+          "seed": 1162391149189840,
+          "integerDelta": 57,
+          "deltaPercentagePoints": 0.26089344562431344
+        }
+      ],
+      "scenes": {
+        "1000-10-0-0-12": {
+          "meanIntegerDelta": 4.5,
+          "meanDeltaPercentagePoints": 0.08077544426494346
+        },
+        "4000-40-0-0-6": {
+          "meanIntegerDelta": 57,
+          "meanDeltaPercentagePoints": 0.26089344562431344
+        }
+      },
+      "meanIntegerDelta": 30.75,
+      "winsTiesLosses": [
+        4,
+        0,
+        0
+      ],
+      "equalSceneMeanDeltaPercentagePoints": 0.17083444494462846
+    },
+    {
+      "trial": "u10-on",
+      "control": "eda-on",
+      "pairs": [
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 16,
+          "seed": 1138252824073999,
+          "integerDelta": 12,
+          "deltaPercentagePoints": 0.2154011847065159
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 19,
+          "seed": 1138252824074002,
+          "integerDelta": 23,
+          "deltaPercentagePoints": 0.41285227068748875
+        },
+        {
+          "scene": "4000-40-0-0-6",
+          "perRun": 16,
+          "seed": 1162391149189837,
+          "integerDelta": -54,
+          "deltaPercentagePoints": -0.24716221164408642
+        },
+        {
+          "scene": "4000-40-0-0-6",
+          "perRun": 19,
+          "seed": 1162391149189840,
+          "integerDelta": -134,
+          "deltaPercentagePoints": -0.613328451116807
+        }
+      ],
+      "scenes": {
+        "1000-10-0-0-12": {
+          "meanIntegerDelta": 17.5,
+          "meanDeltaPercentagePoints": 0.31412672769700234
+        },
+        "4000-40-0-0-6": {
+          "meanIntegerDelta": -94,
+          "meanDeltaPercentagePoints": -0.43024533138044674
+        }
+      },
+      "meanIntegerDelta": -38.25,
+      "winsTiesLosses": [
+        2,
+        0,
+        2
+      ],
+      "equalSceneMeanDeltaPercentagePoints": -0.0580593018417222
+    },
+    {
+      "trial": "u10-on",
+      "control": "biased-on",
+      "pairs": [
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 16,
+          "seed": 1138252824073999,
+          "integerDelta": 17,
+          "deltaPercentagePoints": 0.30515167833423085
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 19,
+          "seed": 1138252824074002,
+          "integerDelta": 47,
+          "deltaPercentagePoints": 0.8436546401005206
+        },
+        {
+          "scene": "4000-40-0-0-6",
+          "perRun": 16,
+          "seed": 1162391149189837,
+          "integerDelta": 160,
+          "deltaPercentagePoints": 0.7323324789454412
+        },
+        {
+          "scene": "4000-40-0-0-6",
+          "perRun": 19,
+          "seed": 1162391149189840,
+          "integerDelta": 175,
+          "deltaPercentagePoints": 0.8009886488465764
+        }
+      ],
+      "scenes": {
+        "1000-10-0-0-12": {
+          "meanIntegerDelta": 32,
+          "meanDeltaPercentagePoints": 0.5744031592173757
+        },
+        "4000-40-0-0-6": {
+          "meanIntegerDelta": 167.5,
+          "meanDeltaPercentagePoints": 0.7666605638960088
+        }
+      },
+      "meanIntegerDelta": 99.75,
+      "winsTiesLosses": [
+        4,
+        0,
+        0
+      ],
+      "equalSceneMeanDeltaPercentagePoints": 0.6705318615566922
+    }
+  ]
+}

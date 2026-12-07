@@ -17,6 +17,9 @@ import java.util.Set;
 
 public final class EliteConfigArchive {
 
+  /** Persistent identity of the current exit EDA selection policy. */
+  public static final String EXIT_EDA_POLICY = "unscheduledAssigned";
+
   private static final int CONFIG_DIMENSION = AlgorithmConstants.HYBRID_CONFIG_DIMENSION;
   private static final int MAX_ELITE_CONFIGS = 4;
   private static final Path DEFAULT_ARCHIVE_DIRECTORY = Paths.get("outputs", "elite-config-archive");
@@ -32,8 +35,20 @@ public final class EliteConfigArchive {
     int numSatellites,
     double populationFactor,
     int maxFes,
-    String insertionMode
+    String insertionMode,
+    boolean perSatelliteExitCalibration,
+    boolean exitCalibrationEda
   ) {
+    public ArchiveContext(String dataDir, int numTasks, int numSatellites, double populationFactor,
+      int maxFes, String insertionMode) {
+      this(dataDir, numTasks, numSatellites, populationFactor, maxFes, insertionMode, false, false);
+    }
+
+    public ArchiveContext(String dataDir, int numTasks, int numSatellites, double populationFactor,
+      int maxFes, String insertionMode, boolean perSatelliteExitCalibration) {
+      this(dataDir, numTasks, numSatellites, populationFactor, maxFes, insertionMode, perSatelliteExitCalibration, false);
+    }
+
     public ArchiveContext {
       Objects.requireNonNull(dataDir, "dataDir");
       Objects.requireNonNull(insertionMode, "insertionMode");
@@ -97,6 +112,12 @@ public final class EliteConfigArchive {
       Integer.toString(context.maxFes()),
       context.insertionMode()
     );
+    if (context.perSatelliteExitCalibration()) {
+      signature += "|perSatelliteExitCalibration=true";
+    }
+    if (context.exitCalibrationEda()) {
+      signature += "|exitCalibrationEda=true|exitCalibrationEdaPolicy=" + EXIT_EDA_POLICY;
+    }
     try {
       byte[] digest = MessageDigest.getInstance("SHA-256")
         .digest(signature.getBytes(StandardCharsets.UTF_8));
@@ -179,6 +200,11 @@ public final class EliteConfigArchive {
     builder.append("  \"populationFactor\": ").append(context.populationFactor()).append(",\n");
     builder.append("  \"maxFes\": ").append(context.maxFes()).append(",\n");
     builder.append("  \"insertionMode\": \"").append(escapeJson(context.insertionMode())).append("\",\n");
+    builder.append("  \"perSatelliteExitCalibration\": ").append(context.perSatelliteExitCalibration()).append(",\n");
+    builder.append("  \"exitCalibrationEda\": ").append(context.exitCalibrationEda()).append(",\n");
+    if (context.exitCalibrationEda()) {
+      builder.append("  \"exitCalibrationEdaPolicy\": \"").append(EXIT_EDA_POLICY).append("\",\n");
+    }
     builder.append("  \"updatedAt\": \"").append(Instant.now()).append("\",\n");
     builder.append("  \"eliteConfigs\": [\n");
     for (int i = 0; i < eliteConfigs.length; i++) {

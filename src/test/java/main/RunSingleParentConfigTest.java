@@ -2,6 +2,7 @@ package main;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -9,6 +10,7 @@ import common.AlgorithmConstants;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.file.Paths;
+import java.util.Properties;
 import operator.insertion.InsertionMode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -204,6 +206,38 @@ class RunSingleParentConfigTest {
     );
     assertEquals(AlgorithmConstants.OPERATION_ORDER_SEQUENTIAL, config.oO);
     assertTrue(config.singleAlgorithmMode);
+  }
+
+  @Test
+  void baselineContextSeparatesExitCalibrationModesAndAcceptsLegacyDisabledBaseline() {
+    int[] config = {4};
+    String property = TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY;
+    String previous = System.getProperty(property);
+    try {
+      System.clearProperty(property);
+      Properties legacy = RunSingleParentConfig.createBaselineProperties(
+        "sceneA", 500, 5, config, 1, 25, 250, "optimizedProfit", 123.0, 123.0, 45.6, 789L, 500, 320, 999
+      );
+      assertEquals("false", legacy.remove(property));
+      assertTrue(RunSingleParentConfig.baselineContextMatches(legacy, "sceneA", 500, 5, config, 1, 25, 250));
+
+      System.setProperty(property, "true");
+      assertFalse(RunSingleParentConfig.baselineContextMatches(legacy, "sceneA", 500, 5, config, 1, 25, 250));
+      Properties enabled = RunSingleParentConfig.createBaselineProperties(
+        "sceneA", 500, 5, config, 1, 25, 250, "optimizedProfit", 123.0, 123.0, 45.6, 789L, 500, 320, 999
+      );
+      assertEquals("true", enabled.getProperty(property));
+      assertTrue(RunSingleParentConfig.baselineContextMatches(enabled, "sceneA", 500, 5, config, 1, 25, 250));
+
+      System.setProperty(property, "false");
+      assertFalse(RunSingleParentConfig.baselineContextMatches(enabled, "sceneA", 500, 5, config, 1, 25, 250));
+    } finally {
+      if (previous == null) {
+        System.clearProperty(property);
+      } else {
+        System.setProperty(property, previous);
+      }
+    }
   }
 
   @Test

@@ -1,6 +1,6 @@
 # Adaptive Hybrid Method 全局地图
 
-> 最后更新：2026-11-27
+> 最后更新：2026-12-02
 
 ## 项目概述
 
@@ -13,6 +13,7 @@
 - 单配置复现实验入口为 `main.RunSingleHybridConfig.main()`。默认启用确定性模式（`autohyb.deterministic=true`）。
 - 固定混合入口按每次最终排程的已排任务优先级之和输出收益。多次运行对各次整数收益求平均与最高值。
 - 固定混合入口按运行索引记录实际 seed 序列。基线差值比较要求该序列及运行上下文一致。
+- `-Dcoord.perSatelliteExitCalibration=true` 在固定最终任务分配下启用逐星择优。进一步设置 `-Dcoord.exitCalibrationEda=true` 时，`UNIFORM_POOL` 退出时只校准仍有已分配任务未排的卫星。每颗目标星把原有校准额度全部交给 EDA，整数收益严格提高才采纳。默认按整批接受。退出模式进入固定入口基线、外层缓存和精英归档身份。
 - G2/G3 是 update policy，G4 是 operation-order policy，G5 是 survivor policy。
 - 父算法选择实验通过 `hybcec.parentSelection` 显式启用。均匀实验支持 EDA、GA、DE/rand/1、ACO、ABC 及扩库后保留的附加臂。各组共用 FULL/FULL、GREEDY、全局 Top-N 和单星真实评估额度。入口见 [main 模块](src/main/java/main/AGENTS.md#runsinglehybridconfig)。
 - 单算法入口使用独立 1D `algorithmIndex`，由动态重分配层直接调用 `SingleAlgorithmOptimizer`；不复用 6D 混合基因或 HybCec OA1-only 模式。
@@ -132,7 +133,7 @@ ScenePathResolver（`autohyb.sceneRoot` → `AUTOHYB_SCENE_ROOT` → 当前/相�
   → 自动设计路径：MainMFEAMOPHOA（外层 MFEA，int[nPop][6]）
     → HybridInitial（优先读取 EliteConfigArchive 实例归档，缺失/损坏时回退到默认 4 组精英种子）
  → EvaluationHyb（只接收当前 6D 配置，默认 `GREEDY` 插入策略与 `de.fSchedule=SIGMOID,de.fMax=0.10,de.fMin=0.01,de.crossoverRate=0.3,de.boundaryPolicy=RANDOM_REINIT`；可通过 `-Dhybcec.insertionMode=...` 和 `de.*` 覆盖运行时插入 / DE 参数；Hybrid seed 按 `sceneDir` basename 读取根目录 seed 表，默认 source `native290002` → `scene-seeds-native290002.properties`，可用 `-Devaluation.seedTable.source=native270342|native200042` 切换到对应内置表，也可用 `-Devaluation.seedTable.path=...` 指定完整表；`native200042` 的前五个表项固定映射原始 native290002 seed ID `13,17,21,24,25`；`perRun=0..19` 对应 seed ID `10..29`，与配置、预算及 `evaluation.runIndexBase/runSeedBase` 无关，`evaluation.perRunStart` 选择表索引；当前 MFEA 选定的四个 `-train` basename 已有显式 `native290002` 行；`RunSingleHybridConfig` 直跑默认开启 `evaluation.runSeedLog`，输出 source、表文件名、场景、`perRun`、seed ID 和实际 seed，可用 `-Devaluation.runSeedLog=false` 关闭；MFEA fitness 直接使用优化后调度收益，不再用 baseline 兜底；`PlanUtils` 里可对选定任务开启窗口偏好路径；`ParallelPolicy` 在外层评估活跃时禁用 `PlanUtils` 的 common-pool 向量并行）
-      → TaskAllocationCoordinator.scheduleWithReassignment()（多卫星场景连续两次实际重分配未刷新最优收益时退出。迁移刷新最优时保存排程与分配并标记待校准。所有场景规模都只在退出时校准一次待校准的最优分配，严格提分才采纳；`autohyb.deterministic=true` 时多卫星快照仍并行评估，但读取固定 `SatelliteState` 快照并按 satellite id 固定顺序提交结果）
+      → TaskAllocationCoordinator.scheduleWithReassignment()（多卫星场景连续两次实际重分配未刷新最优收益时退出。迁移刷新最优时保存排程与分配，常规退出校准使用待校准标记。启用退出 EDA 时，固定历史最优分配，按仍有已分配任务未排的卫星校准一次，迁移零提分也可触发。严格提分时按整批或显式启用的逐星粒度采纳。`autohyb.deterministic=true` 时多卫星快照仍并行评估，但读取固定 `SatelliteState` 快照并按 satellite id 固定顺序提交结果）
         → reassignUnscheduledTasks()（由 ReassignmentOrchestrator 编排优先级迁移循环与任务束后处理；由 AssignmentDeltaEvaluator 处理试探移动和增量评估，快速修补从最近一次接受的工作排程起步；由 ReassignmentMoveEvaluator 外观类转发替换、交换、任务束移动到对应子评估器；delta fast refine 的 limited insertion 默认对齐 8D，使用基础候选位置，以及 replacement/swap 原任务位置附近的锚点候选；关闭快速修补或缺少工作排程时，按当前任务顺序解码和评分）
         → buildPopulationWithInheritance()（初始搜索对每颗有任务的卫星运行一次，完整校准可继承已有单星状态）
         → HybCec.run()（内层混合算法，double[nPop][D]；operationOrder 控制执行顺序；survivor 在全量更新和 partial-update fast path 中分别控制全局/局部生存选择；DE 运行时使用 `HybCecConfigManager` 生成 `DEConfig`，默认 sigmoid F 路径，可 opt-in 覆盖为 static / linear / explicit F 序列）
@@ -142,7 +143,7 @@ ScenePathResolver（`autohyb.sceneRoot` → `AUTOHYB_SCENE_ROOT` → 当前/相�
           → PlanUtils.decode() → evaluatePlan()
         → 可选 HybCec.runWithParentSelection(rule, satelliteSeed)（从实验池选择一个父算法，由 PopulationManager 按真实评估量计费、限制尾批并执行全局 Top-N）
       → 收集未调度任务 → 停滞时重分配 → 返回历史最优
-    → EliteConfigArchive.saveBestConfig()（按 dataDir + numTasks + numSatellites + populationFactor + maxFes + insertionMode 的实例签名回写最优 6D 配置）
+    → EliteConfigArchive.saveBestConfig()（按场景、规模、搜索预算、插入和退出校准模式回写最优 6D 配置）
   → 单配置复现实验路径：RunSingleHybridConfig（直接评估固定 6D 配置；命令行只接收 6D 配置，DE 参数从 `tuning.properties` 或 JVM `de.*` 属性读取；默认 `autohyb.deterministic=true`，可设为 `false` 恢复并行快跑；Hybrid seed 默认使用 `native290002`，直跑可编辑 `MANUAL_SEED_TABLE_SOURCE` 切换，显式 `-Devaluation.seedTable.source=native270342|native200042` 优先；批量配对实验通过同一场景的 `evaluation.perRunStart` 让不同配置共享完全相同的 fixed-table seed）
     → EvaluationHyb → TaskAllocationCoordinator.scheduleWithReassignment()
     → 可选 EliteConfigArchive.saveCandidateConfig()（仅在显式开启 --record-elite-archive 时，将固定配置追加到同实例域热启动归档）

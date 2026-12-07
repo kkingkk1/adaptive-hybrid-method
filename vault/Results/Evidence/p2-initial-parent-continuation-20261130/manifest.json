@@ -1,0 +1,1834 @@
+{
+  "experimentId": "p2-initial-parent-continuation-20261130",
+  "planId": "adaptive-parent-selection-validation",
+  "projectHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "runtimeBaseHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+  "runParameters": {
+    "population": 196,
+    "initialBudget": 19600,
+    "calibrationBudget": 9800,
+    "arms": [
+      "EDA",
+      "GA",
+      "DE_RAND_1",
+      "ACO",
+      "ABC",
+      "SHADE",
+      "DE_RAND_2",
+      "DE_RAND_TO_BEST_1",
+      "BIASED_KEY_CROSSOVER",
+      "RANK_SAMPLE"
+    ],
+    "policies": {
+      "U10": "PER_STEP",
+      "F2": "FIXED_2",
+      "G": "INTEGER_GAIN"
+    },
+    "workers": 4
+  },
+  "hardwareAndLaunch": {
+    "cwd": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+    "launchTime": "2026-11-30T18:49:11.4839996+08:00",
+    "priority": "Normal",
+    "affinity": "0xEDD3330",
+    "logicalProcessors": 15,
+    "disjointPhysicalCores": true,
+    "otherAffinity": "0x0",
+    "cpuBefore": 15,
+    "availableGiB": 33.9,
+    "workers": 4,
+    "command": [
+      "python",
+      "-u",
+      "F:/OneDrive/project/static_determine/adaptive-hybrid-method/outputs/p2-initial-parent-continuation-20261130/run.py",
+      "run"
+    ]
+  },
+  "preflight": {
+    "scene": "2000-20-0-0-12",
+    "slots": [
+      0,
+      4
+    ],
+    "manualLog": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\manual__2000-20-0-0-12__r0__U10__try01.log",
+    "batchLogs": [
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__U10__try01.log",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__F2__try01.log",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__G__try01.log",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__F2__try01.log",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__G__try01.log",
+      "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__U10__try01.log"
+    ]
+  },
+  "perRunRange": [
+    0,
+    4
+  ],
+  "seedIdRange": [
+    10,
+    14
+  ],
+  "actualSeedsByScene": {
+    "2000-20-0-0-12": [
+      "1103879922877097658",
+      "1103879922877097674",
+      "1103879922877097680",
+      "1103879922877097699",
+      "1103879922877097660"
+    ],
+    "10000-100-0-6-12": [
+      "1103879922877097658",
+      "1103879922877097674",
+      "1103879922877097680",
+      "1103879922877097699",
+      "1103879922877097660"
+    ]
+  },
+  "terminalDenominators": {
+    "2000-20-0-0-12": 11136,
+    "10000-100-0-6-12": 55171
+  },
+  "data": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-initial-parent-continuation-20261130\\data.csv",
+    "sha256": "b87b8699f8bf9da7e03e22833bb98d4dc36583a4d407f525f7ac4f333b67bbe9"
+  },
+  "sourceFiles": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\HybCec.java",
+      "sha256": "8dbcff3a0639205b13beb9192aaa1a807269c58f4be69d2a9db0e4f0ff1c092c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\TaskAllocationCoordinator.java",
+      "sha256": "d869fe535d3ad41b9cfedaef943552244741d8846756bc6661098f5c7d1e214c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\run.py",
+      "sha256": "ab2507585ca689b3e654d742255e5cd5c33e66e5d24f5e05f87e251ef6c89cd8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\commands.json",
+      "sha256": "58c971bd39c481b277b6135ed082aa3118d70ba2171d95413cf186879e821c2c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\launcher.json",
+      "sha256": "ab622c123608fb7a5d46be340a16b97cc03ec2a38c1b7d163ab89e8e2eccd0cc"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\controller.json",
+      "sha256": "19256bba73e9575504a097a23d440786504dbc6851c03c9662fa668d18c4273c"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\preflight.json",
+      "sha256": "cb2558a65f24147725373bb682002a976ca267f06a091f6e64e01b53a39351fa"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\results.csv",
+      "sha256": "5c441222cb4561ad54010912340c11be87f5554bc2bc3d672b70d0cd3522c527"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\summary.json",
+      "sha256": "88ff5b6c34d60ee521cc286f8b2e545baebe6be67df43b85b44248180379a94f"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\batch-status.json",
+      "sha256": "54351c3bd2db032db9619febfc698221a3003bed3f6a08f3e30f2c31eda30685"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\manual__2000-20-0-0-12__r0__U10.json",
+      "sha256": "b5eb828169324e0fc3c6210e6b00bb2a620896674d8362158796ccee87a0adb8"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\manual__2000-20-0-0-12__r0__U10__try01.log",
+      "sha256": "c25731b8bdc432b04e09782e7b4acd018c3be824d20e4cfbc58f6c8165f09fad"
+    }
+  ],
+  "cases": [
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 0,
+      "seedId": 10,
+      "actualSeed": "1103879922877097658",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=0",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__U10__try01.log",
+        "sha256": "4b3576554a04afaddd32e09c21f902410481c421ff138dc6e5efd7acade7b5a3"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__U10__try01.process.json",
+        "sha256": "5775b6b8e984359683435f78246fd5f254ef6cba13a1497e9cb78db895de010e"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 0,
+      "seedId": 10,
+      "actualSeed": "1103879922877097658",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=0",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__F2__try01.log",
+        "sha256": "524e3cd6295181e815da37a9544a54b64063259e1c23c3dcf4f4e726518f1c70"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__F2__try01.process.json",
+        "sha256": "ac871dc946fb56cf18ff2194f401ef2a119b16c0383ba91eccee71c84c83c1a4"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 0,
+      "seedId": 10,
+      "actualSeed": "1103879922877097658",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=0",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__G__try01.log",
+        "sha256": "1a5616248aec53a9791723637dc6072801fc4d81d4c7c7032dc44c5bf524e337"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__G__try01.process.json",
+        "sha256": "b9cf7a02a3bcadfb19bac87040e4fc16868b340e42e5bea4e9b1d96f864d8552"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 1,
+      "seedId": 11,
+      "actualSeed": "1103879922877097674",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=1",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__U10__try01.log",
+        "sha256": "22fc5ade5ffbae509e5bd9fa6b075167dc4cd59bd35ccbd7a762362aece984bd"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__U10__try01.process.json",
+        "sha256": "8678ab7d0961d9c54f09c6a0833fa1787e787eac06043c9d73accd8c9c9ba21a"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 1,
+      "seedId": 11,
+      "actualSeed": "1103879922877097674",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=1",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__F2__try01.log",
+        "sha256": "e5ea36c228809b054272a2b03faeaf69156849ba8e1b4412bfa852574e083da2"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__F2__try01.process.json",
+        "sha256": "2f4aeeadc7f3862c7689c3ed1eddf6a4df77ceb424eb272187cb9ebffead35d6"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 1,
+      "seedId": 11,
+      "actualSeed": "1103879922877097674",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=1",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__G__try01.log",
+        "sha256": "8163845ed4e916df583082e14ebf2aa10d4c06f2b8f93da818b7a2ea5af3dd03"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__G__try01.process.json",
+        "sha256": "8b846e443f0f80f30732696c9f5d4108739c4e535ed16d2d33057d3f585f3fae"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 2,
+      "seedId": 12,
+      "actualSeed": "1103879922877097680",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=2",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r2__U10__try01.log",
+        "sha256": "4f061d91ecdf08184ee2807aa3715c378642acedcbc315167e9348ef5f053584"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r2__U10__try01.process.json",
+        "sha256": "a0d0a808873b7b8488a03df8022801ec35cc8f76e6c1416f29c06c858874ecb7"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 2,
+      "seedId": 12,
+      "actualSeed": "1103879922877097680",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=2",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r2__F2__try01.log",
+        "sha256": "0d4d9287b391f5094ddb752ccb2a684e9bbe1399ddc02bbf41189db38d61023f"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r2__F2__try01.process.json",
+        "sha256": "e1de5c5f3d3bfbb636a81aace1e8022ca8156f2e4dba2392fc56f9652de1e439"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 2,
+      "seedId": 12,
+      "actualSeed": "1103879922877097680",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=2",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r2__G__try01.log",
+        "sha256": "0491770a4f088f3ac0e0013808a0b7f96b0df4cf3763de57a5f462e5b68c0b41"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r2__G__try01.process.json",
+        "sha256": "43422dd660e0ab65ea32ede88a7af6c08b60fed94a991ed128cd93b583dc594a"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 3,
+      "seedId": 13,
+      "actualSeed": "1103879922877097699",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=3",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r3__U10__try01.log",
+        "sha256": "e27703ba94195412a529c17141653b142fc6bd8299aedf82158f2ff3c64058a1"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r3__U10__try01.process.json",
+        "sha256": "3d6bb80abd57b31914479a63cb8662fabd78ddf60dc1a0953df5b3c3267689fc"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 3,
+      "seedId": 13,
+      "actualSeed": "1103879922877097699",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=3",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r3__F2__try01.log",
+        "sha256": "783a4cef8c5803fc536fc41a5d477dada4d8687e36f6b72b2e0458747a20afa4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r3__F2__try01.process.json",
+        "sha256": "dd57629d1047b234262876aadda52cd3275dd03d7493917c9de67e731d70f21b"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 3,
+      "seedId": 13,
+      "actualSeed": "1103879922877097699",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=3",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r3__G__try01.log",
+        "sha256": "ceda4ebb9854b5fd8b3f6dd6383ad35f19d72e8d0803c1194092da72309827cb"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r3__G__try01.process.json",
+        "sha256": "cd3cae2baf0e66b9456ca2714e9684a66493fe6cc0de1dde46920d522d4ee738"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 4,
+      "seedId": 14,
+      "actualSeed": "1103879922877097660",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=4",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__U10__try01.log",
+        "sha256": "7fcf93fec8f6f8ae99bf13c0aa784f104a9a4aa9d9ec602db14db1553190d512"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__U10__try01.process.json",
+        "sha256": "69e89229edb2b6a8e7b89fcada77966d763de560228a383955bf855e75d2c33b"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 4,
+      "seedId": 14,
+      "actualSeed": "1103879922877097660",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=4",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__F2__try01.log",
+        "sha256": "25586e284cc6e497b8d9606bbd8e4d55063d7a2b90510f5f940096749df937b8"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__F2__try01.process.json",
+        "sha256": "0494b823a4d387044af0a8628d48a290281d2466ec8897f01590e45ba547aa4a"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 4,
+      "seedId": 14,
+      "actualSeed": "1103879922877097660",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-holdout\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=4",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\2000-20-0-0-12",
+        "2000",
+        "20",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__G__try01.log",
+        "sha256": "12a4ecfb9e4a412f4b2b80b77135543b22e120f35dc8267be73e70cac87c5550"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r4__G__try01.process.json",
+        "sha256": "d8c673a03124531f97a110fc328ab9c389595a4a5f386ca0970b87aee3e5c872"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 0,
+      "seedId": 10,
+      "actualSeed": "1103879922877097658",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=0",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__U10__try01.log",
+        "sha256": "891a137bb48aa1be141f8609169323b3abc5cd2fc12549d71fb0870adb2cc13c"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__U10__try01.process.json",
+        "sha256": "968b556e894aed046c89441be7ac44a192aa2754e0e89e08c7b1d76619b3c599"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 0,
+      "seedId": 10,
+      "actualSeed": "1103879922877097658",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=0",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__F2__try01.log",
+        "sha256": "f3c84a264e5b464c392d09588a30d131acb10f4eefbe8b15a2f7810b8140e881"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__F2__try01.process.json",
+        "sha256": "b6f74fe361355739fe334cd9108caa894d9e3159dab957f9ff6fbdca4bac98eb"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 0,
+      "seedId": 10,
+      "actualSeed": "1103879922877097658",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=0",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__G__try01.log",
+        "sha256": "16d2902e3c97fe3fd0965d26ce2ad8326671ea075c026601ad87b95f9dd0abf4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__G__try01.process.json",
+        "sha256": "4159f0d892417e74cfc6e1dcbddce5e7a90ccf6582f86d5f8135ca0ad0455b2c"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 1,
+      "seedId": 11,
+      "actualSeed": "1103879922877097674",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=1",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r1__U10__try01.log",
+        "sha256": "25d5b41b93f0c6bd0921ceafdcbac8351b8d34dee48b16eb21aaa6ad700243f3"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r1__U10__try01.process.json",
+        "sha256": "5fd80e22fe63e40e9d106039ec4ef39fbf36266e88c0b5f1750398211c9d9dc7"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 1,
+      "seedId": 11,
+      "actualSeed": "1103879922877097674",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=1",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r1__F2__try01.log",
+        "sha256": "f13a5341cfcf4147afbd3363bd2383ca8ad91257b08887967742c1f0f9b6ea0e"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r1__F2__try01.process.json",
+        "sha256": "c19232d31ac37daf5d5e7d061b05c5bac95eb015eee2cdfd5f30ff8f3e298477"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 1,
+      "seedId": 11,
+      "actualSeed": "1103879922877097674",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=1",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r1__G__try01.log",
+        "sha256": "a86726224da360eb2fe48480898c2f17898b59f9b01dbb2696696ef5ee3cc8a7"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r1__G__try01.process.json",
+        "sha256": "bc6d868785c814da5964b73f443f1f0d523d1308bd7b4bd36b16cfb5a2c78793"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 2,
+      "seedId": 12,
+      "actualSeed": "1103879922877097680",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=2",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r2__U10__try01.log",
+        "sha256": "8de7938c09f673193db6947d013f0572f964fa37207cd06ea9d6a79b7ee2cea7"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r2__U10__try01.process.json",
+        "sha256": "6ecee914fe320ff11f61a2c47c0437d1a8c890be8179cab2d0f286bae270db95"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 2,
+      "seedId": 12,
+      "actualSeed": "1103879922877097680",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=2",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r2__F2__try01.log",
+        "sha256": "c35d77f8d73fbfdb68b7142bba61cc141107f23b73a22a58eadcb59ba0473ed0"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r2__F2__try01.process.json",
+        "sha256": "0b2476f6830a19a6df753e77ec9b3d4fba83124b679a2149193d0f3ebf58771d"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 2,
+      "seedId": 12,
+      "actualSeed": "1103879922877097680",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=2",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r2__G__try01.log",
+        "sha256": "a430732a51b5301165e3a16ae17e03bc341ae61b4a66927c59a7c018bad98ff9"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r2__G__try01.process.json",
+        "sha256": "b6bd6821ea1f37c01b43c3274a802c7adb02326d07d2864a2fb6900d502e9d7b"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 3,
+      "seedId": 13,
+      "actualSeed": "1103879922877097699",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=3",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r3__U10__try01.log",
+        "sha256": "2af099e830892c03b15be1014ca7bd4b5d2dff99a27721e7a42241e4a3645d52"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r3__U10__try01.process.json",
+        "sha256": "c8b8acf42bbf24b7d4520ac18b2bf12c0e5821e1303abb461caf42c3f67b52a6"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 3,
+      "seedId": 13,
+      "actualSeed": "1103879922877097699",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=3",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r3__F2__try01.log",
+        "sha256": "43746afbdfe60d56b7c405454f5902caa46891b163bfb277186bb9ef53ea6e73"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r3__F2__try01.process.json",
+        "sha256": "85e046860bc6a4560fc16bb01276fbf873dd7d25b17c7301e7aa0437d51e6dd5"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 3,
+      "seedId": 13,
+      "actualSeed": "1103879922877097699",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=3",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r3__G__try01.log",
+        "sha256": "c5b30f3b2e5241bbf91ed3767ec15f8435f4cf8fe140d4f57de408365cb5de12"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r3__G__try01.process.json",
+        "sha256": "bd96d0d6c51576e26edf0a964946c86a04e1a44b9cabf32ca7aa936a763bb793"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 4,
+      "seedId": 14,
+      "actualSeed": "1103879922877097660",
+      "mode": "U10",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=4",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=PER_STEP",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r4__U10__try01.log",
+        "sha256": "ee27d4d515612e87ea882e39f135489d97d6f0c32be281977a37704386227b66"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r4__U10__try01.process.json",
+        "sha256": "e8bc7265f4b6ba5a23ff681eb434890778bf8226267d1b5541947ef722077219"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 4,
+      "seedId": 14,
+      "actualSeed": "1103879922877097660",
+      "mode": "F2",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=4",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=FIXED_2",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r4__F2__try01.log",
+        "sha256": "0a95df692c4f35549facba915c93a469cd924d98313139b7fbc5e723d4e3675a"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r4__F2__try01.process.json",
+        "sha256": "3e3f960d50787933836db2f38e74e52b6e49c117fbe680780e5e697b431f0533"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 4,
+      "seedId": 14,
+      "actualSeed": "1103879922877097660",
+      "mode": "G",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\java.EXE",
+        "-Dautohyb.sceneRoot=F:\\OneDrive\\project\\static_determine\\Scene",
+        "-Dtuning.config.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\tuning.properties",
+        "-Dautohyb.deterministic=true",
+        "-Dtaskcoord.deltaFastRefine.enabled=true",
+        "-Dtaskcoord.localRefineHotStartBudget.enabled=true",
+        "-Devaluation.seedTable.path=F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\ten-arm-uniform-ten-regions-20261130\\p2-scene-seeds.properties",
+        "-Devaluation.runSeedLog=true",
+        "-Devaluation.perRunStart=4",
+        "-Dhybcec.insertionMode=GREEDY",
+        "-Dhybcec.parentSelection=UNIFORM_POOL",
+        "-Dtrial.uniformPoolAdditions=SHADE,DE_RAND_2,DE_RAND_TO_BEST_1,BIASED_KEY_CROSSOVER,RANK_SAMPLE",
+        "-Dtrial.initialParentContinuation=INTEGER_GAIN",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\classes-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127-next\\compiled-01;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\overlay;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-abc-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-aco-pso-expansion-20261127\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-phase-cpu-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-reassignment-round-trace-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\audit-classes;F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-progressive-pool-expansion-20261127\\compiled-01\\base;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "main.P1TerminalAudit",
+        "F:\\OneDrive\\project\\static_determine\\Scene\\10000-100-0-6-12",
+        "10000",
+        "100",
+        "196",
+        "19600"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r4__G__try01.log",
+        "sha256": "ecc5f73e46a60ede1c42683b9970197fd56a502ce1a00acdf130ec2d08a4cdd4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r4__G__try01.process.json",
+        "sha256": "677598eda1c4142816910e05c2804d161ad874733c0cdfe0c3326e35c21db56d"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "mode": "F2",
+      "control": "U10",
+      "scenes": {
+        "2000-20-0-0-12": {
+          "terminalProfitDiffs": [
+            20,
+            88,
+            -15,
+            -59,
+            12
+          ],
+          "initialProfitDiffs": [
+            -31,
+            -6,
+            33,
+            -5,
+            -4
+          ],
+          "postReassignmentDiffs": [
+            -16,
+            30,
+            -13,
+            -48,
+            -6
+          ],
+          "deltaPoints": 0.08261494252873562,
+          "processCpuChangePercent": -0.5948489998692685,
+          "reassignLocalCallDiffs": [
+            4855,
+            22814,
+            -54236,
+            -55408,
+            504
+          ],
+          "calibrationFEDiffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "10000-100-0-6-12": {
+          "terminalProfitDiffs": [
+            -153,
+            -46,
+            1,
+            -10,
+            51
+          ],
+          "initialProfitDiffs": [
+            -123,
+            25,
+            35,
+            -84,
+            43
+          ],
+          "postReassignmentDiffs": [
+            -153,
+            -50,
+            1,
+            -10,
+            51
+          ],
+          "deltaPoints": -0.05691395842018452,
+          "processCpuChangePercent": 6.788422382924941,
+          "reassignLocalCallDiffs": [
+            -51513,
+            -42250,
+            -5914,
+            321027,
+            -46450
+          ],
+          "calibrationFEDiffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "equalSceneDeltaPoints": 0.012850492054275551,
+      "equalSceneProcessCpuChangePercent": 3.0967866915278366,
+      "winsTiesLosses": [
+        5,
+        0,
+        5
+      ],
+      "qualityGate": false,
+      "costGate": true,
+      "sceneDetails": {
+        "2000-20-0-0-12": {
+          "terminalIntegerMean": 9.2,
+          "terminalIntegerSD": 53.78382656524171,
+          "meanInitialProfitDeltaPoints": -0.023347701149425287,
+          "meanPostReassignmentDeltaPoints": -0.0951867816091954,
+          "meanLocalProfitCallsDelta": -16294.2,
+          "meanSolverCPUChangePercent": -0.4661487236404027
+        },
+        "10000-100-0-6-12": {
+          "terminalIntegerMean": -31.4,
+          "terminalIntegerSD": 76.31710162211351,
+          "meanInitialProfitDeltaPoints": -0.03770096608725598,
+          "meanPostReassignmentDeltaPoints": -0.05836399557738668,
+          "meanLocalProfitCallsDelta": 34980,
+          "meanSolverCPUChangePercent": 7.558550643896367
+        }
+      },
+      "equalSceneInitialDeltaPoints": -0.030524333618340636,
+      "equalScenePostReassignmentDeltaPoints": -0.07677538859329104,
+      "seedBlockDeltaPoints": [
+        -0.04886095258274327,
+        0.3534263742591737,
+        -0.06644286470778314,
+        -0.2739693414279158,
+        0.10009924473064621
+      ],
+      "seedBlockSD": 0.23236051304371946,
+      "seedBlockPercentile95": [
+        -0.15413394642716888,
+        0.2014300965420572
+      ],
+      "seedBlockSignP": 1,
+      "seedBlockHolmP": 1
+    },
+    {
+      "mode": "G",
+      "control": "U10",
+      "scenes": {
+        "2000-20-0-0-12": {
+          "terminalProfitDiffs": [
+            1,
+            -19,
+            59,
+            20,
+            13
+          ],
+          "initialProfitDiffs": [
+            30,
+            -49,
+            34,
+            38,
+            -53
+          ],
+          "postReassignmentDiffs": [
+            21,
+            -22,
+            70,
+            43,
+            -21
+          ],
+          "deltaPoints": 0.13290229885057472,
+          "processCpuChangePercent": -1.5819061315204608,
+          "reassignLocalCallDiffs": [
+            9635,
+            24010,
+            -31865,
+            -35529,
+            -397
+          ],
+          "calibrationFEDiffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "10000-100-0-6-12": {
+          "terminalProfitDiffs": [
+            -103,
+            -55,
+            -54,
+            93,
+            -63
+          ],
+          "initialProfitDiffs": [
+            -98,
+            32,
+            8,
+            12,
+            -36
+          ],
+          "postReassignmentDiffs": [
+            -103,
+            -55,
+            -54,
+            93,
+            -63
+          ],
+          "deltaPoints": -0.06597669065269797,
+          "processCpuChangePercent": -0.690690163589136,
+          "reassignLocalCallDiffs": [
+            23279,
+            -50316,
+            -229605,
+            242373,
+            -31503
+          ],
+          "calibrationFEDiffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "equalSceneDeltaPoints": 0.03346280409893838,
+      "equalSceneProcessCpuChangePercent": -1.1362981475547984,
+      "winsTiesLosses": [
+        5,
+        0,
+        5
+      ],
+      "qualityGate": false,
+      "costGate": true,
+      "sceneDetails": {
+        "2000-20-0-0-12": {
+          "terminalIntegerMean": 14.8,
+          "terminalIntegerSD": 28.79583303188154,
+          "meanInitialProfitDeltaPoints": 0.0,
+          "meanPostReassignmentDeltaPoints": 0.16343390804597702,
+          "meanLocalProfitCallsDelta": -6829.2,
+          "meanSolverCPUChangePercent": -2.012578616352201
+        },
+        "10000-100-0-6-12": {
+          "terminalIntegerMean": -36.4,
+          "terminalIntegerSD": 75.07196547313784,
+          "meanInitialProfitDeltaPoints": -0.02972576172264414,
+          "meanPostReassignmentDeltaPoints": -0.06597669065269797,
+          "meanLocalProfitCallsDelta": -9154.4,
+          "meanSolverCPUChangePercent": -1.7024148792560423
+        }
+      },
+      "equalSceneInitialDeltaPoints": -0.01486288086132207,
+      "equalScenePostReassignmentDeltaPoints": 0.048728608696639523,
+      "seedBlockDeltaPoints": [
+        -0.08885619946615299,
+        -0.13515393532480102,
+        0.21596785513982963,
+        0.1740822603370878,
+        0.001274039808728429
+      ],
+      "seedBlockSD": 0.15613422520521558,
+      "seedBlockPercentile95": [
+        -0.08934924595463592,
+        0.15627485415251266
+      ],
+      "seedBlockSignP": 1,
+      "seedBlockHolmP": 1
+    },
+    {
+      "mode": "G",
+      "control": "F2",
+      "scenes": {
+        "2000-20-0-0-12": {
+          "terminalProfitDiffs": [
+            -19,
+            -107,
+            74,
+            79,
+            1
+          ],
+          "initialProfitDiffs": [
+            61,
+            -43,
+            1,
+            43,
+            -49
+          ],
+          "postReassignmentDiffs": [
+            37,
+            -52,
+            83,
+            91,
+            -15
+          ],
+          "deltaPoints": 0.05028735632183908,
+          "processCpuChangePercent": -0.9929637666863944,
+          "reassignLocalCallDiffs": [
+            4780,
+            1196,
+            22371,
+            19879,
+            -901
+          ],
+          "calibrationFEDiffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "10000-100-0-6-12": {
+          "terminalProfitDiffs": [
+            50,
+            -9,
+            -55,
+            103,
+            -114
+          ],
+          "initialProfitDiffs": [
+            25,
+            7,
+            -27,
+            96,
+            -79
+          ],
+          "postReassignmentDiffs": [
+            50,
+            -5,
+            -55,
+            103,
+            -114
+          ],
+          "deltaPoints": -0.009062732232513459,
+          "processCpuChangePercent": -7.003673600210392,
+          "reassignLocalCallDiffs": [
+            74792,
+            -8066,
+            -223691,
+            -78654,
+            14947
+          ],
+          "calibrationFEDiffs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "equalSceneDeltaPoints": 0.020612312044662812,
+      "equalSceneProcessCpuChangePercent": -3.9983186834483933,
+      "winsTiesLosses": [
+        5,
+        0,
+        5
+      ],
+      "qualityGate": false,
+      "costGate": true,
+      "sceneDetails": {
+        "2000-20-0-0-12": {
+          "terminalIntegerMean": 5.6,
+          "terminalIntegerSD": 76.4382103401172,
+          "meanInitialProfitDeltaPoints": 0.023347701149425287,
+          "meanPostReassignmentDeltaPoints": 0.25862068965517243,
+          "meanLocalProfitCallsDelta": 9465,
+          "meanSolverCPUChangePercent": -1.5536723163841804
+        },
+        "10000-100-0-6-12": {
+          "terminalIntegerMean": -5,
+          "terminalIntegerSD": 85.27309071448038,
+          "meanInitialProfitDeltaPoints": 0.007975204364611844,
+          "meanPostReassignmentDeltaPoints": -0.007612695075311305,
+          "meanLocalProfitCallsDelta": -44134.4,
+          "meanSolverCPUChangePercent": -8.610162063092053
+        }
+      },
+      "equalSceneInitialDeltaPoints": 0.015661452757018565,
+      "equalScenePostReassignmentDeltaPoints": 0.12550399728993056,
+      "seedBlockDeltaPoints": [
+        -0.039995246883409726,
+        -0.48858030958397475,
+        0.2824107198476128,
+        0.4480516017650035,
+        -0.09882520492191779
+      ],
+      "seedBlockSD": 0.36347574723225895,
+      "seedBlockPercentile95": [
+        -0.25643108276524584,
+        0.30554806404414114
+      ],
+      "seedBlockSignP": 1,
+      "seedBlockHolmP": 1
+    }
+  ],
+  "initialRouting": {
+    "U10": {
+      "2000-20-0-0-12": {
+        "segmentsByLength": [
+          9900,
+          0,
+          0,
+          0
+        ],
+        "meanSegmentLength": 1.0,
+        "longestActualSameArm": 4,
+        "initialArmsFE": {
+          "EDA": 186592,
+          "GA": 197568,
+          "DE_RAND_1": 202468,
+          "ACO": 186788,
+          "ABC": 202076,
+          "SHADE": 196000,
+          "DE_RAND_2": 188160,
+          "DE_RAND_TO_BEST_1": 204820,
+          "BIASED_KEY_CROSSOVER": 177380,
+          "RANK_SAMPLE": 198548
+        },
+        "deFamilyFEPercent": 40.78787878787879,
+        "meanCalibrationGain": 40,
+        "meanProcessCpuSeconds": 47.80625,
+        "meanProcessWallSeconds": 14.167664320010227
+      },
+      "10000-100-0-6-12": {
+        "segmentsByLength": [
+          43065,
+          0,
+          0,
+          0
+        ],
+        "meanSegmentLength": 1.0,
+        "longestActualSameArm": 5,
+        "initialArmsFE": {
+          "EDA": 860832,
+          "GA": 887488,
+          "DE_RAND_1": 814380,
+          "ACO": 833000,
+          "ABC": 842408,
+          "SHADE": 833000,
+          "DE_RAND_2": 821044,
+          "DE_RAND_TO_BEST_1": 851228,
+          "BIASED_KEY_CROSSOVER": 833196,
+          "RANK_SAMPLE": 864164
+        },
+        "deFamilyFEPercent": 39.328921397886916,
+        "meanCalibrationGain": 0,
+        "meanProcessCpuSeconds": 356.075,
+        "meanProcessWallSeconds": 237.50381230001804
+      }
+    },
+    "F2": {
+      "2000-20-0-0-12": {
+        "segmentsByLength": [
+          100,
+          4900,
+          0,
+          0
+        ],
+        "meanSegmentLength": 1.98,
+        "longestActualSameArm": 6,
+        "initialArmsFE": {
+          "EDA": 188356,
+          "GA": 195020,
+          "DE_RAND_1": 199136,
+          "ACO": 186984,
+          "ABC": 182084,
+          "SHADE": 206780,
+          "DE_RAND_2": 195412,
+          "DE_RAND_TO_BEST_1": 206192,
+          "BIASED_KEY_CROSSOVER": 170912,
+          "RANK_SAMPLE": 209524
+        },
+        "deFamilyFEPercent": 41.61616161616162,
+        "meanCalibrationGain": 59.8,
+        "meanProcessCpuSeconds": 47.521875,
+        "meanProcessWallSeconds": 12.151614360010717
+      },
+      "10000-100-0-6-12": {
+        "segmentsByLength": [
+          435,
+          21315,
+          0,
+          0
+        ],
+        "meanSegmentLength": 1.98,
+        "longestActualSameArm": 8,
+        "initialArmsFE": {
+          "EDA": 864360,
+          "GA": 870436,
+          "DE_RAND_1": 816732,
+          "ACO": 876316,
+          "ABC": 803208,
+          "SHADE": 849660,
+          "DE_RAND_2": 834176,
+          "DE_RAND_TO_BEST_1": 847308,
+          "BIASED_KEY_CROSSOVER": 796544,
+          "RANK_SAMPLE": 882000
+        },
+        "deFamilyFEPercent": 39.66329966329966,
+        "meanCalibrationGain": 0.8,
+        "meanProcessCpuSeconds": 380.246875,
+        "meanProcessWallSeconds": 251.66551378000295
+      }
+    },
+    "G": {
+      "2000-20-0-0-12": {
+        "segmentsByLength": [
+          7187,
+          781,
+          213,
+          128
+        ],
+        "meanSegmentLength": 1.1914791190275604,
+        "longestActualSameArm": 8,
+        "initialArmsFE": {
+          "EDA": 183652,
+          "GA": 215404,
+          "DE_RAND_1": 197372,
+          "ACO": 181692,
+          "ABC": 185612,
+          "SHADE": 193256,
+          "DE_RAND_2": 190316,
+          "DE_RAND_TO_BEST_1": 213052,
+          "BIASED_KEY_CROSSOVER": 206976,
+          "RANK_SAMPLE": 173068
+        },
+        "deFamilyFEPercent": 40.91919191919192,
+        "meanCalibrationGain": 36.6,
+        "meanProcessCpuSeconds": 47.05,
+        "meanProcessWallSeconds": 12.914160099986475
+      },
+      "10000-100-0-6-12": {
+        "segmentsByLength": [
+          36253,
+          2067,
+          518,
+          281
+        ],
+        "meanSegmentLength": 1.1008716991743144,
+        "longestActualSameArm": 9,
+        "initialArmsFE": {
+          "EDA": 854364,
+          "GA": 933744,
+          "DE_RAND_1": 822808,
+          "ACO": 818888,
+          "ABC": 794584,
+          "SHADE": 820064,
+          "DE_RAND_2": 816732,
+          "DE_RAND_TO_BEST_1": 876904,
+          "BIASED_KEY_CROSSOVER": 903168,
+          "RANK_SAMPLE": 799484
+        },
+        "deFamilyFEPercent": 39.52861952861953,
+        "meanCalibrationGain": 0,
+        "meanProcessCpuSeconds": 353.615625,
+        "meanProcessWallSeconds": 230.93008581999456
+      }
+    }
+  }
+}

@@ -383,7 +383,9 @@ public class MainMFEAMOPHOA {
 
   private static int tuningHash() {
     String tuningPath = System.getProperty(common.TuningConfig.CONFIG_PATH_PROPERTY, "");
-    return Objects.hash(tuningPath);
+    return Objects.hash(tuningPath,
+      Boolean.getBoolean(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY),
+      Boolean.getBoolean(TaskAllocationCoordinator.EXIT_CALIBRATION_EDA_PROPERTY));
   }
 
   private static MainArguments parseMainArguments(String[] args) {
@@ -893,7 +895,9 @@ public class MainMFEAMOPHOA {
         numSatellites,
         populationFactor,
         maxFes,
-        FIXED_INSERTION_MODE
+        FIXED_INSERTION_MODE,
+        Boolean.getBoolean(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY),
+        Boolean.getBoolean(TaskAllocationCoordinator.EXIT_CALIBRATION_EDA_PROPERTY)
       );
 
       validateParameters(numTasks, numSatellites, nPopHyb, gMax, nRun, crossRate);

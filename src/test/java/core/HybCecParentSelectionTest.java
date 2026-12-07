@@ -146,6 +146,35 @@ class HybCecParentSelectionTest {
   }
 
   @Test
+  void fixedEdaUsesTheUniformPoolsArmStreamAndChargesTheTailBatch() throws Exception {
+    long seed = 1138252824074005L; // The first uniform draw selects EDA.
+    RecordingEvaluator fixedEvaluator = new RecordingEvaluator(batch -> 10.0 + batch);
+    HybCec fixed = engine(13, new Random(91), fixedEvaluator);
+    var fixedTrace = fixed.runWithEdaFromUniformPool(seed).getParentSelectionTrace();
+
+    assertEquals(List.of(6, 6, 1), fixedEvaluator.batches);
+    assertEquals(SIZE, fixedTrace.initialEvaluations());
+    assertEquals(13, fixed.getState().getItera());
+    assertEquals(SIZE, fixed.getState().getNPop());
+    assertEquals(List.of(6, 1), fixedTrace.steps().stream().map(HybCec.ParentSelectionStep::updatedIndividuals).toList());
+    for (var step : fixedTrace.steps()) {
+      assertEquals(EDA, step.parent());
+      assertEquals(0, step.internalEvaluations());
+      assertEquals(1.0, step.edaProbabilityBefore());
+      assertEquals(1.0, step.edaProbabilityAfter());
+    }
+
+    RecordingEvaluator uniformEvaluator = new RecordingEvaluator(batch -> 10.0 + batch);
+    var uniformTrace = engine(13, new Random(91), uniformEvaluator)
+      .runWithParentSelection(HybCec.ParentSelectionRule.UNIFORM_POOL, seed).getParentSelectionTrace();
+    assertEquals(EDA, uniformTrace.steps().getFirst().parent());
+    assertEquals(0.1, uniformTrace.steps().getFirst().edaProbabilityBefore());
+    assertEquals(uniformTrace.taskSignature(), fixedTrace.taskSignature());
+    assertEquals(uniformTrace.populationSignature(), fixedTrace.populationSignature());
+    assertEquals(uniformEvaluator.chromosomes.subList(0, 2 * SIZE), fixedEvaluator.chromosomes.subList(0, 2 * SIZE));
+  }
+
+  @Test
   void tailUsesStableFitnessOrderAndEveryOriginalParentCompetes() throws Exception {
     HybCec engine = engine(8, new Random(91), new RecordingEvaluator(batch -> 0));
     HybCecState state = engine.getState();

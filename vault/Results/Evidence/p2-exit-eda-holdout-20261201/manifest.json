@@ -1,0 +1,669 @@
+{
+  "experimentId": "p2-exit-eda-holdout-20261201",
+  "gitHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "data": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-exit-eda-holdout-20261201\\data.csv",
+    "sha256": "adeabf2703826cc89530e902fa052101a73b7725ef63ca41dd77f69644defa5c"
+  },
+  "sourceData": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\results.csv",
+    "sha256": "adeabf2703826cc89530e902fa052101a73b7725ef63ca41dd77f69644defa5c"
+  },
+  "commands": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\commands.json",
+    "sha256": "7284ba94477e93ede6d4cbc6419ea35e93272a99327478d43606dbcf7ded3071"
+  },
+  "preflight": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\preflight.json",
+    "sha256": "258c1921ca9d4245875df075df3086a9cadbae3a521b9da882654320338b3154"
+  },
+  "holdoutRunner": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\run.py",
+    "sha256": "b6996e09ffcac7f4b4549081cf84c246f75020cb7b95bc9b1dc9a56cd9525a60"
+  },
+  "developmentReferenceCommands": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\commands.json",
+    "sha256": "68d9a8f5e668195aa56d28cde89060995cf2c50150397ba1362fd5e9a9968742"
+  },
+  "rawAuditRunner": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\run.py",
+    "sha256": "1599235363cd63fa33ffd7379274c17b7bd59938d0b6054042a19b0953c67ff5"
+  },
+  "checkedNewJvmRuns": 12,
+  "developmentCellsPooled": 0,
+  "inputState": {
+    "verifiedAgainstOriginalFrozenContractBeforeSubsequentBuild": 695,
+    "verifiedCurrentByteMatchesAtArchive": 682,
+    "rebuiltProductionClassesAtArchive": [
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\common\\EliteConfigArchive$ArchiveContext.class",
+        "testedSha256": "7b5b67ed24957a628fb8312235ceb19aaeca3bb32838deb1a0988ec41a8c5e6f",
+        "observedSha256AfterLaterBuild": "799b9f416df9f8183a79591d62a0e66f6fd1edc3ac98ae72854c0a78b7ff4cc0"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\common\\EliteConfigArchive.class",
+        "testedSha256": "966920921c9bed7e4c7c08074fc8cc056ea6cd00c0c84c29ee8096908be164cb",
+        "observedSha256AfterLaterBuild": "5f6ac2ec081c1cd4befb4a368b566c095d9aecc91648eda7cfde5698efba5a58"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\core\\HybCec.class",
+        "testedSha256": "d5ed117abf9cd45be2412d3aa929c10770ed642a081018d37aa43ee7313142eb",
+        "observedSha256AfterLaterBuild": "0b7bbe4163060a58c783e4cc8fce2509c9eb8d43c53fa75724fbb95dcb3d7ee1"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMOPHOA.class",
+        "testedSha256": "24a22f13b23d0a610947701f3b42d07541209e65873c7d166b01f3f0741cadb4",
+        "observedSha256AfterLaterBuild": "249b8001d437e33bf66afecb550d094e67ce213da2025a84c686e35b78e7b977"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleHybridConfig.class",
+        "testedSha256": "d40824997bafb4ed1194018d85d565174b780ab545f77ccffcc2af05f2f5cd9f",
+        "observedSha256AfterLaterBuild": "61d82cf70b4b8fab93db882f469eba5c1cb7d55b0d980e28ff7f286dbd66e0e1"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$1.class",
+        "testedSha256": "5c8d31eb88021146f74a3cf599af181c428b55f954a6fb3918aa68f9ece44dcc",
+        "observedSha256AfterLaterBuild": "ac2d31c851051bc0e6f4737471f5392b5632bcc8aa0ac2a7429b276a0bac5381"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$2.class",
+        "testedSha256": "90ef10594a36c2a8ad4082b4b6daddbdd814b3bc78306807134d7dbbe0deb51a",
+        "observedSha256AfterLaterBuild": "581be9b0aa69bd726b84c5ccbfcfe2f75f9ba9018534552d66106b403bd0907f"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$3.class",
+        "testedSha256": "e3d0da591a13e34bf6a77992f4029fc93a456c713fcc412a25f3b7632b83a8dc",
+        "observedSha256AfterLaterBuild": "c25651be06c1d37d3a9feb5f326e4bd9e6a38ebe03a24a3fa7671c796b7dc32e"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$4.class",
+        "testedSha256": "8b216ef87d5bc4ccaf01f7d7f06ddfc65a6310c8cc7a7a3318c7c62deee4a149",
+        "observedSha256AfterLaterBuild": "f2f4d52a3344437bfcaa5aa81500baca4f0af7cb4034068dcd0f3c7475c03f79"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$5.class",
+        "testedSha256": "91a7e6a311b112f62a72a1e1bd98108dbe8e8ed9cd0e64bdd6292c682ef5eb14",
+        "observedSha256AfterLaterBuild": "d8faac21d3872d20ddbab75813e7e7c1d36dac9d07057ad9f8df24bd5fe8e684"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$ConvergenceTrace.class",
+        "testedSha256": "8697135103c141e89bb9f8d87cf78d2fd6aec1923fdb755c205293ff69ba3ff4",
+        "observedSha256AfterLaterBuild": "60b4bebabf23a3fd3456c85c75b0c4798357b55eadbb494b834eb9058e814bbb"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$HybCecConfig.class",
+        "testedSha256": "1737e6408935629e615b816023ad55cf7ac9ded9d68e6cfb4ba707914ea52aeb",
+        "observedSha256AfterLaterBuild": "d56516fbd1d5e7b652a3f64081008495d908e233617537a45495d3413690c408"
+      },
+      {
+        "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator.class",
+        "testedSha256": "85ffde36e10321c66074e05d7d0850f1e53939117c89bf2f9e35f0e22aed012c",
+        "observedSha256AfterLaterBuild": "5a9c0a7a17fbe0628142bf931e1b3c379d4ad5983224726c2e8912b9d23cab77"
+      }
+    ]
+  },
+  "properties": {
+    "productionMergeSwitch": "coord.perSatelliteExitCalibration",
+    "holdoutTestExitSearchSwitch": "trial.fullEdaCalibration"
+  },
+  "seedMapping": {
+    "nativeTable": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "sha256": "3cbbdd92cdeb2646ca7fa52a6d51e0ba472fcd74576e4f1416b23d7cf559d1d6"
+    },
+    "fallbackTable": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\remapped\\scene-seeds-native290002.properties",
+      "sha256": "8ca100289637c5a125dc8b095159702f173a85c7a89ee776212a8b64a11ec35d"
+    },
+    "fallbackScene": "2000-20-0-0-12",
+    "nativeDonorRow": "2000-20-0-0-12-train",
+    "verifiedCopiedRows": 20,
+    "pairedPerRunSlots": [
+      16,
+      19
+    ],
+    "sharedActualSeedsAcrossBoth20SatelliteScenes": true
+  },
+  "audit": {
+    "entry": "Run the raw auditor TRIAL.audit(log, case) from the holdout runner and apply its pair(control,treatment) to both audited results",
+    "rawFields": [
+      "RunSeed",
+      "P1Terminal",
+      "ParentSelectionInit",
+      "ParentSelectionStep",
+      "TrialCalibrationFullEda"
+    ],
+    "contract": "same initial route signature, exit start snapshots, migration counts, paid phase FEs and candidate materialization counts within pairs",
+    "limitation": "migration counts and exit start snapshots are recorded; no exact migration sequence, intermediate legal score or CPU comparison"
+  },
+  "effects": {
+    "estimator": "100 times paired terminal integer difference divided by total scene priority, average over slots within scene then equal scene mean",
+    "allScenes": {
+      "scenes": 3,
+      "pairs": 6,
+      "distinctActualSeeds": 4,
+      "winsTiesLosses": [
+        4,
+        2,
+        0
+      ],
+      "equalSceneMeanDeltaPercentagePoints": 0.13604159766840374
+    },
+    "activeOnly": {
+      "scenes": 2,
+      "pairs": 4,
+      "distinctActualSeeds": 4,
+      "winsTiesLosses": [
+        4,
+        0,
+        0
+      ],
+      "equalSceneMeanDeltaPercentagePoints": 0.2040623965026056
+    },
+    "perScene": {
+      "2000-20-1-12-24": {
+        "pairs": 2,
+        "calibrationActive": false,
+        "integerDeltas": [
+          0,
+          0
+        ],
+        "meanIntegerDelta": 0,
+        "meanDeltaPercentagePoints": 0.0
+      },
+      "2000-20-0-0-12": {
+        "pairs": 2,
+        "calibrationActive": true,
+        "integerDeltas": [
+          32,
+          18
+        ],
+        "meanIntegerDelta": 25,
+        "meanDeltaPercentagePoints": 0.2244971264367816
+      },
+      "8000-80-0-0-12": {
+        "pairs": 2,
+        "calibrationActive": true,
+        "integerDeltas": [
+          114,
+          48
+        ],
+        "meanIntegerDelta": 81,
+        "meanDeltaPercentagePoints": 0.18362766656842963
+      }
+    },
+    "perPair": [
+      {
+        "scene": "2000-20-1-12-24",
+        "perRun": 16,
+        "seed": 1146114331680297,
+        "calibrationActive": false,
+        "controlLegalProfit": 10693,
+        "treatmentLegalProfit": 10693,
+        "possibleProfit": 10862,
+        "integerDelta": 0,
+        "deltaPercentagePoints": 0.0,
+        "initialParentEvaluations": 392000,
+        "calibrationParentEvaluations": 0,
+        "calibrationMaterializations": 0,
+        "reassignmentRounds": 2,
+        "acceptedMoves": 0
+      },
+      {
+        "scene": "2000-20-1-12-24",
+        "perRun": 19,
+        "seed": 1146114331680300,
+        "calibrationActive": false,
+        "controlLegalProfit": 10693,
+        "treatmentLegalProfit": 10693,
+        "possibleProfit": 10862,
+        "integerDelta": 0,
+        "deltaPercentagePoints": 0.0,
+        "initialParentEvaluations": 392000,
+        "calibrationParentEvaluations": 0,
+        "calibrationMaterializations": 0,
+        "reassignmentRounds": 2,
+        "acceptedMoves": 0
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 16,
+        "seed": 1146114331680297,
+        "calibrationActive": true,
+        "controlLegalProfit": 6422,
+        "treatmentLegalProfit": 6454,
+        "possibleProfit": 11136,
+        "integerDelta": 32,
+        "deltaPercentagePoints": 0.28735632183908044,
+        "initialParentEvaluations": 392000,
+        "calibrationParentEvaluations": 196000,
+        "calibrationMaterializations": 20,
+        "reassignmentRounds": 9,
+        "acceptedMoves": 71
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 19,
+        "seed": 1146114331680300,
+        "calibrationActive": true,
+        "controlLegalProfit": 6489,
+        "treatmentLegalProfit": 6507,
+        "possibleProfit": 11136,
+        "integerDelta": 18,
+        "deltaPercentagePoints": 0.16163793103448276,
+        "initialParentEvaluations": 392000,
+        "calibrationParentEvaluations": 196000,
+        "calibrationMaterializations": 20,
+        "reassignmentRounds": 11,
+        "acceptedMoves": 74
+      },
+      {
+        "scene": "8000-80-0-0-12",
+        "perRun": 16,
+        "seed": 1351318495282712,
+        "calibrationActive": true,
+        "controlLegalProfit": 22862,
+        "treatmentLegalProfit": 22976,
+        "possibleProfit": 44111,
+        "integerDelta": 114,
+        "deltaPercentagePoints": 0.2584389381333454,
+        "initialParentEvaluations": 1470000,
+        "calibrationParentEvaluations": 735000,
+        "calibrationMaterializations": 75,
+        "reassignmentRounds": 24,
+        "acceptedMoves": 261
+      },
+      {
+        "scene": "8000-80-0-0-12",
+        "perRun": 19,
+        "seed": 1351318495282715,
+        "calibrationActive": true,
+        "controlLegalProfit": 22840,
+        "treatmentLegalProfit": 22888,
+        "possibleProfit": 44111,
+        "integerDelta": 48,
+        "deltaPercentagePoints": 0.10881639500351387,
+        "initialParentEvaluations": 1470000,
+        "calibrationParentEvaluations": 735000,
+        "calibrationMaterializations": 75,
+        "reassignmentRounds": 24,
+        "acceptedMoves": 225
+      }
+    ]
+  },
+  "cases": [
+    {
+      "scene": "2000-20-1-12-24",
+      "perRun": 16,
+      "mode": "full-u10",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "2000-20-1-12-24",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1146114331680297"
+      },
+      "sourceSeedRow": "2000-20-1-12-24",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "initialSolves": 20,
+      "exitSolves": 0,
+      "rawStepCount": 1980,
+      "manualPreflight": true,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r16__full-u10.log",
+        "sha256": "a877a4755242455aabc38a463435d590ab4c280e6bbfc7a895bfe415002cc569"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r16__full-u10.json",
+        "sha256": "b93bc25e489d558c18565127e694bddf586a862e426349c3cb6c8d75f0861cad"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r16__full-u10.process.json",
+        "sha256": "a0db9335cd0f4ff6b5ccfa11d74ad3ef95dd69e7c4ea38ed5bb43dce9e19e6a5"
+      }
+    },
+    {
+      "scene": "2000-20-1-12-24",
+      "perRun": 16,
+      "mode": "full-eda",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "2000-20-1-12-24",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1146114331680297"
+      },
+      "sourceSeedRow": "2000-20-1-12-24",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "initialSolves": 20,
+      "exitSolves": 0,
+      "rawStepCount": 1980,
+      "manualPreflight": true,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r16__full-eda.log",
+        "sha256": "ce15e6e3f49da73b6d494f49c29ac59916cbba759dff61a34bc11b3185334cf8"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r16__full-eda.json",
+        "sha256": "045459fa2cd3277d2435113ce2edf8386cc14af6532641d74c3f6ccb03e49ddb"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r16__full-eda.process.json",
+        "sha256": "b46bdb1f608d623d9577877de33a69bc45809b5538ab12c5a51cb6052f5c756c"
+      }
+    },
+    {
+      "scene": "2000-20-1-12-24",
+      "perRun": 19,
+      "mode": "full-u10",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "2000-20-1-12-24",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1146114331680300"
+      },
+      "sourceSeedRow": "2000-20-1-12-24",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "initialSolves": 20,
+      "exitSolves": 0,
+      "rawStepCount": 1980,
+      "manualPreflight": true,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r19__full-u10.log",
+        "sha256": "2b336a87c61eb2bfab1acf86b1ae86479d55f4a251f7b1222ba7994830538c17"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r19__full-u10.json",
+        "sha256": "693f61dd80be55de9c822a22aebc22cccdf02b3e429b7cedd758afb3be50f4b6"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r19__full-u10.process.json",
+        "sha256": "7b9eea05f37844323602dfea6cf6886e831d241d2b7016d13ac0db130b2e0a76"
+      }
+    },
+    {
+      "scene": "2000-20-1-12-24",
+      "perRun": 19,
+      "mode": "full-eda",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "2000-20-1-12-24",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1146114331680300"
+      },
+      "sourceSeedRow": "2000-20-1-12-24",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "initialSolves": 20,
+      "exitSolves": 0,
+      "rawStepCount": 1980,
+      "manualPreflight": true,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r19__full-eda.log",
+        "sha256": "ec444080ddf961ff693ea222a473a6258c5be13d212119779d63c68b75908f33"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r19__full-eda.json",
+        "sha256": "e44515f3831de963325cece1466bc15c4e0c551d1bba9604ed10cd2e8479fa27"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-1-12-24__r19__full-eda.process.json",
+        "sha256": "ebac318a8c40a5e94987f8163f34b9e03fb60946e46ff1068b3bd7745777a184"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 16,
+      "mode": "full-u10",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "2000-20-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1146114331680297"
+      },
+      "sourceSeedRow": "2000-20-0-0-12-train",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\remapped\\scene-seeds-native290002.properties",
+      "initialSolves": 20,
+      "exitSolves": 20,
+      "rawStepCount": 2960,
+      "manualPreflight": true,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r16__full-u10.log",
+        "sha256": "c4a7d04b1642058e798cae4f6cce53a0743d260e87543899325820d116e4d2a7"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r16__full-u10.json",
+        "sha256": "7e760f68a78057a37df91d934ece58c76374dd6338f17450835001c967c76372"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r16__full-u10.process.json",
+        "sha256": "ea3a0fe40385193964432f83916375e5c82e094d896390557fb9bd01ee444605"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 16,
+      "mode": "full-eda",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "2000-20-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1146114331680297"
+      },
+      "sourceSeedRow": "2000-20-0-0-12-train",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\remapped\\scene-seeds-native290002.properties",
+      "initialSolves": 20,
+      "exitSolves": 20,
+      "rawStepCount": 2960,
+      "manualPreflight": true,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r16__full-eda.log",
+        "sha256": "d40770967026c9bd44bd2ff89cdf2b57ff61ac8a5ee38d69d10713197bbd87fc"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r16__full-eda.json",
+        "sha256": "f587c380058eb3bdfe9e70acb14203123ff0bae9ff11941f5620c473d760ac92"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r16__full-eda.process.json",
+        "sha256": "ef08000ef8a4bd96cafcebb2bc1ab519647f6747352d1de88ecd136550ecee41"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 19,
+      "mode": "full-u10",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "2000-20-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1146114331680300"
+      },
+      "sourceSeedRow": "2000-20-0-0-12-train",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\remapped\\scene-seeds-native290002.properties",
+      "initialSolves": 20,
+      "exitSolves": 20,
+      "rawStepCount": 2960,
+      "manualPreflight": true,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r19__full-u10.log",
+        "sha256": "76efd76d1a7829b0654823af08c3943877f8cdc5f8c24845b4206b3278bca70f"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r19__full-u10.json",
+        "sha256": "50f22f40f9f5356ea692e91555b300cbb1bbcd93726906ceadf782a9680ce2ec"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r19__full-u10.process.json",
+        "sha256": "984d21e7d4f8ffc73e28a6efb2ed04a30a8164297a94327f2d28a5ae525831c1"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 19,
+      "mode": "full-eda",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "2000-20-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1146114331680300"
+      },
+      "sourceSeedRow": "2000-20-0-0-12-train",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\remapped\\scene-seeds-native290002.properties",
+      "initialSolves": 20,
+      "exitSolves": 20,
+      "rawStepCount": 2960,
+      "manualPreflight": true,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r19__full-eda.log",
+        "sha256": "8f4e0b385eea503c55a5e6b2fa4921e82cefa6b003b853b139d7915acc6a0673"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r19__full-eda.json",
+        "sha256": "c520972b5a2bdad4ecaba7c4c064f0b83e7fbf917baff8997b2d11d054c6358d"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\2000-20-0-0-12__r19__full-eda.process.json",
+        "sha256": "25a40a1407c72c63787818c8b9e62572d0b15db13131c63d05b9a5a20d640e90"
+      }
+    },
+    {
+      "scene": "8000-80-0-0-12",
+      "perRun": 16,
+      "mode": "full-u10",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "8000-80-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1351318495282712"
+      },
+      "sourceSeedRow": "8000-80-0-0-12",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "initialSolves": 75,
+      "exitSolves": 75,
+      "rawStepCount": 11100,
+      "manualPreflight": false,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r16__full-u10.log",
+        "sha256": "8efba34512afef5c8b3ad829c27f116eccfc59c5f1c550952599bdaa3680e0e3"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r16__full-u10.json",
+        "sha256": "ef4c021196f06a3737e256b4de3e7230b6719e5e0b63beb2d571ddf325f08bb5"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r16__full-u10.process.json",
+        "sha256": "20d8bef15c658282b9d45fb8f4f167df7afc1da1c95545740b724c8e86130ce4"
+      }
+    },
+    {
+      "scene": "8000-80-0-0-12",
+      "perRun": 16,
+      "mode": "full-eda",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "8000-80-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1351318495282712"
+      },
+      "sourceSeedRow": "8000-80-0-0-12",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "initialSolves": 75,
+      "exitSolves": 75,
+      "rawStepCount": 11100,
+      "manualPreflight": false,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r16__full-eda.log",
+        "sha256": "78e1b7b7b03577974fd4b231bec701749d735c44dc630cd24f727fb3e12d0392"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r16__full-eda.json",
+        "sha256": "b03a12ca876679c158b391df8ed6d28e99d87b89c3a1f9bf1ab66b2e1198df95"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r16__full-eda.process.json",
+        "sha256": "bd6b0a15ae9c3005802bac01b8eeb4f3d353dd03716d1c6c4d8892bc493d59a5"
+      }
+    },
+    {
+      "scene": "8000-80-0-0-12",
+      "perRun": 19,
+      "mode": "full-u10",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "8000-80-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1351318495282715"
+      },
+      "sourceSeedRow": "8000-80-0-0-12",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "initialSolves": 75,
+      "exitSolves": 75,
+      "rawStepCount": 11100,
+      "manualPreflight": false,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r19__full-u10.log",
+        "sha256": "7ecc70eaacd3827b35d07364eca9ad253a4774bb75e953e476d0f5be8d254f63"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r19__full-u10.json",
+        "sha256": "ca5505cfba4ddd507d29d6b6062efa53c85568e7bf3a10bb9a7587c7342202ea"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r19__full-u10.process.json",
+        "sha256": "a8a9d3515c8eff95c9dff24dcc7cd54ff197a47182dee8802b89252ea13e6172"
+      }
+    },
+    {
+      "scene": "8000-80-0-0-12",
+      "perRun": 19,
+      "mode": "full-eda",
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "8000-80-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1351318495282715"
+      },
+      "sourceSeedRow": "8000-80-0-0-12",
+      "seedTablePath": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+      "initialSolves": 75,
+      "exitSolves": 75,
+      "rawStepCount": 11100,
+      "manualPreflight": false,
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r19__full-eda.log",
+        "sha256": "52f4713f6801ffe839e6962eb17fe590fce27da283510d944361d6801107c260"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r19__full-eda.json",
+        "sha256": "1a5fdf8ed76dc2e3d19fb8e5553a54b1e183b9e584a26a829f501f04a982eede"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-exit-eda-holdout-20261201\\8000-80-0-0-12__r19__full-eda.process.json",
+        "sha256": "eb198e3172e9c1e2561efc5d8a21df925218c64ad27c6e4180a67fdb7244adf2"
+      }
+    }
+  ]
+}

@@ -12,6 +12,7 @@
 | AlgorithmParameterValidator.java | `AlgorithmParameterValidator` | 通用参数校验工具，提供种群、适应度、索引、边界、配置、随机数生成器的守卫检查 |
 | BoundaryHandler.java | `BoundaryHandler` | 多策略边界修复工具（裁剪、中点、反射、折叠、随机、收缩），含 PSO 速度/位置修复 |
 | ConfigStringUtils.java | `ConfigStringUtils` | 数组与逗号分隔字符串之间的序列化/反序列化工具 |
+| EliteConfigArchive.java | `EliteConfigArchive`, `ArchiveContext` | 读写 6D 精英配置。整批接受、逐星接受及逐星接受加退出 EDA 按模式隔离实例键。开启 EDA 时增加 `exitCalibrationEdaPolicy=unscheduledAssigned`，区分旧版全星 EDA 归档。六参构造器沿用原模式，七参构造器不启用退出 EDA |
 | FastGaussian.java | `FastGaussian` | opt-in Gaussian 采样器；仅当 `autohyb.fastGaussian=true` 时由算法热路径调用，默认不影响 `Random.nextGaussian()` |
 | HybridInitial.java | `HybridInitial` | 当前 6D 纯语义全局混合配置初始化器，供外层 MFEA 自动设计生成初始种群，插入策略固定为 GREEDY |
 | RandomProvider.java | `RandomProvider` | 线程安全、确定性随机数提供器，固定种子(42)保证实验可复现 |

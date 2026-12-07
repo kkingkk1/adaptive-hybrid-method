@@ -1,0 +1,2309 @@
+{
+  "experimentId": "p2-phenotype-routing-20261201",
+  "checkoutHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "frozenRuntimeHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+  "data": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-phenotype-routing-20261201\\data.csv",
+    "sha256": "42dceae72f24bf08a4e4809e0923ba09d93fb79893dd259708c66261708ff062"
+  },
+  "sourceData": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\results.csv",
+    "sha256": "42dceae72f24bf08a4e4809e0923ba09d93fb79893dd259708c66261708ff062"
+  },
+  "runnerSummary": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\summary.json",
+    "sha256": "4aaa2e493adf7f5d2055242c3840ddf3f5a996855b7270b6d9bb8eaed53c83b7"
+  },
+  "commandContract": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\commands.json",
+    "sha256": "ae0abe7801d7ed917e8ec25f307898b6f4426b015ee77933a206056d4e015ebb"
+  },
+  "auditAmendment": {
+    "priorManifest": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\commands-before-audit-fix.json",
+    "priorManifestSha256": "19c0960e2f3680eec8431559d32fcabfd42f5a7be273b8ded3578bc033dd8172",
+    "priorRunnerSha256": "cfb1b5b03878ec98efa105dcaee601ce68618344f058d8a606cce9eae1736936",
+    "updatedRunnerSha256": "c89621d1843cb53e396d18824d76035ddadb7efaad976f7693c69029444f3921",
+    "reason": "The inherited seed parser matched only the old table basename. Re-audit completed matching JVM attempts with the expected new basename."
+  },
+  "analysisSource": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\analyze.py",
+    "sha256": "b47d6364190dec9d76bf2e11af9a5b06170691381f892f0ba070e4d56a67aa53"
+  },
+  "analysisCommand": [
+    "C:\\Users\\a_wei\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\analyze.py"
+  ],
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "verifiedFrozenInputs": 777,
+  "fixture": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\fixture-01.log",
+    "sha256": "369aedd8aaf501dafc0ec99b521cded4a1f6cc330ff345d4599cc1045cf4c001"
+  },
+  "preflight": {
+    "status": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\batch-status.json",
+      "sha256": "8dd7b6b4b1f69479e3e96f3dfadbe6b78bc96e60e74612bd25801c5e8e571d88"
+    },
+    "preflight": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\preflight.json",
+      "sha256": "9218c748ae5ee044646e11b92ae32bd4f0cc797a7579d3e469861d18f8e7d997"
+    },
+    "manual": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual.json",
+      "sha256": "c86c9c9e3c19f7a7c23e90b3cf9a62b15df19327d62fc053845bf04244045af0"
+    },
+    "manualCases": [
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 5,
+        "seed": 3107233381930019545,
+        "mode": "U10",
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__U10__try01.log",
+          "sha256": "7a24076f66a713e46770efbd85f12b8138311d0c1cdf48dca1a37e01dfbb4ca9"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__U10.json",
+          "sha256": "6d5500f748efd1573b6f2d2c779cead16a5eeaab3982c31e6f546a47e5dae5dc"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__U10__try01.process.json",
+          "sha256": "2d9b5376199c1956cdc1900209ae561edeba72d7159f268ad8729052cb240e17"
+        }
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 5,
+        "seed": 3107233381930019545,
+        "mode": "G",
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__G__try01.log",
+          "sha256": "cdd6ad9eec6352e828105659bed763d5e968ee4be4582f5dae794b070562ee9b"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__G.json",
+          "sha256": "30815bc73b0debe59f082b058f449171c8a3a07d41a226454d4815c318ec72ab"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__G__try01.process.json",
+          "sha256": "e474c0d654f01d486e5e5ac0d490f4daebed7e0d22ba062d2ed210f41cf9b4de"
+        }
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 5,
+        "seed": 3107233381930019545,
+        "mode": "P",
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__P__try01.log",
+          "sha256": "900f8783bcf1b647c04aaccc00ed84cb0732bd7fc6346e75c4d8b31cf5a39f0e"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__P.json",
+          "sha256": "edd20c9ec51bcbfc1309cae9b3670802ac9952e43b6ecf7642e2e209a752acc7"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__P__try01.process.json",
+          "sha256": "c07cd2919c29c9dc46405d6786fe8b8dfbc22410096edee08c958cc0849f93a0"
+        }
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 5,
+        "seed": 3107233381930019545,
+        "mode": "S",
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__S__try01.log",
+          "sha256": "c19e51fe5dddd2e573f95ec5a084312c351e0affb4bd20e1274b12312ccb61fd"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__S.json",
+          "sha256": "8c48bc8cc579d5a723c7495fb5a682052a4d9faef9a7e4b3ddded43bdcd54d50"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__S__try01.process.json",
+          "sha256": "7ee7b358fff9fa236ec2a292122c3b6c8209e42f10fbf3e781855bd17032d633"
+        }
+      }
+    ]
+  },
+  "rebuild": {
+    "record": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\rebuild.json",
+      "sha256": "9841afed98b5fafb2e49ed0baa2658197232dd0d6f74e64eef4c8381a7d4023e"
+    },
+    "buildLog": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\rebuild-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "classHashes": {
+      "core/HybCec$FitnessEvaluator.class": "2db9902aef8ed6b80c88a984d1fbb6b20f94ae0ccbe8a33a3672e3e2352ee349",
+      "core/HybCec$HybCecPopulationSetter.class": "a1e38f60e529fce21d2085b7e7cb60efc67dca3cf87cd1164d2c6d6ff3869763",
+      "core/HybCec$HybResult.class": "56081a14edff182aacc1ac0ec346bf4ac3f46e0187f248f56c18cbfa0886b692",
+      "core/HybCec$IntegerProfitCredit$Call.class": "dfc2c412208aa699564f7d6a270ddf4c918219dbf9ad62be603846b479b12c54",
+      "core/HybCec$IntegerProfitCredit.class": "ac73abb8dbd7134a64f50d5c04bae3b29a00d717434dbac75895fa127fe75083",
+      "core/HybCec$ParentSelectionContinuation.class": "7492b35add1012107665f318df9d9ba1d366456e89f7719c303206c67547684b",
+      "core/HybCec$ParentSelectionRule.class": "d15af91a0692af1ee103ee8f9edcbb81cee876be968ec6277fa14ecae0885987",
+      "core/HybCec$ParentSelectionStep.class": "af05a641b72f9e363b392f8ee0afe2e4b59f635d6232d093dbfa86586f5d31c1",
+      "core/HybCec$ParentSelectionTrace.class": "f48563d1b6e81a9a986ad60bcac3882860124fc505ea39aafdbd5db2beef6559",
+      "core/HybCec.class": "697b168eceaf5bf41dc43fd2deb887fd1014e607b05fffc8530f34392dd9ee3b",
+      "core/InitialPhenotypeProbe$Batch.class": "f4b86f3c449b3d55b982d6a9b04f945412312fd30806bfe990dbe5af6c5c17b6",
+      "core/InitialPhenotypeProbe$Shape.class": "bec63852c8be1bc9f40bfd1cda35980a89d204895e20722dbf88d1e502fe5e32",
+      "core/InitialPhenotypeProbe$VectorValue.class": "5a66bea8fa03430f34eb06223273ad60a76a7c55c8742ab21185d31b33f0b888",
+      "core/InitialPhenotypeProbe.class": "84cb10ef99108900fd510a79af9e473615de9d3b7a5e1892cbf33d79d314bbba",
+      "core/ProbeContractCheck.class": "47ceb2e3eae37142ec4c0e10ffc72d34946cd9b555386de47c79e2d01a99f7ac",
+      "main/TaskAllocationCoordinator$1.class": "fbb1db66ed02e5cc2c6b999fe1a2991b822571f3098f6b7f518145d33a4f8540",
+      "main/TaskAllocationCoordinator$2.class": "7e1ffa321cdaf0c9b583def5cab1397ff95987d43bac47d8ba1dc9b4d77bcf6b",
+      "main/TaskAllocationCoordinator$3.class": "6862396f5c1c9f22f59a468b00a93096c53188d719d14854e9f6e544f0ef2e3a",
+      "main/TaskAllocationCoordinator$4.class": "050a749215836b986ad8c9b38b9a1e3ad0c45d9e6cc367110d6b1dc376dd3fd5",
+      "main/TaskAllocationCoordinator$5.class": "800f195f04168fe5c84f27d3dfab9b2204e7cd0774a3e85902afd0ae20412bb2",
+      "main/TaskAllocationCoordinator$ConvergenceTrace.class": "0068d5abf4f0dbf8ae7fcfa7f850f577589647087cf90dbddb3a6a955f32fe97",
+      "main/TaskAllocationCoordinator$HybCecConfig.class": "1205f2d2ad21417c5199650759662a76e3b70b825346eb631301072ca7669159",
+      "main/TaskAllocationCoordinator.class": "8eb8801a4a8a8df8597bbea7cc22b7faa160b2b5a5fd1c920b34f28b32224731",
+      "utils/PlanUtils$PlanResult.class": "6e35c790f5bd3e8e8474f0d9d95dc41c15b961fbac665db4c819d8db70a314a6",
+      "utils/PlanUtils$ScheduleSnapshotResult.class": "fffc2f5dc2e18b8063bf9061d79114b3c8f4f52764b00dc0df3dda391dcd8fa2",
+      "utils/PlanUtils$SnapshotReplayScratch.class": "4999c018432a74a9cc5694b6e982c7f7e99840f5a91b5bf74661e8df296e1690",
+      "utils/PlanUtils$TaskIdMarker.class": "3c115e33a884fedd18b993c19c4cfb141081543bf26ea556c29ad8af008b6833",
+      "utils/PlanUtils$VectorScheduleObserver.class": "ea7c90d48d83bcd93fae2f1dee5f6c335b9c56b2de4ed76c22c3beb7d89eec12",
+      "utils/PlanUtils$WindowPreferenceSummary.class": "0fbe2a2b31f4da45b842442cbd7ce84b888383e66c784be2622704b22ad12af8",
+      "utils/PlanUtils.class": "e1f1895188a2eabf51a2364ca8e01fc057f067d77243a32486d932d2cfd0ab6c"
+    }
+  },
+  "seedTable": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\scene-seeds.properties",
+    "sha256": "384e9d2421e3bda229c65088fe698888701de574745c8cf059c2880aab80385b"
+  },
+  "seedsByPerRun": {
+    "5": 3107233381930019545,
+    "6": 2282188117049475959,
+    "7": 913886061534738831,
+    "8": 1245277580324150667,
+    "9": 4102075528550436875
+  },
+  "parameters": {
+    "modes": {
+      "U10": "PER_STEP",
+      "G": "INTEGER_GAIN",
+      "P": "PHENOTYPE_GRACE",
+      "S": "PHENOTYPE_SWITCH"
+    },
+    "arms": [
+      "EDA",
+      "GA",
+      "DE_RAND_1",
+      "ACO",
+      "ABC",
+      "SHADE",
+      "DE_RAND_2",
+      "DE_RAND_TO_BEST_1",
+      "BIASED_KEY_CROSSOVER",
+      "RANK_SAMPLE"
+    ],
+    "population": 196,
+    "initialBudget": 19600,
+    "calibrationBudget": 9800,
+    "workers": 4,
+    "screen": {
+      "deltaPoints": 0.2,
+      "minWins": 8,
+      "minSceneDeltaPoints": 0,
+      "maxEqualSceneProcessCpuPercent": 5,
+      "maxSceneProcessCpuPercent": 10
+    }
+  },
+  "cases": [
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 5,
+      "seed": 3107233381930019545,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__G__try01.log",
+        "sha256": "83cf0141df0672a0fa4d67a50b7af924695e8861fa87d684558b2ea8274cd393"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__G.json",
+        "sha256": "e3490cb4afd2ee70ba5211c43d8d5ad4c701df45b0f269d4918bea4c6720037e"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__G__try01.process.json",
+        "sha256": "54fbd209620874a11aefb214fe76768e22cbefe842c2f0ba96555b7fe450415e"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 5,
+      "seed": 3107233381930019545,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__P__try01.log",
+        "sha256": "7102b31ca5925ec02682ff97405bbee642ac46780e964572dc54822c7770c9d1"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__P.json",
+        "sha256": "bda96cd7e27291c0a8a30c00d22a7ee44826724a56fd2adc190f0cf8a2eec0db"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__P__try01.process.json",
+        "sha256": "dcb2f76b07c913b5d18a56500fa8339e985e7f371e67c924fd97ff13a5da3174"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 5,
+      "seed": 3107233381930019545,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__S__try01.log",
+        "sha256": "804feee96d713f837525acf50d35442bcba78c89ed69af25a2bf5a47308947be"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__S.json",
+        "sha256": "c886c041053782dc7d3fe6d462d57443194e3caad9ee2934559583a8a2677759"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__S__try01.process.json",
+        "sha256": "113d57e634acf6f2b981806a017a0a544dfe8ef3d5227688223349a238b6b775"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 5,
+      "seed": 3107233381930019545,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__U10__try01.log",
+        "sha256": "5e8d25960b2e0600636fa2e644d45253ebdc188d4805ea10a29f61ea5bed41af"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__U10.json",
+        "sha256": "21118d8e7e429ccc3e384ca7831dc0503c0ebcb3e80164467a6cefdc45185faf"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r5__U10__try01.process.json",
+        "sha256": "de0f932fe400bc6be4b2153c8c32ffebb455bd2068e52005ee92c4ea3bb5b370"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 6,
+      "seed": 2282188117049475959,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__G__try01.log",
+        "sha256": "b31c51df8bb1cc781f07da3e2188b39036b4571b8eb3c967a089793093b671ad"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__G.json",
+        "sha256": "21cd5bf65e30fc8135bd416d2050f1fb4d45f9b42b8b9bf500e5b68c092c14d5"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__G__try01.process.json",
+        "sha256": "ec685b3f7f7c02449999b667d41021052c7cd59afea055b113d6de551a7c2615"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 6,
+      "seed": 2282188117049475959,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__P__try01.log",
+        "sha256": "f40b47a9df00f674ea181334ff0bf30dd542758487b25a025805e3b4ce87047b"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__P.json",
+        "sha256": "ce2f48f995e204606f6c3d2585d8082770ab82fb55ed11c72f39003455353589"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__P__try01.process.json",
+        "sha256": "37eb84ec6a1a424323e87c53a0dbdb99388f1026a70c6e0f66de32467d70db05"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 6,
+      "seed": 2282188117049475959,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__S__try01.log",
+        "sha256": "e17f052fc7cc6b92ff9705fa8d73e68ef224b1efe6b634d5cf696f5354cf5f22"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__S.json",
+        "sha256": "79d0793900ac0639effbd160d78875936162d8cef0127949e96f63e81ce50988"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__S__try01.process.json",
+        "sha256": "993a5be6823b54a4b55080f183e69b3c70fc9e178622a014f9c173d3e2ffe56d"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 6,
+      "seed": 2282188117049475959,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__U10__try01.log",
+        "sha256": "3bae8181d300cb1eb5fef6d9f08bb4e82e1f0e3a29caffaece1f703bc85a1e41"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__U10.json",
+        "sha256": "29a6ad39e85ee639385215a822b5eaf664eb61895b0052e4f94d9ec42a85e505"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r6__U10__try01.process.json",
+        "sha256": "c3defc70a2767996127fd5988cd04c8f8c5a19baab7fdfb8c0e48e05a1938622"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 7,
+      "seed": 913886061534738831,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__G__try01.log",
+        "sha256": "365191b6296e54692b823f8c6785bff162c20db3137f932c1fc836f91b7df1e2"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__G.json",
+        "sha256": "6b2c9754f95a52216fbc48fd4b70750b9c1039258bff7a3e9ae21dfc702df1ed"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__G__try01.process.json",
+        "sha256": "c41e7b21fac4a9e7dada0235e3f7deb67517acd8f3001cf248b4cb168cc73e1d"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 7,
+      "seed": 913886061534738831,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__P__try01.log",
+        "sha256": "5c73c12b6788d6cbde5ac8f6ad1e4b199c8c95e776869edfacf1def87bde38bd"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__P.json",
+        "sha256": "0d54b01d2220cb9698178c811d50dec714ebe0a9edc94488ddd0a009718dbd15"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__P__try01.process.json",
+        "sha256": "9f33e843c5e94982297418972a974956f998c2426866d2b777f207c8f1b2c9e0"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 7,
+      "seed": 913886061534738831,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__S__try01.log",
+        "sha256": "995a4aa2e504d66e0f42e5c531cafed12fcd12da813fae7680c030f8a3bf1350"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__S.json",
+        "sha256": "6d6c9eb9e0ad77c577079b88ff1faaa9910f66bcc3195a44948ac7c6242bd4b7"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__S__try01.process.json",
+        "sha256": "a35c2e21f48448192d70996c4c1bbfe7c2931b6d6063c85f876b91444f42fad3"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 7,
+      "seed": 913886061534738831,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__U10__try01.log",
+        "sha256": "b430e3cb4a5876929c91331c56a4105a31d61b6aa348cea507cac42b783feb2f"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__U10.json",
+        "sha256": "aaa0ae022977ce356032fda92126b9b6e46de76530a291c363f255a7f5ada7e8"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r7__U10__try01.process.json",
+        "sha256": "0105e2e7ff6d5d48fac9adb2188a2f57aebfb222fea65e9cef0e142bd984d499"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 8,
+      "seed": 1245277580324150667,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__G__try01.log",
+        "sha256": "59f77d49fcf7d92eed795132b924b28dcc6c5fa555778bfd69498b2c1584d275"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__G.json",
+        "sha256": "3fc6da85048fe63a78714df139a24e455736661b5420968cc3a9369758b060f4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__G__try01.process.json",
+        "sha256": "358bffd02448872642831a9df35e6937d779494d5c51b7aab98386d5260ad54a"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 8,
+      "seed": 1245277580324150667,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__P__try01.log",
+        "sha256": "587528eda9f31d3e23d7e37375ed8df39e71d5a5a8dc624363dd134954a42d0d"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__P.json",
+        "sha256": "213fac95e1234aaa9c745e3822088a58c64c33b8fe03cb921f7d5e0a59855ef4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__P__try01.process.json",
+        "sha256": "d9b144c450e41f6c741b9f4a9486e92547bbdc1c71879e87ef6bcf7784ccd4c1"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 8,
+      "seed": 1245277580324150667,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__S__try01.log",
+        "sha256": "11052fcd9c3ab585f4ef7f058eefee116f79cdeab182b52b29429ca8d00402de"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__S.json",
+        "sha256": "1af63547ace74c6af162b64a9c9e59cae984a277f7f3abe4ef7c7f044a37da0a"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__S__try01.process.json",
+        "sha256": "5d82b9d662e0befff583935f75a5aac728004b4700467d8d8bbbe98e4bec6314"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 8,
+      "seed": 1245277580324150667,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__U10__try01.log",
+        "sha256": "9f90e17e8a5d4a3c09fdedeed70428323e01b1b2f44cb58c354ec4f2308b8d61"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__U10.json",
+        "sha256": "b303a45bdbf126d1e3934f0cf67c09acabbce1e82d0ac02721125f90c90fb9a2"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r8__U10__try01.process.json",
+        "sha256": "13e8bde6d9501f7634ad313ac29571525cc5a59f33b5e4c724d3fa7cf9aeb6b0"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 9,
+      "seed": 4102075528550436875,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__G__try01.log",
+        "sha256": "a0c86726975390791411708ecc0ee9f192093ebb53e759a4147883ba0e9e2386"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__G.json",
+        "sha256": "b7c94fc0b1e97ea2355bd09c040c15200864c84de8a679841014b624434fd2f4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__G__try01.process.json",
+        "sha256": "3d6f80b7af1eed2c68585cf98d65a4cab311716986abddf5efff51f457bd7471"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 9,
+      "seed": 4102075528550436875,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__P__try01.log",
+        "sha256": "974fd176e81d2ddb0945db8c610024a384800d85ebd4c80650550af32f7a676f"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__P.json",
+        "sha256": "17b26d63afc569547b0c0a136ed329643c6c66b8f951581710f0693c99c94e8e"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__P__try01.process.json",
+        "sha256": "352a01f619a27601083ba8d6f3fb9b978a8265c42bf464a31311fdab772986bf"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 9,
+      "seed": 4102075528550436875,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__S__try01.log",
+        "sha256": "dc9674fcbfaa672b95bf5d7ace47e0ed499db2dfd7ad0bcaae4587ad8ca013d4"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__S.json",
+        "sha256": "b99b352e09660ef9a85b079f7587d6b0546baadc1173c9dc0f444d866e440afa"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__S__try01.process.json",
+        "sha256": "99b822671b990fb5a4d40ce66cfdeb9d5199e6284051a360038eaaa1c17c2cad"
+      }
+    },
+    {
+      "scene": "10000-100-0-6-12",
+      "perRun": 9,
+      "seed": 4102075528550436875,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__U10__try01.log",
+        "sha256": "410a2c1643b1fcfeed38df78cb27dcb3b80d03a887d043b0596207efc2278c5f"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__U10.json",
+        "sha256": "18c85aeabc101eac983ba4f8876643b8374b8d173cae3713459377210c793910"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\10000-100-0-6-12__r9__U10__try01.process.json",
+        "sha256": "aefc64c076ef12185ac903d5b2de6c451be3f79958286ba2641e9e8ca118b555"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 5,
+      "seed": 3107233381930019545,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__G__try01.log",
+        "sha256": "cdd6ad9eec6352e828105659bed763d5e968ee4be4582f5dae794b070562ee9b"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__G.json",
+        "sha256": "30815bc73b0debe59f082b058f449171c8a3a07d41a226454d4815c318ec72ab"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__G__try01.process.json",
+        "sha256": "e474c0d654f01d486e5e5ac0d490f4daebed7e0d22ba062d2ed210f41cf9b4de"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 5,
+      "seed": 3107233381930019545,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__P__try01.log",
+        "sha256": "900f8783bcf1b647c04aaccc00ed84cb0732bd7fc6346e75c4d8b31cf5a39f0e"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__P.json",
+        "sha256": "edd20c9ec51bcbfc1309cae9b3670802ac9952e43b6ecf7642e2e209a752acc7"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__P__try01.process.json",
+        "sha256": "c07cd2919c29c9dc46405d6786fe8b8dfbc22410096edee08c958cc0849f93a0"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 5,
+      "seed": 3107233381930019545,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__S__try01.log",
+        "sha256": "c19e51fe5dddd2e573f95ec5a084312c351e0affb4bd20e1274b12312ccb61fd"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__S.json",
+        "sha256": "8c48bc8cc579d5a723c7495fb5a682052a4d9faef9a7e4b3ddded43bdcd54d50"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\manual__2000-20-0-0-12__r5__S__try01.process.json",
+        "sha256": "7ee7b358fff9fa236ec2a292122c3b6c8209e42f10fbf3e781855bd17032d633"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 5,
+      "seed": 3107233381930019545,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r5__U10__try01.log",
+        "sha256": "1ff5ea58434e53fdc75b0246817529347aa4b22587029011523f6d77b97c1f5d"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r5__U10.json",
+        "sha256": "3140ba2baab1c359f64561c2afb64ba73508f65c3be8093e14068520ab5775a6"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r5__U10__try01.process.json",
+        "sha256": "8ebeaa1fac9ae48e334752a50b99e5fc981b419167f0a30f6e1979247b192678"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 6,
+      "seed": 2282188117049475959,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__G__try01.log",
+        "sha256": "d55ba455cef5a352b8ab89c5aa751e7c5a03f86b0df1517ada62eed114bbfef2"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__G.json",
+        "sha256": "b857748a95d34c2e747976ef652014b46f133146faf7a45cc648d74493da09a4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__G__try01.process.json",
+        "sha256": "a3d72e7fa3f089c3dc92be49011cc2164bff30e80b414839be9d93c7e03acff6"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 6,
+      "seed": 2282188117049475959,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__P__try01.log",
+        "sha256": "e3a35a874a6dca43f7da816654519f9fe54e067faa73c2c509eb59557ccc9715"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__P.json",
+        "sha256": "a9355dfe42f48780e92df4690abcd5bb80324b6baf5946b761e8b6621a774677"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__P__try01.process.json",
+        "sha256": "9e7fc8983a637698d4e80ce8d0110e30555bcc8ebab90cd9a2bc7b19999d0f7d"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 6,
+      "seed": 2282188117049475959,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__S__try01.log",
+        "sha256": "ba0f2925ebb9e1f459129d86c187baa7a19e6290a002969df3dbd8ef050b6547"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__S.json",
+        "sha256": "f776a92f1b0f3b379edba1ea3fe83308430c95a3bb88c7ddb581d34ef3c21d22"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__S__try01.process.json",
+        "sha256": "583229efa4783b0c0a78fad9dd4847f9b06dd7658187eae2f27e938fef8d969c"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 6,
+      "seed": 2282188117049475959,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__U10__try01.log",
+        "sha256": "3832fbafa3a2441f1e29506afeea67410f57ae57833150506187380ea4345161"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__U10.json",
+        "sha256": "c3ff579750be4d69da1763c5bfb0384d7d5b19999e4ff4c016a7c58a662470fe"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r6__U10__try01.process.json",
+        "sha256": "5e7464cfa487d2e0c04b5086a35466e187a9b476cc4370f35dad6ab5992e4cdb"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 7,
+      "seed": 913886061534738831,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__G__try01.log",
+        "sha256": "7c56a462a77ef06f76b0e5f5f1c3b99feca8d9a2a26a848684d9893ae925af38"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__G.json",
+        "sha256": "0d0a395396af0d78b8f6389a924f8d418bfd78c04e8b49de714e3a49770867fc"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__G__try01.process.json",
+        "sha256": "4ca1c38616b80e413edaca386c1854d1b5286ee928d3294626f52ddbad9d4b5f"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 7,
+      "seed": 913886061534738831,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__P__try01.log",
+        "sha256": "cfc570547205e6f15ce0dfbe71356f0ac019ba712bc66236eb590445edf7e23c"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__P.json",
+        "sha256": "c67e724f2656f89503e37f0e83d32061fcb8924ac60b3d85f0651bf9657a64a4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__P__try01.process.json",
+        "sha256": "2d6b364d82dfffb25ec846fa9dbae19dd60065216f708291123c9b04dcd3f7ce"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 7,
+      "seed": 913886061534738831,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__S__try01.log",
+        "sha256": "f574a4812edc3ed68a6b0005e885b06829b61c8c9348221e48ab489cfedf2fd9"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__S.json",
+        "sha256": "41622fd9a6d76c34ccaf4cc00ce882613e3deaf2fa7eb705b4e120f94c84b72f"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__S__try01.process.json",
+        "sha256": "b293511a82f34c5f29a612484e7a6d0a9ec7b3df4f6b74f5193d6c852f22fd37"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 7,
+      "seed": 913886061534738831,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__U10__try01.log",
+        "sha256": "8672088347c539abd99f5b3688c3c5ae68cad0466997766a2bb401b12a09df8b"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__U10.json",
+        "sha256": "f28b954e7813611749cc79d933d20094be772fdeeef2212113d31266ed780b26"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r7__U10__try01.process.json",
+        "sha256": "7fbb34d0115e3135d13c11502ea06aa1ee11c9bfef8c5be62decada3048c3c3d"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 8,
+      "seed": 1245277580324150667,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__G__try01.log",
+        "sha256": "95fa223e98e21b67f44f640e5e75cd1cb0cd29e598d3b9b6026a5e725d2b2ecc"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__G.json",
+        "sha256": "135ea88d1ffc23dbe6f722cee6093bf1e01a3ef6e19b26236d128c1e3f9b9de5"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__G__try01.process.json",
+        "sha256": "426c3408179510b1592c93c855963daad054be4a297f13ac432c4e9c0219418a"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 8,
+      "seed": 1245277580324150667,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__P__try01.log",
+        "sha256": "499ec12abb13d489540a6a6ba67335eb8c6be29ff99ce77a065e297c2fda9aa6"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__P.json",
+        "sha256": "3b680f7e18d66df448b03b308f2d51ce8f825a47bef36df6d3023b67207fc5c4"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__P__try01.process.json",
+        "sha256": "602e9b73d97ed9571ca71ba8c674e4a31523c19903cb8da392bcdc0af9fe03cc"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 8,
+      "seed": 1245277580324150667,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__S__try01.log",
+        "sha256": "aac5bb39280036d1696d87579d7d579378f87693ef7e3a9f00f4354e1d80c702"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__S.json",
+        "sha256": "ec6f801679e5f6ff351cfdb5f6f448063bd28fb76ca5e8f5f023315e03df0696"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__S__try01.process.json",
+        "sha256": "9926934eec605e2ce9592f5b785ddfb33d20140670ac33c17991ebc860d0bd13"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 8,
+      "seed": 1245277580324150667,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__U10__try01.log",
+        "sha256": "31b6271ab1489880a864e0fca7d2ce0985724b1053e8198920f285fb6b3b2ff8"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__U10.json",
+        "sha256": "e57ca1b8be94e8171d5dfa14959c2d698d223313f39754ec253b5a499e30c363"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r8__U10__try01.process.json",
+        "sha256": "ecee62e6defba7e3eab241f7da356ba0c3bfee696843c1056f9c998eccf796c1"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 9,
+      "seed": 4102075528550436875,
+      "mode": "G",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__G__try01.log",
+        "sha256": "22260efca94bc841d9f8b5eeadb674d8dc235f19d2af1c0d2af61ae81d1f0249"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__G.json",
+        "sha256": "aadd3b7dde038f2749cdee74ea3014c455221b8f9970e25ed5b5235d5265e0f7"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__G__try01.process.json",
+        "sha256": "cc7699fa42407f45602247249f84f0333af46744b0b74b0017c4336e87253694"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 9,
+      "seed": 4102075528550436875,
+      "mode": "P",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__P__try01.log",
+        "sha256": "4cc84e6bbc0015ac6f725f01285c04025f4b2cd8832664a68e79593fe4a473c9"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__P.json",
+        "sha256": "81f54e0c14da46e85f0771713823407cd37300bdce81f5de582f0b465d06f72b"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__P__try01.process.json",
+        "sha256": "886201f79587ab53ce9f3e02bf0de882edab87d4143308d501be89685e484af8"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 9,
+      "seed": 4102075528550436875,
+      "mode": "S",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__S__try01.log",
+        "sha256": "b1329a1aed5020e0f87c84a964867e90bb4ad2ac05a076f1e95559a09ef0cab8"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__S.json",
+        "sha256": "111e277efcc20459a91743671aa9539098e059a6423403d2a889ea55dd0239fb"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__S__try01.process.json",
+        "sha256": "c6493d1f579ba869c1a3869300b40f2166bd24cd75ad4103a24eabc82b5844b3"
+      }
+    },
+    {
+      "scene": "2000-20-0-0-12",
+      "perRun": 9,
+      "seed": 4102075528550436875,
+      "mode": "U10",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__U10__try01.log",
+        "sha256": "6abddc898705e77686ba38e33480501134f92ec388f48d0543b9c4c25a83596f"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__U10.json",
+        "sha256": "62175acf54a758c30ab6769f868d8637a77e5586f884de82caa82917d18d3a60"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-phenotype-routing-20261201\\2000-20-0-0-12__r9__U10__try01.process.json",
+        "sha256": "86ef2523c4cb517cb5dfe62e2c76a77a2432678822a37d7fda962352f315163c"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "control": "U10",
+      "mode": "P",
+      "phases": {
+        "initial": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -24,
+                -42,
+                23,
+                -60,
+                -27
+              ],
+              "meanPoints": -26,
+              "sampleSdPoints": 30.894983411550815,
+              "meanDeltaPercentagePoints": -0.23347701149425287,
+              "winsTiesLosses": [
+                1,
+                0,
+                4
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                -40,
+                -27,
+                -31,
+                -56,
+                -13
+              ],
+              "meanPoints": -33.4,
+              "sampleSdPoints": 15.94678651014053,
+              "meanDeltaPercentagePoints": -0.0605390513131899,
+              "winsTiesLosses": [
+                0,
+                0,
+                5
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            -0.144009549619709,
+            -0.2130469632346829,
+            0.07517420824012783,
+            -0.3201478522262133,
+            -0.13301000017812956
+          ],
+          "meanDeltaPercentagePoints": -0.1470080314037214,
+          "sampleSdPercentagePoints": 0.1448347519210924,
+          "seedBlockWinsTiesLosses": [
+            1,
+            0,
+            4
+          ],
+          "rawPairsWinsTiesLosses": [
+            1,
+            0,
+            9
+          ]
+        },
+        "postReassignment": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                14,
+                -107,
+                -7,
+                -8,
+                43
+              ],
+              "meanPoints": -13,
+              "sampleSdPoints": 56.48451115128819,
+              "meanDeltaPercentagePoints": -0.11673850574712644,
+              "winsTiesLosses": [
+                2,
+                0,
+                3
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                36,
+                -134,
+                -112,
+                -15,
+                -86
+              ],
+              "meanPoints": -62.2,
+              "sampleSdPoints": 70.839254654464,
+              "meanDeltaPercentagePoints": -0.11274038897246742,
+              "winsTiesLosses": [
+                1,
+                0,
+                4
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            0.0954850314393473,
+            -0.6018644624903929,
+            -0.13293219870530015,
+            -0.04951363857865525,
+            0.11512803153601645
+          ],
+          "meanDeltaPercentagePoints": -0.11473944735979692,
+          "sampleSdPercentagePoints": 0.29107969357159985,
+          "seedBlockWinsTiesLosses": [
+            2,
+            0,
+            3
+          ],
+          "rawPairsWinsTiesLosses": [
+            3,
+            0,
+            7
+          ]
+        },
+        "terminal": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                30,
+                -106,
+                -8,
+                32,
+                22
+              ],
+              "meanPoints": -6,
+              "sampleSdPoints": 58.154965394194846,
+              "meanDeltaPercentagePoints": -0.05387931034482758,
+              "winsTiesLosses": [
+                3,
+                0,
+                2
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                36,
+                -134,
+                -112,
+                -15,
+                -86
+              ],
+              "meanPoints": -62.2,
+              "sampleSdPoints": 70.839254654464,
+              "meanDeltaPercentagePoints": -0.11274038897246742,
+              "winsTiesLosses": [
+                1,
+                0,
+                4
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            0.16732411189911742,
+            -0.5973745199616574,
+            -0.1374221412340358,
+            0.13008406257077004,
+            0.02083923843256817
+          ],
+          "meanDeltaPercentagePoints": -0.0833098496586475,
+          "sampleSdPercentagePoints": 0.31080218884614913,
+          "seedBlockWinsTiesLosses": [
+            3,
+            0,
+            2
+          ],
+          "rawPairsWinsTiesLosses": [
+            4,
+            0,
+            6
+          ]
+        }
+      },
+      "bootstrap95PercentagePoints": [
+        -0.35244431784397806,
+        0.12313111747446862
+      ],
+      "processCpuChangePercentByScene": {
+        "2000-20-0-0-12": 7.389498481185286,
+        "10000-100-0-6-12": 5.236147935109869
+      },
+      "equalSceneProcessCpuChangePercent": 6.312823208147577,
+      "accountingByScene": {
+        "2000-20-0-0-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              18403,
+              -22276,
+              5695,
+              25707,
+              9099
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": 2.128125,
+            "reassignment": 0.86875,
+            "calibration": 0.4625
+          }
+        },
+        "10000-100-0-6-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              108952,
+              -29684,
+              -184403,
+              112623,
+              -29890
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": -1.85,
+            "reassignment": 12.053125,
+            "calibration": 3.178125
+          }
+        }
+      },
+      "qualityGate": false,
+      "costGate": false,
+      "twoSidedExactSignP": 1.0,
+      "holmP": 1.0
+    },
+    {
+      "control": "U10",
+      "mode": "S",
+      "phases": {
+        "initial": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -42,
+                -12,
+                13,
+                -6,
+                -7
+              ],
+              "meanPoints": -10.8,
+              "sampleSdPoints": 19.867058161690675,
+              "meanDeltaPercentagePoints": -0.09698275862068965,
+              "winsTiesLosses": [
+                1,
+                0,
+                4
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                6,
+                2,
+                -49,
+                40,
+                30
+              ],
+              "meanPoints": 5.8,
+              "sampleSdPoints": 34.54272716506327,
+              "meanDeltaPercentagePoints": 0.010512769389715612,
+              "winsTiesLosses": [
+                4,
+                0,
+                1
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            -0.18313994686738846,
+            -0.052066763898324896,
+            0.013961864934247274,
+            0.00931127375764004,
+            -0.004241401003609051
+          ],
+          "meanDeltaPercentagePoints": -0.04323499461548702,
+          "sampleSdPercentagePoints": 0.08246891417123958,
+          "seedBlockWinsTiesLosses": [
+            2,
+            0,
+            3
+          ],
+          "rawPairsWinsTiesLosses": [
+            5,
+            0,
+            5
+          ]
+        },
+        "postReassignment": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -15,
+                -47,
+                -53,
+                20,
+                35
+              ],
+              "meanPoints": -12,
+              "sampleSdPoints": 39.20459156782532,
+              "meanDeltaPercentagePoints": -0.10775862068965517,
+              "winsTiesLosses": [
+                2,
+                0,
+                3
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                56,
+                -96,
+                -23,
+                61,
+                -97
+              ],
+              "meanPoints": -19.8,
+              "sampleSdPoints": 77.54160173738998,
+              "meanDeltaPercentagePoints": -0.035888419640753295,
+              "winsTiesLosses": [
+                2,
+                0,
+                3
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            -0.016597837428959115,
+            -0.2980295282827039,
+            -0.25881123815776946,
+            0.14508151719304474,
+            0.06923948585036659
+          ],
+          "meanDeltaPercentagePoints": -0.07182352016520423,
+          "sampleSdPercentagePoints": 0.19756644940357293,
+          "seedBlockWinsTiesLosses": [
+            2,
+            0,
+            3
+          ],
+          "rawPairsWinsTiesLosses": [
+            4,
+            0,
+            6
+          ]
+        },
+        "terminal": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                8,
+                -48,
+                -45,
+                22,
+                47
+              ],
+              "meanPoints": -3.2,
+              "sampleSdPoints": 41.936857297608746,
+              "meanDeltaPercentagePoints": -0.028735632183908046,
+              "winsTiesLosses": [
+                3,
+                0,
+                2
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                56,
+                -96,
+                -23,
+                61,
+                -97
+              ],
+              "meanPoints": -19.8,
+              "sampleSdPoints": 77.54160173738998,
+              "meanDeltaPercentagePoints": -0.035888419640753295,
+              "winsTiesLosses": [
+                2,
+                0,
+                3
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            0.08667084073196042,
+            -0.30251947081143954,
+            -0.2228916979278844,
+            0.154061402250516,
+            0.12311879619519417
+          ],
+          "meanDeltaPercentagePoints": -0.03231202591233067,
+          "sampleSdPercentagePoints": 0.21353184329599822,
+          "seedBlockWinsTiesLosses": [
+            3,
+            0,
+            2
+          ],
+          "rawPairsWinsTiesLosses": [
+            5,
+            0,
+            5
+          ]
+        }
+      },
+      "bootstrap95PercentagePoints": [
+        -0.20146626283340177,
+        0.12820624752467616
+      ],
+      "processCpuChangePercentByScene": {
+        "2000-20-0-0-12": 0.9732812596863205,
+        "10000-100-0-6-12": 10.676313306071084
+      },
+      "equalSceneProcessCpuChangePercent": 5.824797282878702,
+      "accountingByScene": {
+        "2000-20-0-0-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              -18019,
+              -23453,
+              -27610,
+              11833,
+              24276
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": 1.121875,
+            "reassignment": -1.35625,
+            "calibration": 0.609375
+          }
+        },
+        "10000-100-0-6-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              -177,
+              16813,
+              -1036,
+              66723,
+              2073
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": 0.59375,
+            "reassignment": 27.7125,
+            "calibration": 4.375
+          }
+        }
+      },
+      "qualityGate": false,
+      "costGate": false,
+      "twoSidedExactSignP": 1.0,
+      "holmP": 1.0
+    },
+    {
+      "control": "G",
+      "mode": "P",
+      "phases": {
+        "initial": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -9,
+                -5,
+                -1,
+                -12,
+                0
+              ],
+              "meanPoints": -5.4,
+              "sampleSdPoints": 5.128352561983234,
+              "meanDeltaPercentagePoints": -0.04849137931034483,
+              "winsTiesLosses": [
+                0,
+                1,
+                4
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                -41,
+                -55,
+                20,
+                -12,
+                -7
+              ],
+              "meanPoints": -19,
+              "sampleSdPoints": 29.5550334122633,
+              "meanDeltaPercentagePoints": -0.03443838248355114,
+              "winsTiesLosses": [
+                1,
+                0,
+                4
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            -0.07756668491192587,
+            -0.07229473992250218,
+            0.013635521936291283,
+            -0.06475458902384373,
+            -0.006343912562759421
+          ],
+          "meanDeltaPercentagePoints": -0.041464880896947984,
+          "sampleSdPercentagePoints": 0.042029060703350635,
+          "seedBlockWinsTiesLosses": [
+            1,
+            0,
+            4
+          ],
+          "rawPairsWinsTiesLosses": [
+            1,
+            1,
+            8
+          ]
+        },
+        "postReassignment": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -7,
+                -59,
+                -55,
+                -23,
+                36
+              ],
+              "meanPoints": -21.6,
+              "sampleSdPoints": 38.881872382898436,
+              "meanDeltaPercentagePoints": -0.1939655172413793,
+              "winsTiesLosses": [
+                1,
+                0,
+                4
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                72,
+                -54,
+                15,
+                0,
+                -6
+              ],
+              "meanPoints": 5.4,
+              "sampleSdPoints": 45.31887024187606,
+              "meanDeltaPercentagePoints": 0.009787750811114534,
+              "winsTiesLosses": [
+                2,
+                1,
+                2
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            0.03382207437294747,
+            -0.31384536325097495,
+            -0.23335274073168957,
+            -0.10326867816091954,
+            0.15620029169497468
+          ],
+          "meanDeltaPercentagePoints": -0.0920888832151324,
+          "sampleSdPercentagePoints": 0.19154469798957113,
+          "seedBlockWinsTiesLosses": [
+            2,
+            0,
+            3
+          ],
+          "rawPairsWinsTiesLosses": [
+            3,
+            1,
+            6
+          ]
+        },
+        "terminal": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                19,
+                -54,
+                -58,
+                5,
+                40
+              ],
+              "meanPoints": -9.6,
+              "sampleSdPoints": 44.173521480633624,
+              "meanDeltaPercentagePoints": -0.08620689655172414,
+              "winsTiesLosses": [
+                3,
+                0,
+                2
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                72,
+                -54,
+                15,
+                0,
+                -6
+              ],
+              "meanPoints": 5.4,
+              "sampleSdPoints": 45.31887024187606,
+              "meanDeltaPercentagePoints": 0.009787750811114534,
+              "winsTiesLosses": [
+                2,
+                1,
+                2
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            0.15056058012007392,
+            -0.29139565060729683,
+            -0.24682256831789648,
+            0.02244971264367816,
+            0.17416006180991722
+          ],
+          "meanDeltaPercentagePoints": -0.038209572870304805,
+          "sampleSdPercentagePoints": 0.21911021949166812,
+          "seedBlockWinsTiesLosses": [
+            3,
+            0,
+            2
+          ],
+          "rawPairsWinsTiesLosses": [
+            5,
+            1,
+            4
+          ]
+        }
+      },
+      "bootstrap95PercentagePoints": [
+        -0.21079734504134168,
+        0.13437819930073208
+      ],
+      "processCpuChangePercentByScene": {
+        "2000-20-0-0-12": 7.070894369244085,
+        "10000-100-0-6-12": 3.6506236334504782
+      },
+      "equalSceneProcessCpuChangePercent": 5.360759001347281,
+      "accountingByScene": {
+        "2000-20-0-0-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              24277,
+              -12077,
+              -23657,
+              -13781,
+              21139
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": 2.70625,
+            "reassignment": -0.040625,
+            "calibration": 0.315625
+          }
+        },
+        "10000-100-0-6-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              -12931,
+              -79641,
+              -150363,
+              76540,
+              30581
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": 0.496875,
+            "reassignment": 8.559375,
+            "calibration": -0.684375
+          }
+        }
+      },
+      "qualityGate": false,
+      "costGate": false,
+      "twoSidedExactSignP": 1.0,
+      "holmP": 1.0
+    },
+    {
+      "control": "U10",
+      "mode": "G",
+      "phases": {
+        "initial": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -15,
+                -37,
+                24,
+                -48,
+                -27
+              ],
+              "meanPoints": -20.6,
+              "sampleSdPoints": 27.75427894938004,
+              "meanDeltaPercentagePoints": -0.18498563218390804,
+              "winsTiesLosses": [
+                1,
+                0,
+                4
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                1,
+                28,
+                -51,
+                -44,
+                -6
+              ],
+              "meanPoints": -14.4,
+              "sampleSdPoints": 32.867917488030784,
+              "meanDeltaPercentagePoints": -0.02610066882963876,
+              "winsTiesLosses": [
+                2,
+                0,
+                3
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            -0.06644286470778314,
+            -0.1407522233121807,
+            0.061538686303836534,
+            -0.25539326320236955,
+            -0.12666608761537015
+          ],
+          "meanDeltaPercentagePoints": -0.1055431505067734,
+          "sampleSdPercentagePoints": 0.11574334332518121,
+          "seedBlockWinsTiesLosses": [
+            1,
+            0,
+            4
+          ],
+          "rawPairsWinsTiesLosses": [
+            3,
+            0,
+            7
+          ]
+        },
+        "postReassignment": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                21,
+                -48,
+                48,
+                15,
+                7
+              ],
+              "meanPoints": 8.6,
+              "sampleSdPoints": 35.1894870664521,
+              "meanDeltaPercentagePoints": 0.07722701149425287,
+              "winsTiesLosses": [
+                4,
+                0,
+                1
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                -36,
+                -80,
+                -127,
+                -15,
+                -80
+              ],
+              "meanPoints": -67.6,
+              "sampleSdPoints": 43.592430535587255,
+              "meanDeltaPercentagePoints": -0.12252813978358196,
+              "winsTiesLosses": [
+                0,
+                0,
+                5
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            0.06166295706639983,
+            -0.288019099239418,
+            0.10042054202638942,
+            0.0537550395822643,
+            -0.04107226015895824
+          ],
+          "meanDeltaPercentagePoints": -0.02265056414466454,
+          "sampleSdPercentagePoints": 0.15720440643985648,
+          "seedBlockWinsTiesLosses": [
+            3,
+            0,
+            2
+          ],
+          "rawPairsWinsTiesLosses": [
+            4,
+            0,
+            6
+          ]
+        },
+        "terminal": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                11,
+                -52,
+                50,
+                27,
+                -18
+              ],
+              "meanPoints": 3.6,
+              "sampleSdPoints": 39.72782400283207,
+              "meanDeltaPercentagePoints": 0.032327586206896554,
+              "winsTiesLosses": [
+                3,
+                0,
+                2
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                -36,
+                -80,
+                -127,
+                -15,
+                -80
+              ],
+              "meanPoints": -67.6,
+              "sampleSdPoints": 43.592430535587255,
+              "meanDeltaPercentagePoints": -0.12252813978358196,
+              "winsTiesLosses": [
+                0,
+                0,
+                5
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            0.016763531779043505,
+            -0.3059788693543605,
+            0.10940042708386069,
+            0.10763434992709188,
+            -0.15332082337734904
+          ],
+          "meanDeltaPercentagePoints": -0.0451002767883427,
+          "sampleSdPercentagePoints": 0.18082781262061243,
+          "seedBlockWinsTiesLosses": [
+            3,
+            0,
+            2
+          ],
+          "rawPairsWinsTiesLosses": [
+            3,
+            0,
+            7
+          ]
+        }
+      },
+      "bootstrap95PercentagePoints": [
+        -0.19272461630266777,
+        0.09016661716018973
+      ],
+      "processCpuChangePercentByScene": {
+        "2000-20-0-0-12": 0.29756369722893083,
+        "10000-100-0-6-12": 1.5296813912730967
+      },
+      "equalSceneProcessCpuChangePercent": 0.9136225442510137,
+      "accountingByScene": {
+        "2000-20-0-0-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              -5874,
+              -10199,
+              29352,
+              39488,
+              -12040
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": -0.578125,
+            "reassignment": 0.909375,
+            "calibration": 0.146875
+          }
+        },
+        "10000-100-0-6-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              121883,
+              49957,
+              -34040,
+              36083,
+              -60471
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": -2.346875,
+            "reassignment": 3.49375,
+            "calibration": 3.8625
+          }
+        }
+      },
+      "qualityGate": false,
+      "costGate": true
+    },
+    {
+      "control": "P",
+      "mode": "S",
+      "phases": {
+        "initial": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -18,
+                30,
+                -10,
+                54,
+                20
+              ],
+              "meanPoints": 15.2,
+              "sampleSdPoints": 29.516097302997224,
+              "meanDeltaPercentagePoints": 0.13649425287356323,
+              "winsTiesLosses": [
+                3,
+                0,
+                2
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                46,
+                29,
+                -18,
+                96,
+                43
+              ],
+              "meanPoints": 39.2,
+              "sampleSdPoints": 40.812988128780766,
+              "meanDeltaPercentagePoints": 0.07105182070290551,
+              "winsTiesLosses": [
+                4,
+                0,
+                1
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            -0.03913039724767947,
+            0.160980199336358,
+            -0.061212343305880546,
+            0.32945912598385335,
+            0.12876859917452052
+          ],
+          "meanDeltaPercentagePoints": 0.10377303678823437,
+          "sampleSdPercentagePoints": 0.16005718942481417,
+          "seedBlockWinsTiesLosses": [
+            3,
+            0,
+            2
+          ],
+          "rawPairsWinsTiesLosses": [
+            7,
+            0,
+            3
+          ]
+        },
+        "postReassignment": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -29,
+                60,
+                -46,
+                28,
+                -8
+              ],
+              "meanPoints": 1,
+              "sampleSdPoints": 43.01162633521314,
+              "meanDeltaPercentagePoints": 0.008979885057471264,
+              "winsTiesLosses": [
+                2,
+                0,
+                3
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                20,
+                38,
+                89,
+                76,
+                -11
+              ],
+              "meanPoints": 42.4,
+              "sampleSdPoints": 40.844828313998335,
+              "meanDeltaPercentagePoints": 0.07685196933171412,
+              "winsTiesLosses": [
+                4,
+                0,
+                1
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            -0.11208286886830642,
+            0.3038349342076891,
+            -0.1258790394524693,
+            0.19459515577169997,
+            -0.04588854568564986
+          ],
+          "meanDeltaPercentagePoints": 0.042915927194592696,
+          "sampleSdPercentagePoints": 0.1946072445673049,
+          "seedBlockWinsTiesLosses": [
+            2,
+            0,
+            3
+          ],
+          "rawPairsWinsTiesLosses": [
+            6,
+            0,
+            4
+          ]
+        },
+        "terminal": {
+          "scenes": {
+            "2000-20-0-0-12": {
+              "diffsPoints": [
+                -22,
+                58,
+                -37,
+                -10,
+                25
+              ],
+              "meanPoints": 2.8,
+              "sampleSdPoints": 38.41484088213825,
+              "meanDeltaPercentagePoints": 0.02514367816091954,
+              "winsTiesLosses": [
+                2,
+                0,
+                3
+              ]
+            },
+            "10000-100-0-6-12": {
+              "diffsPoints": [
+                20,
+                38,
+                89,
+                76,
+                -11
+              ],
+              "meanPoints": 42.4,
+              "sampleSdPoints": 40.844828313998335,
+              "meanDeltaPercentagePoints": 0.07685196933171412,
+              "winsTiesLosses": [
+                4,
+                0,
+                1
+              ]
+            }
+          },
+          "seedBlockDeltaPercentagePoints": [
+            -0.080653271167157,
+            0.2948550491502178,
+            -0.08546955669384862,
+            0.02397733967974596,
+            0.102279557762626
+          ],
+          "meanDeltaPercentagePoints": 0.05099782374631683,
+          "sampleSdPercentagePoints": 0.15714772182624667,
+          "seedBlockWinsTiesLosses": [
+            3,
+            0,
+            2
+          ],
+          "rawPairsWinsTiesLosses": [
+            6,
+            0,
+            4
+          ]
+        }
+      },
+      "bootstrap95PercentagePoints": [
+        -0.06165366320845305,
+        0.1812382868092245
+      ],
+      "processCpuChangePercentByScene": {
+        "2000-20-0-0-12": -5.974715695895627,
+        "10000-100-0-6-12": 5.169483564065547
+      },
+      "equalSceneProcessCpuChangePercent": -0.4026160659150402,
+      "accountingByScene": {
+        "2000-20-0-0-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              -36422,
+              -1177,
+              -33305,
+              -13874,
+              15177
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": -1.00625,
+            "reassignment": -2.225,
+            "calibration": 0.146875
+          }
+        },
+        "10000-100-0-6-12": {
+          "sceneSlotEvaluationDiffs": {
+            "initialParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "calibrationParentFEs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "reassignmentLocalCalls": [
+              -109129,
+              46497,
+              183367,
+              -45900,
+              31963
+            ]
+          },
+          "stageCpuMeanDifferenceSeconds": {
+            "initial": 2.44375,
+            "reassignment": 15.659375,
+            "calibration": 1.196875
+          }
+        }
+      },
+      "qualityGate": false,
+      "costGate": true
+    }
+  ],
+  "statistics": {
+    "effect": "100 times paired integer profit difference divided by scene total priority, then equal scene mean",
+    "unit": "actual seed block shared by both scenes",
+    "blocks": 5,
+    "pairedCellsPerContrast": 10,
+    "interval": "descriptive percentile bootstrap over all ordered equal-weight seed-block resamples, inclusive linear quantiles",
+    "resamples": 3125,
+    "test": "two-sided exact binomial sign test on nonzero seed block differences",
+    "holmFamily": [
+      "P-U10",
+      "S-U10",
+      "P-G"
+    ]
+  },
+  "processCpuTimingSensitivity": {
+    "scope": "descriptive replacement of first-slot U10 timing with its independent manual replay",
+    "scene": "2000-20-0-0-12",
+    "perRun": 5,
+    "manualCpuSeconds": 65.53125,
+    "batchCpuSeconds": 49.078125,
+    "vsU10": {
+      "G": {
+        "byScenePercent": {
+          "2000-20-0-0-12": -5.84846368715084,
+          "10000-100-0-6-12": 1.5296813912730967
+        },
+        "equalScenePercent": -2.1593911479388717
+      },
+      "P": {
+        "byScenePercent": {
+          "2000-20-0-0-12": 0.8088919925512084,
+          "10000-100-0-6-12": 5.236147935109869
+        },
+        "equalScenePercent": 3.022519963830539
+      },
+      "S": {
+        "byScenePercent": {
+          "2000-20-0-0-12": -5.214152700186214,
+          "10000-100-0-6-12": 10.676313306071084
+        },
+        "equalScenePercent": 2.7310803029424346
+      }
+    }
+  }
+}

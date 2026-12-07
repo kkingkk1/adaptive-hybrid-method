@@ -44,6 +44,7 @@ public class RunSingleHybridConfig {
     private static final int DEFAULT_NUM_SATELLITES = 5;
     private static final int DEFAULT_N_RUN = 1;
     private static final String FINAL_PROFIT_BASIS = "scheduledTaskPrioritySum";
+    private static final String EXIT_EDA_POLICY_KEY = "exitCalibrationEdaPolicy";
     private static final Path DEFAULT_BASELINE_FILE =
         Paths.get("outputs", "run-single-baseline.properties");
     private static final boolean DEFAULT_ENABLE_DELTA_FAST_REFINE = true;
@@ -538,6 +539,14 @@ public class RunSingleHybridConfig {
         properties.setProperty("runSeeds", runSeeds);
         properties.setProperty("nPop", String.valueOf(nPop));
         properties.setProperty("maxFes", String.valueOf(maxFes));
+        properties.setProperty(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY,
+            Boolean.toString(Boolean.getBoolean(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY)));
+        boolean exitEda = Boolean.getBoolean(TaskAllocationCoordinator.EXIT_CALIBRATION_EDA_PROPERTY);
+        properties.setProperty(TaskAllocationCoordinator.EXIT_CALIBRATION_EDA_PROPERTY,
+            Boolean.toString(exitEda));
+        if (exitEda) {
+            properties.setProperty(EXIT_EDA_POLICY_KEY, EliteConfigArchive.EXIT_EDA_POLICY);
+        }
         properties.setProperty("profitBasis", FINAL_PROFIT_BASIS);
         properties.setProperty("metricLabel", metricLabel);
         properties.setProperty("metricValue", nRun == 1 ? Long.toString(bestProfit) : Double.toString(metricValue));
@@ -561,6 +570,7 @@ public class RunSingleHybridConfig {
         int nPop,
         int maxFes,
         String runSeeds) {
+        boolean exitEda = Boolean.getBoolean(TaskAllocationCoordinator.EXIT_CALIBRATION_EDA_PROPERTY);
         return FINAL_PROFIT_BASIS.equals(properties.getProperty("profitBasis"))
             && dataDir.equals(properties.getProperty("dataDir"))
             && String.valueOf(numTasks).equals(properties.getProperty("numTasks"))
@@ -569,7 +579,12 @@ public class RunSingleHybridConfig {
             && String.valueOf(nRun).equals(properties.getProperty("nRun"))
             && runSeeds.equals(properties.getProperty("runSeeds"))
             && String.valueOf(nPop).equals(properties.getProperty("nPop"))
-            && String.valueOf(maxFes).equals(properties.getProperty("maxFes"));
+            && String.valueOf(maxFes).equals(properties.getProperty("maxFes"))
+            && Boolean.toString(Boolean.getBoolean(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY))
+                .equals(properties.getProperty(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY, "false"))
+            && Boolean.toString(exitEda)
+                .equals(properties.getProperty(TaskAllocationCoordinator.EXIT_CALIBRATION_EDA_PROPERTY, "false"))
+            && (!exitEda || EliteConfigArchive.EXIT_EDA_POLICY.equals(properties.getProperty(EXIT_EDA_POLICY_KEY)));
     }
 
     private static RunSummary buildRunSummary(
@@ -807,7 +822,9 @@ public class RunSingleHybridConfig {
                 arguments.numSatellites,
                 populationFactor,
                 maxFes,
-                insertionMode.name()
+                insertionMode.name(),
+                Boolean.getBoolean(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY),
+                Boolean.getBoolean(TaskAllocationCoordinator.EXIT_CALIBRATION_EDA_PROPERTY)
             );
 
             long totalElapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - evaluationStartNanos);

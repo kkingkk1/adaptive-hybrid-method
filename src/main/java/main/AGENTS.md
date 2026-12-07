@@ -111,8 +111,11 @@ public static void main(String[] args)
 - `-Dautohyb.satState.pool=true|false`：控制 `SatelliteState` 对象复用；默认 `false`
 - `-Dautohyb.init.knnCache=true|false`：控制初始化与目标星排序共享任务-卫星窗口特征缓存；默认 `false`
 - `coord.reassignmentPruningEnabled` 默认 `false`，试排所有受影响卫星。设为 `true` 时，适用的多星移动在目标星未提分时跳过其余受影响卫星。各场景读取同一设置。
+- `-Dcoord.perSatelliteExitCalibration=true` 在多星退出校准后，从同一最终分配的新旧排程中逐星保留整数收益更高者。默认关闭，按整场总收益择优。该开关在 6D、1D 和外层入口下均由协调器读取。
+- `-Dcoord.exitCalibrationEda=true` 要求 `hybcec.parentSelection=UNIFORM_POOL` 及逐星择优开启。初排和重分配沿用 U10。单星或多星调度主流程结束后，固定历史最优分配，只对仍有已分配任务未排的卫星执行一次 EDA，使用该星原有校准额度。迁移零提分时也按同一条件筛选。已排齐分配任务的卫星直接返回原排程。
 - `RunSingleHybridConfig` 直接使用 `RunMetrics.scheduledProfit`。该字段为每次最终排程的已排任务优先级之和。单次输出 `Optimized profit`，多次输出 `Mean optimized profit` 和 `Best optimized profit`。平均值可有小数。终端继续输出 `[RunSeed]`、`Hybrid config`、`Optimized profit ratio` 和 `Elapsed`。
 - `RunMetrics.runSeed` 保存每次调度实际使用的 seed。`--record-baseline` 按运行索引顺序将这些值写入 `runSeeds`。基线收益口径、运行上下文和 `runSeeds` 一致时才打印差值。缺少 `runSeeds` 的旧文件会跳过差值比较。该选项始终把当前结果写入指定基线文件。
+- 两个固定入口的基线记录逐星择优开关。`RunSingleHybridConfig` 还记录退出 EDA 开关。开启 EDA 时须额外匹配 `exitCalibrationEdaPolicy=unscheduledAssigned`，旧版全星 EDA 基线跳过差值比较。旧基线缺少开关字段时按关闭读取。为不同模式记录基线时使用不同的 `--baseline-file`。
 
 ### RunSingleParentConfig
 
@@ -217,20 +220,20 @@ public List<Double> getTotalProfitHistorySnapshot()
 
 ### 任务重分配循环
 
-多卫星场景统一在连续两次实际重分配未严格提高记录的最优总收益时退出。每次提高后重新计数。等待触发重分配的轮次不计入，退出时仍处理待校准的分配。
+多卫星场景统一在连续两次实际重分配未严格提高记录的最优总收益时退出。每次提高后重新计数。等待触发重分配的轮次不计入。
 
 多卫星模式下迭代执行：
 1. 按当前 assignment 对每颗卫星单独运行 HybCec
 2. 收集**全部任务口径**的未调度任务并记录失败计数；当前未出现在任一卫星 schedule 中的任务（包括初始未分配任务、以及上一轮已调度但本轮因重分配回退为未调度的任务）都会进入候选集
-3. 分配与缓存快照一致时复用现有方案。迁移刷新最优收益时，保存最优排程和对应分配，并标记待校准。
-
-   各规模场景都在退出时对待校准的最优分配执行一次完整校准。严格提分时采用校准排程和新单星状态，同分或降分时保留原排程并恢复校准前的单星状态。若最优排程先被完整评估的结果刷新，清除待校准标记。
+3. 分配与缓存快照一致时复用现有方案。迁移刷新最优收益时，保存最优排程和对应分配，标记待常规校准。若最优排程先被完整评估的结果刷新，清除该标记。
 4. 连续无改进轮数 >= REASSIGN_STAGNATION_THRESHOLD（默认=1）→ 对未调度任务尝试迁移；对原本未分配任务允许直接尝试分配到任一卫星；阈值为 1 意味着几乎每轮都会触发重分配（除第 0 轮和收益刚改进的下一轮）
 5. `ReassignmentOrchestrator` 先为高优先级未调度任务选择候选目标星，再由 `AssignmentDeltaEvaluator` 对受影响卫星试排并计算净收益。快速修补可用时，以最近接受的工作排程为锚点，保留仍留在本星的任务序列，对新增任务做有限候选插入和邻接交换。关闭快速修补或缺少工作排程时，按当前任务顺序直接解码评分。其余卫星复用当前工作排程。
 6. 当标准迁移对高价值未调度任务无法找到正收益目标时，`ReassignmentOrchestrator` 触发 `ReassignmentMoveEvaluator` 外观类，再由 `ReplacementMoveEvaluator` 尝试替换移动（时间窗口感知版本）：先做一对一替换（最多 REPLACEMENT_MAX_TRIALS_PER_SAT 个候选），若无正收益再尝试贪心递增批量移除（按时间重叠度降序排列可替换任务，逐个追加移除评估，上限 MAX_BATCH_REMOVAL=3），仅在净收益为正时接受替换；fast refine 插入采用锚点增强（被移除任务原位置 ±2 邻域密集采样）
 7. 当替换移动也失败时，`ReassignmentOrchestrator` 继续触发 `ReassignmentMoveEvaluator` 外观类，再由 `SwapMoveEvaluator` 尝试跨卫星交换：在目标星已调度任务中筛选与未调度任务候选窗口有时间重叠且在其他卫星上有候选窗口的任务 X（按优先级升序，每颗目标星最多 SWAP_MAX_CANDIDATES_PER_SAT 个候选），对 X 的每个接收星（按窗口数降序，最多 SWAP_MAX_RECEIVER_SATS 个）构造试探分配（U→目标星，X→接收星），通过增量方案评估 2-3 星联动收益，仅在总收益为正时接受交换
 8. 逐个任务的标准迁移、替换、交换全部完成后，`ReassignmentOrchestrator` 收集仍未调度任务，并调用 `ReassignmentMoveEvaluator` 外观类，再由 `BundleMoveEvaluator` 尝试任务束移动（多任务联合迁移）：按时间窗口邻近度（同一候选卫星上窗口起始时间差 <= 120 秒）聚类生成 2-3 个任务束，对每个任务束取共同候选目标星交集，一次性评估整组任务插入的增量收益，仅在收益为正时接受；每轮最多尝试 BUNDLE_MAX_ATTEMPTS_PER_ROUND=5 个任务束
 9. 增量方案验证要求固定预算下收益一致，并保持目标选择一致性；当存在多个候选目标卫星时，增量评估与完整评估必须选出相同的最佳目标；当多个候选目标收益并列时，增量评估与完整评估必须落到相同的并列裁决结果；当 basePlans 来自上一轮增量复用时，上述并列裁决仍必须保持一致
+
+常规退出校准按待校准标记执行一次，默认按整场收益决定是否采纳。启用退出 EDA 时，按退出前历史最优分配中的已分配未排任务选星。逐星择优采用严格提分星的新排程和新状态，其余星保留原排程和热启动状态。
 
 ### 单卫星/多卫星双模式
 

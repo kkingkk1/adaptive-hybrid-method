@@ -2,7 +2,7 @@
 type: meta
 title: 代码库概览
 project: 6d-dynamic-version-mfea
-updated: 2026-05-15
+updated: 2026-12-02
 ---
 
 # 代码库概览
@@ -58,7 +58,7 @@ main → core → strategy → algorithm → operator → common → model/utils
 
 - `MainMFEAMOPHOA`：自动设计主入口，在 11 个主动父算法的 6D 空间内搜索混合配置，用于寻找超过固定基线 `{4,1,0,0,0,0}` 的候选配置。
 - `RunSingleHybridConfig`：程序入口，默认 6D 配置为 `{4,1,0,0,0,0}`。
-- `TaskAllocationCoordinator` 编排标准迁移、替换、交换和任务束四类移动。各规模场景都只在退出时对待校准的最优分配做一次完整校准，严格提分才采纳。规模门槛、中途即时校准和回迁禁忌表的历史见[已移除机制](Removed-Mechanisms.md)。
+- `TaskAllocationCoordinator` 编排标准迁移、替换、交换和任务束四类移动。校准在主流程退出时针对历史最优分配执行。常规校准使用待校准标记，退出 EDA 按分配后仍未排的任务选星。两种路径均要求严格提分。规模门槛、中途即时校准和回迁禁忌表的历史见[已移除机制](Removed-Mechanisms.md)。
 - `TargetSatelliteRanker`：单阶段低成本候选目标星排序器，按固定 Top-K 返回目标星；卫星侧 `B_j` 通路已删除，排序只保留任务-卫星配对特征和任务侧条件项。
 - `DeltaFastRefiner`：基于当前已接受的工作排程做有限候选插入和邻接交换；新增任务数、单轮变化比例和累计变化比例 eligibility guard 均已移除。新增任务数 cap 从 `3` 放宽到 `2147483647` 的 A/B 在 ID1/ID3/ID5 上未发现行为差异，删除后 ID1 固定基线仍不变；额外补充候选位置已删除以对齐 8D。
 
@@ -77,4 +77,5 @@ double[nPop][D] 连续种群
 
 - `hybcec.mixedTopRatio`：控制 `MIXED_SUBSET` update policy 中 top-fitness 个体占比。
 - `taskcoord.deltaFastRefine.enabled` 控制 delta fast refine。关闭时，试探对受影响卫星按当前任务顺序直接解码评分。
+- `coord.exitCalibrationEda=true` 与 `hybcec.parentSelection=UNIFORM_POOL`、`coord.perSatelliteExitCalibration=true` 配合开启定向退出 EDA。历史最优分配中仍有已分配任务未排的卫星使用原校准额度各跑一次。迁移零提分时也按此条件选星，逐星严格提分才采纳。 [定向退出 EDA](../Results/Reports/p2-no-migration-eda-probe-20261202.md)
 - `eval.tabuTenure` 已删除，不再是运行时配置项。

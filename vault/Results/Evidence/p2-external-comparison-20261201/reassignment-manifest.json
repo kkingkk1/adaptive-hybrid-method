@@ -1,0 +1,173 @@
+{
+  "experiment": "p2-staged-eda-reassignment-check-20261201",
+  "gitHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "preparedUtc": "2026-12-01T16:05:18.021124+00:00",
+  "scope": {
+    "no-delta": "Use ordered-task reconstruction in migration trials.",
+    "fixed-assignment": "Keep initial allocation; no migration or triggered exit calibration."
+  },
+  "workers": 4,
+  "scenes": [
+    "1000-10-0-0-12",
+    "3000-20-0-0-8"
+  ],
+  "slots": [
+    0,
+    4
+  ],
+  "seeds": [
+    1694800776784211402,
+    5647531314251584573
+  ],
+  "verifiedCells": 12,
+  "newRuns": 8,
+  "reusedControls": 4,
+  "files": {
+    "commands.json": {
+      "path": "outputs/p2-staged-eda-reassignment-check-20261201/commands.json",
+      "sha256": "6aba792b08b9dff77033c2f2c5d8f6ece3c43af81c52e3fb3efe585579ce0907"
+    },
+    "results.csv": {
+      "path": "outputs/p2-staged-eda-reassignment-check-20261201/results.csv",
+      "sha256": "1d2fdee2fefef3a4feaf6e5ea8a03c25437259ae5c18c1f55ec801b503a11a0a"
+    },
+    "raw-audit.json": {
+      "path": "outputs/p2-staged-eda-reassignment-check-20261201/raw-audit.json",
+      "sha256": "e7f411ea9755fa62c9151e81010c9e24183b2d90a05e2f568733c0999ac913cd"
+    },
+    "preflight.json": {
+      "path": "outputs/p2-staged-eda-reassignment-check-20261201/preflight.json",
+      "sha256": "0e835e0c7fe3b6ef029affc356cb26c803b0d2be2c575d0682400312aa0ea989"
+    },
+    "reassignment-data.csv": {
+      "path": "vault/Results/Evidence/p2-external-comparison-20261201/reassignment-data.csv",
+      "sha256": "1d2fdee2fefef3a4feaf6e5ea8a03c25437259ae5c18c1f55ec801b503a11a0a"
+    },
+    "run.py": {
+      "path": "outputs/p2-staged-eda-reassignment-check-20261201/run.py",
+      "sha256": "2533031bd7dfdefa2b99fca175a9f66ff6849489e3e60582dd8a3adbc5ce5604"
+    }
+  },
+  "cases": {
+    "1000-10-0-0-12__r0__staged-eda": {
+      "log": {
+        "path": "outputs/p2-external-comparison-20261201/cases/1000-10-0-0-12__r0__staged-eda.log",
+        "sha256": "4321b90ac516d2b5f8588ecf25ea797ac057f1bf89af9484867d7809646156ed"
+      },
+      "schedule": {
+        "path": "outputs/p2-external-comparison-20261201/cases/1000-10-0-0-12__r0__staged-eda.csv",
+        "sha256": "61b9280f63df43efc9e2ee886ca0177bf9b1d7ee1c21dd19f82223a729e3c686"
+      }
+    },
+    "1000-10-0-0-12__r0__no-delta": {
+      "log": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/1000-10-0-0-12__r0__no-delta.log",
+        "sha256": "93ad198b3f56dab472ebf775f05c33453288eff5cbeb368c2e271b511646c5ab"
+      },
+      "schedule": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/1000-10-0-0-12__r0__no-delta.csv",
+        "sha256": "c4fb57c5a1be7b64f42d0906d20517c743a261f9402e8f0fa32cae308c91a7ab"
+      }
+    },
+    "1000-10-0-0-12__r0__fixed-assignment": {
+      "log": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/1000-10-0-0-12__r0__fixed-assignment.log",
+        "sha256": "0f414a608e82d7d07fc9ab1c71da54a5db60fa035476743e9c61e18644c8677d"
+      },
+      "schedule": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/1000-10-0-0-12__r0__fixed-assignment.csv",
+        "sha256": "c4fb57c5a1be7b64f42d0906d20517c743a261f9402e8f0fa32cae308c91a7ab"
+      }
+    },
+    "1000-10-0-0-12__r4__staged-eda": {
+      "log": {
+        "path": "outputs/p2-external-comparison-20261201/cases/1000-10-0-0-12__r4__staged-eda.log",
+        "sha256": "dc038f90ea0822471ff1619262591c43d96251b5f2d4e9c90377337a53ee6417"
+      },
+      "schedule": {
+        "path": "outputs/p2-external-comparison-20261201/cases/1000-10-0-0-12__r4__staged-eda.csv",
+        "sha256": "c055ee933f58bac4d9645f853a0529f9773e2d02a843402e6da491803283572d"
+      }
+    },
+    "1000-10-0-0-12__r4__no-delta": {
+      "log": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/1000-10-0-0-12__r4__no-delta.log",
+        "sha256": "3ca4dead49143f126bbea1083fc19739249dacdd9392fd79b12a9e6af437bde0"
+      },
+      "schedule": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/1000-10-0-0-12__r4__no-delta.csv",
+        "sha256": "c50a03c65ada9130e92af45e907e789011fae49d1fdb64933093085a5f1d40e1"
+      }
+    },
+    "1000-10-0-0-12__r4__fixed-assignment": {
+      "log": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/1000-10-0-0-12__r4__fixed-assignment.log",
+        "sha256": "834f2e5f1cc0ea247dba228b3a3c0b097eb605f085cf097cf4cdd8cb8a94fb4c"
+      },
+      "schedule": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/1000-10-0-0-12__r4__fixed-assignment.csv",
+        "sha256": "c50a03c65ada9130e92af45e907e789011fae49d1fdb64933093085a5f1d40e1"
+      }
+    },
+    "3000-20-0-0-8__r0__staged-eda": {
+      "log": {
+        "path": "outputs/p2-external-comparison-20261201/cases/3000-20-0-0-8__r0__staged-eda.log",
+        "sha256": "3daeea29dbe50ed9d9e51424aa5119f64f4551f936b5859efb3b98ec37168018"
+      },
+      "schedule": {
+        "path": "outputs/p2-external-comparison-20261201/cases/3000-20-0-0-8__r0__staged-eda.csv",
+        "sha256": "1168d7e8ce312473847463ab234983fd5a438b7540eade09251cbbace2d850fc"
+      }
+    },
+    "3000-20-0-0-8__r0__no-delta": {
+      "log": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/3000-20-0-0-8__r0__no-delta.log",
+        "sha256": "c180cf7d60a90d833c86508ef77bdfc3c6c2887a305d4dac3ff85733147d2f6e"
+      },
+      "schedule": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/3000-20-0-0-8__r0__no-delta.csv",
+        "sha256": "f15ef3d4ac3d3f7e18c47e24dd38fd1dfcc17ae1198c6d07fb93a4f2b17e8ef7"
+      }
+    },
+    "3000-20-0-0-8__r0__fixed-assignment": {
+      "log": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/3000-20-0-0-8__r0__fixed-assignment.log",
+        "sha256": "87ff46c0b2d23391ed60bea510754af5ca062239c2d018419a7b21f0af25af88"
+      },
+      "schedule": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/3000-20-0-0-8__r0__fixed-assignment.csv",
+        "sha256": "f15ef3d4ac3d3f7e18c47e24dd38fd1dfcc17ae1198c6d07fb93a4f2b17e8ef7"
+      }
+    },
+    "3000-20-0-0-8__r4__staged-eda": {
+      "log": {
+        "path": "outputs/p2-external-comparison-20261201/cases/3000-20-0-0-8__r4__staged-eda.log",
+        "sha256": "1fdbcecc8ea9accc5134c7a3bf730b42f3499a1f791c7f9342842aadf8e452f7"
+      },
+      "schedule": {
+        "path": "outputs/p2-external-comparison-20261201/cases/3000-20-0-0-8__r4__staged-eda.csv",
+        "sha256": "a8c9f97ba7597e8edb6bc95ff8af001290d7ffc734cf8d20248018cdce550c73"
+      }
+    },
+    "3000-20-0-0-8__r4__no-delta": {
+      "log": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/3000-20-0-0-8__r4__no-delta.log",
+        "sha256": "5e88a873720b7aaac48f3d319ba2bb350962e048b08de8a1c88961aae437f54d"
+      },
+      "schedule": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/3000-20-0-0-8__r4__no-delta.csv",
+        "sha256": "c4e586ec9df5cfe8c9dae39b6cbc0bd981a54a9136171d8abd0d1c0d82ef51e8"
+      }
+    },
+    "3000-20-0-0-8__r4__fixed-assignment": {
+      "log": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/3000-20-0-0-8__r4__fixed-assignment.log",
+        "sha256": "6e91016bbbc7b49e15633d637a49fa8ff355532c8940fa17b245cd92e622f2ad"
+      },
+      "schedule": {
+        "path": "outputs/p2-staged-eda-reassignment-check-20261201/cases/3000-20-0-0-8__r4__fixed-assignment.csv",
+        "sha256": "c4e586ec9df5cfe8c9dae39b6cbc0bd981a54a9136171d8abd0d1c0d82ef51e8"
+      }
+    }
+  }
+}

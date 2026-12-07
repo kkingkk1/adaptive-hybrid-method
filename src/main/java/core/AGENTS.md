@@ -41,6 +41,7 @@
 |------|------|
 | `run()` | 初始化单星种群，按评估预算执行搜索并返回 HybResult |
 | `runWithParentSelection(rule, seed)` | 按指定池和路由执行等额度实验，固定 FULL/FULL、GREEDY、种群大小和全局 Top-N |
+| `runWithEdaFromUniformPool(seed)` | 共用 UNIFORM_POOL 的初始种群、EDA 随机流、解码和计费。每批固定选 EDA。由协调器在显式启用的退出校准阶段调用 |
 | `HybResult.getParentSelectionTrace()` | 返回初始化任务顺序和种群的 SHA-256、初始评估数和各轮计数、收益、概率。默认入口返回 `null` |
 | `printGenerationLog(int, int, double, long)` | 打印逐代曲线日志，输出代数、eval/maxFes、当前种群规模、当前最优适应度、单代耗时与 eval 进度 |
 | `setEnableGenerationLog(boolean)` | 设置是否打印逐代日志 |

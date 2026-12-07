@@ -1,0 +1,193 @@
+{
+  "gitHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "commands": {
+    "path": "outputs/exit-eda-targeted-adoption-20261202/commands.json",
+    "sha256": "ed778c6483d2ea75f4a4021e1d8524c87168d09e6bec1ce35ba790f7a49b526a"
+  },
+  "productionClass": {
+    "path": "target/classes/main/TaskAllocationCoordinator.class",
+    "sha256": "1792b40a982b0b850cd18f3a9836f1ea983cf7c37150140b7e5b4bb7960fcadd"
+  },
+  "cases": [
+    {
+      "case": {
+        "profit": 20844,
+        "scheduled": 3842,
+        "initialAssigned": 3857,
+        "totalPriority": 21688,
+        "acceptedMoves": 0,
+        "reassignRounds": 2,
+        "firstAttitudeStarts": 0,
+        "lastAttitudeEnds": 0,
+        "population": 196,
+        "budget": 19600,
+        "perRun": 0,
+        "seed": 3526293807697939735,
+        "label": "stalled-r0",
+        "scene": "4000-40-1-12-18",
+        "schedule": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\exit-eda-targeted-adoption-20261202\\stalled-r0.csv",
+        "calibratedSatellites": 9,
+        "exitFes": 88200,
+        "referenceExitFes": 88200,
+        "identicalSchedule": true,
+        "legalRawSchedule": true
+      },
+      "log": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/stalled-r0.log",
+        "sha256": "a58425b310a6c6e7cf6fcc721d7d06459dcb6db10f88bd03b66b7e894cc51e63"
+      },
+      "schedule": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/stalled-r0.csv",
+        "sha256": "f4c0e5c53d9c2c0b961b9c6ccb938b8f34e4888fae3bd17330a56eccd328a4ab"
+      },
+      "reference": {
+        "path": "outputs/p2-no-migration-eda-probe-20261202/4000-40-1-12-18__r0__targeted-eda.csv",
+        "sha256": "f4c0e5c53d9c2c0b961b9c6ccb938b8f34e4888fae3bd17330a56eccd328a4ab"
+      }
+    },
+    {
+      "case": {
+        "profit": 20846,
+        "scheduled": 3843,
+        "initialAssigned": 3857,
+        "totalPriority": 21688,
+        "acceptedMoves": 0,
+        "reassignRounds": 2,
+        "firstAttitudeStarts": 0,
+        "lastAttitudeEnds": 0,
+        "population": 196,
+        "budget": 19600,
+        "perRun": 4,
+        "seed": 6925177733359829488,
+        "label": "stalled-r4",
+        "scene": "4000-40-1-12-18",
+        "schedule": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\exit-eda-targeted-adoption-20261202\\stalled-r4.csv",
+        "calibratedSatellites": 10,
+        "exitFes": 98000,
+        "referenceExitFes": 98000,
+        "identicalSchedule": true,
+        "legalRawSchedule": true
+      },
+      "log": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/stalled-r4.log",
+        "sha256": "567163a0a34e062b003123adb35e5bb84cb66fa783d096c56cf9902ad9346949"
+      },
+      "schedule": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/stalled-r4.csv",
+        "sha256": "15da9ecdfac4a0934b1146155aeafc8267857f0d765007d00a2b1e303ac81bb5"
+      },
+      "reference": {
+        "path": "outputs/p2-no-migration-eda-probe-20261202/4000-40-1-12-18__r4__targeted-eda.csv",
+        "sha256": "15da9ecdfac4a0934b1146155aeafc8267857f0d765007d00a2b1e303ac81bb5"
+      }
+    },
+    {
+      "case": {
+        "profit": 10693,
+        "scheduled": 1965,
+        "initialAssigned": 1965,
+        "totalPriority": 10862,
+        "acceptedMoves": 0,
+        "reassignRounds": 2,
+        "firstAttitudeStarts": 0,
+        "lastAttitudeEnds": 0,
+        "population": 196,
+        "budget": 19600,
+        "perRun": 0,
+        "seed": 1146114331680281,
+        "label": "assigned-full",
+        "scene": "2000-20-1-12-24",
+        "schedule": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\exit-eda-targeted-adoption-20261202\\assigned-full.csv",
+        "calibratedSatellites": 0,
+        "exitFes": 0,
+        "referenceExitFes": 0,
+        "identicalSchedule": true,
+        "legalRawSchedule": true
+      },
+      "log": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/assigned-full.log",
+        "sha256": "dabfa4d27be770f8007bfe13641b315fd02955f39a74aba162735a42d341adba"
+      },
+      "schedule": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/assigned-full.csv",
+        "sha256": "be10f1d5a2586f5609988bfe6ece58964aad18b2c9cc793aa6f66fa072b798a2"
+      },
+      "reference": {
+        "path": "outputs/p2-no-migration-eda-probe-20261202/2000-20-1-12-24__r0.csv",
+        "sha256": "be10f1d5a2586f5609988bfe6ece58964aad18b2c9cc793aa6f66fa072b798a2"
+      }
+    },
+    {
+      "case": {
+        "profit": 2650,
+        "scheduled": 397,
+        "initialAssigned": 615,
+        "totalPriority": 5571,
+        "acceptedMoves": 28,
+        "reassignRounds": 5,
+        "firstAttitudeStarts": 0,
+        "lastAttitudeEnds": 0,
+        "population": 196,
+        "budget": 19600,
+        "perRun": 0,
+        "seed": 5647531314251584573,
+        "label": "productive-migration",
+        "scene": "1000-10-0-0-12",
+        "schedule": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\exit-eda-targeted-adoption-20261202\\productive-migration.csv",
+        "calibratedSatellites": 10,
+        "exitFes": 98000,
+        "referenceExitFes": 98000,
+        "identicalSchedule": true,
+        "legalRawSchedule": true
+      },
+      "log": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/productive-migration.log",
+        "sha256": "6b78b33b4057f7b11554a6d7467098c21a8200fa043b8414f4e042c34abc9dfc"
+      },
+      "schedule": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/productive-migration.csv",
+        "sha256": "61b9280f63df43efc9e2ee886ca0177bf9b1d7ee1c21dd19f82223a729e3c686"
+      },
+      "reference": {
+        "path": "outputs/p2-external-comparison-20261201/cases/1000-10-0-0-12__r0__staged-eda.csv",
+        "sha256": "61b9280f63df43efc9e2ee886ca0177bf9b1d7ee1c21dd19f82223a729e3c686"
+      }
+    },
+    {
+      "case": {
+        "profit": 2586,
+        "scheduled": 389,
+        "initialAssigned": 615,
+        "totalPriority": 5571,
+        "acceptedMoves": 25,
+        "reassignRounds": 5,
+        "firstAttitudeStarts": 0,
+        "lastAttitudeEnds": 0,
+        "population": 196,
+        "budget": 19600,
+        "perRun": 0,
+        "seed": 5647531314251584573,
+        "label": "legacy-rk-hma",
+        "scene": "1000-10-0-0-12",
+        "schedule": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\exit-eda-targeted-adoption-20261202\\legacy-rk-hma.csv",
+        "calibratedSatellites": 0,
+        "exitFes": 0,
+        "referenceExitFes": 0,
+        "identicalSchedule": true,
+        "legalRawSchedule": true
+      },
+      "log": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/legacy-rk-hma.log",
+        "sha256": "c18818b6c8551db910674606eda20f7ae257bd8f2d25b511d5ef0a16272e07a7"
+      },
+      "schedule": {
+        "path": "outputs/exit-eda-targeted-adoption-20261202/legacy-rk-hma.csv",
+        "sha256": "85570f9350d2b5ca93e2c10348c5d87e1954b7efc1bd0f87842e2854e590db12"
+      },
+      "reference": {
+        "path": "outputs/p2-external-comparison-20261201/cases/1000-10-0-0-12__r0__rk-hma.csv",
+        "sha256": "85570f9350d2b5ca93e2c10348c5d87e1954b7efc1bd0f87842e2854e590db12"
+      }
+    }
+  ]
+}

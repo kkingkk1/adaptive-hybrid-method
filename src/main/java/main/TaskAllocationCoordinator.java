@@ -46,6 +46,8 @@ public class TaskAllocationCoordinator {
   private static final double TASK_SAT_SUCCESS_BOOST = TuningConfig.getDouble("coord.taskSatSuccessBoost", TuningDefaults.COORD_TASK_SAT_SUCCESS_BOOST);
   private static final double TASK_SAT_FAILURE_PENALTY = TuningConfig.getDouble("coord.taskSatFailurePenalty", TuningDefaults.COORD_TASK_SAT_FAILURE_PENALTY);
   private static final String LOCAL_REFINE_HOT_START_BUDGET_PROPERTY = "taskcoord.localRefineHotStartBudget.enabled";
+  static final String PER_SATELLITE_EXIT_CALIBRATION_PROPERTY = "coord.perSatelliteExitCalibration";
+  static final String EXIT_CALIBRATION_EDA_PROPERTY = "coord.exitCalibrationEda";
   /** Budget reduction ratio for full evaluation with inherited state (relative to maxFes) */
   private static final double FULL_REFINE_BUDGET_RATIO = TuningConfig.getDouble("coord.fullRefineBudgetRatio", TuningDefaults.COORD_FULL_REFINE_BUDGET_RATIO);
   /** Minimum guaranteed generations for full budget reduction */
@@ -380,6 +382,7 @@ public class TaskAllocationCoordinator {
     public final InsertionMode insertionMode;
     public final long seed;
     private final HybCec.ParentSelectionRule parentSelectionRule;
+    private final boolean exitCalibrationEda;
 
     public HybCecConfig(int[] parentsIndex, int[] oL, int oLRand, int oO, int strSurvive, int nPop, int maxFes, InsertionMode insertionMode, long seed) {
       this(
@@ -409,6 +412,12 @@ public class TaskAllocationCoordinator {
       this.seed = seed;
       String rule = singleAlgorithmMode ? null : System.getProperty(PARENT_SELECTION_PROPERTY);
       this.parentSelectionRule = rule == null ? null : HybCec.ParentSelectionRule.valueOf(rule);
+      this.exitCalibrationEda = Boolean.getBoolean(EXIT_CALIBRATION_EDA_PROPERTY);
+      if (exitCalibrationEda && (this.parentSelectionRule != HybCec.ParentSelectionRule.UNIFORM_POOL
+        || !Boolean.getBoolean(PER_SATELLITE_EXIT_CALIBRATION_PROPERTY))) {
+        throw new IllegalArgumentException(EXIT_CALIBRATION_EDA_PROPERTY
+          + " requires UNIFORM_POOL and " + PER_SATELLITE_EXIT_CALIBRATION_PROPERTY);
+      }
     }
   }
 
@@ -473,6 +482,19 @@ public class TaskAllocationCoordinator {
     Map<Integer, Integer> finalAssignmentSnapshot = bestTaskAssignmentSnapshot.isEmpty()
       ? copyAssignmentSnapshot(taskAssignment)
       : copyAssignmentSnapshot(bestTaskAssignmentSnapshot);
+    if (hybCecConfig.exitCalibrationEda) {
+      Set<Integer> scheduledIds = collectScheduledTaskIds(scheduledPlans);
+      Set<Integer> calibrationSatellites = new HashSet<>();
+      finalAssignmentSnapshot.forEach((taskId, satelliteId) -> {
+        if (!scheduledIds.contains(taskId)) {
+          calibrationSatellites.add(satelliteId);
+        }
+      });
+      if (!calibrationSatellites.isEmpty()) {
+        scheduledPlans = calibrateIfBetter(
+          finalAssignmentSnapshot, hybCecConfig, scheduledPlans, calibrationSatellites);
+      }
+    }
     return assignmentDeltaEvaluator.materializePlans(scheduledPlans, finalAssignmentSnapshot, hybCecConfig.insertionMode);
   }
 
@@ -846,8 +868,8 @@ public class TaskAllocationCoordinator {
     }
     Map<Integer, Integer> bestAssignment = bestTaskAssignmentSnapshot.isEmpty()
       ? baselineAssignmentSnapshot : bestTaskAssignmentSnapshot;
-    if (pendingCalibration) {
-      bestPlans = calibrateIfBetter(bestAssignment, config, bestPlans);
+    if (pendingCalibration && !config.exitCalibrationEda) {
+      bestPlans = calibrateIfBetter(bestAssignment, config, bestPlans, null);
     }
     syncSatelliteTaskViews(bestAssignment);
     return bestPlans;
@@ -856,21 +878,51 @@ public class TaskAllocationCoordinator {
   private Map<Integer, SchedulingPlan> calibrateIfBetter(
     Map<Integer, Integer> assignmentSnapshot,
     HybCecConfig config,
-    Map<Integer, SchedulingPlan> incumbent
+    Map<Integer, SchedulingPlan> incumbent,
+    Set<Integer> calibrationSatellites
   ) throws Exception {
     double incumbentProfit = calculateTotalProfit(incumbent);
     Map<Integer, SatelliteState> previousStates = copySatelliteStates(satelliteStates);
-    boolean improved = false;
+    boolean committed = false;
     try {
-      Map<Integer, SchedulingPlan> calibratedPlans = evaluateAssignmentSnapshot(assignmentSnapshot, config);
-      improved = calculateTotalProfit(calibratedPlans) > incumbentProfit;
-      return improved ? calibratedPlans : incumbent;
+      Map<Integer, SchedulingPlan> calibratedPlans = evaluateAssignmentSnapshot(
+        assignmentSnapshot, config, config.exitCalibrationEda, calibrationSatellites);
+      if (config.exitCalibrationEda || Boolean.getBoolean(PER_SATELLITE_EXIT_CALIBRATION_PROPERTY)) {
+        Map<Integer, SchedulingPlan> merged = retainBestCalibrationPlans(incumbent, calibratedPlans, previousStates);
+        committed = true;
+        return merged;
+      }
+      committed = calculateTotalProfit(calibratedPlans) > incumbentProfit;
+      return committed ? calibratedPlans : incumbent;
     } finally {
-      if (!improved) {
+      if (!committed) {
         satelliteStates.clear();
         satelliteStates.putAll(previousStates);
       }
     }
+  }
+
+  private Map<Integer, SchedulingPlan> retainBestCalibrationPlans(Map<Integer, SchedulingPlan> incumbent,
+    Map<Integer, SchedulingPlan> calibrated, Map<Integer, SatelliteState> previousStates) {
+    Map<Integer, SchedulingPlan> merged = newSatelliteIdMap();
+    for (Satellite satellite : satellites) {
+      int id = satellite.getId();
+      SchedulingPlan previous = incumbent.get(id);
+      SchedulingPlan candidate = calibrated.get(id);
+      int previousProfit = previous == null ? 0 : previous.getTotalProfit();
+      if (candidate != null && candidate.getTotalProfit() > previousProfit) {
+        merged.put(id, candidate);
+        continue;
+      }
+      merged.put(id, previous);
+      SatelliteState previousState = previousStates.get(id);
+      if (previousState == null) {
+        satelliteStates.remove(id);
+      } else {
+        satelliteStates.put(id, previousState);
+      }
+    }
+    return merged;
   }
 
   private Map<Integer, SchedulingPlan> scheduleSingleSatelliteMode(HybCecConfig config) throws Exception {
@@ -892,7 +944,7 @@ public class TaskAllocationCoordinator {
   }
 
   private SchedulingPlan scheduleSingleSatellite(Satellite satellite, List<Task> orderedTasks, HybCecConfig config) throws Exception {
-    return evaluateSingleSatellite(satellite, orderedTasks, config, satelliteStates, false).plan;
+    return evaluateSingleSatellite(satellite, orderedTasks, config, satelliteStates, false, false).plan;
   }
 
   private SatelliteEvaluationResult evaluateSingleSatellite(
@@ -900,7 +952,8 @@ public class TaskAllocationCoordinator {
     List<Task> orderedTasks,
     HybCecConfig config,
     Map<Integer, SatelliteState> stateStore,
-    boolean deferStateCommit
+    boolean deferStateCommit,
+    boolean useExitEda
   ) throws Exception {
     int dimension = orderedTasks.size();
     if (dimension <= 0) {
@@ -955,9 +1008,14 @@ public class TaskAllocationCoordinator {
           || Boolean.getBoolean(RunSingleHybridConfig.GENERATION_LOG_ENABLED_PROPERTY));
       hybCec.setGenerationLogInterval(Integer.getInteger(RunSingleHybridConfig.LOG_INTERVAL_PROPERTY, 1));
       hybCec.setAllTasks(new ArrayList<>(orderedTasks));
-      HybCec.HybResult result = config.parentSelectionRule == null
-        ? hybCec.run()
-        : hybCec.runWithParentSelection(config.parentSelectionRule, satelliteSeed);
+      HybCec.HybResult result;
+      if (useExitEda) {
+        result = hybCec.runWithEdaFromUniformPool(satelliteSeed);
+      } else if (config.parentSelectionRule != null) {
+        result = hybCec.runWithParentSelection(config.parentSelectionRule, satelliteSeed);
+      } else {
+        result = hybCec.run();
+      }
       solution = result.getGbestSolution();
       trace = buildConvergenceTrace(-1, satellite.getId(), effectiveMaxFes, result);
     }
@@ -1307,20 +1365,28 @@ public class TaskAllocationCoordinator {
   }
 
   private Map<Integer, SchedulingPlan> evaluateAssignmentSnapshot(Map<Integer, Integer> assignmentSnapshot, HybCecConfig config) throws Exception {
+    return evaluateAssignmentSnapshot(assignmentSnapshot, config, false, null);
+  }
+
+  private Map<Integer, SchedulingPlan> evaluateAssignmentSnapshot(Map<Integer, Integer> assignmentSnapshot,
+    HybCecConfig config, boolean useExitEda, Set<Integer> satelliteIds) throws Exception {
     syncSatelliteTaskViews(assignmentSnapshot);
+    List<Satellite> satellitesToEvaluate = satelliteIds == null ? satellites
+      : satellites.stream().filter(satellite -> satelliteIds.contains(satellite.getId())).toList();
     Map<Integer, SchedulingPlan> plans;
     if (satellites.size() <= 1) {
       // Single satellite: no parallelism needed
       plans = new HashMap<>();
-      for (Satellite sat : satellites) {
+      for (Satellite sat : satellitesToEvaluate) {
         List<Task> orderedTasks = getOrderedTasksForSatellite(sat.getId(), assignmentSnapshot);
-        SchedulingPlan plan = scheduleSingleSatellite(sat, orderedTasks, config);
+        SchedulingPlan plan = evaluateSingleSatellite(
+          sat, orderedTasks, config, satelliteStates, false, useExitEda).plan;
         plans.put(sat.getId(), plan);
       }
     } else {
       // Pre-compute ordered tasks sequentially (reads shared globalTaskKeys / task-satellite scores)
       Map<Integer, List<Task>> precomputedOrderedTasks = new LinkedHashMap<>();
-      for (Satellite sat : satellites) {
+      for (Satellite sat : satellitesToEvaluate) {
         precomputedOrderedTasks.put(sat.getId(),
             getOrderedTasksForSatellite(sat.getId(), assignmentSnapshot));
       }
@@ -1335,9 +1401,9 @@ public class TaskAllocationCoordinator {
       Map<Integer, SatelliteEvaluationResult> deterministicResults = deterministic
         ? new ConcurrentHashMap<>()
         : Collections.emptyMap();
-      CompletableFuture<?>[] futures = new CompletableFuture[satellites.size()];
-      for (int i = 0; i < satellites.size(); i++) {
-        Satellite sat = satellites.get(i);
+      CompletableFuture<?>[] futures = new CompletableFuture<?>[satellitesToEvaluate.size()];
+      for (int i = 0; i < satellitesToEvaluate.size(); i++) {
+        Satellite sat = satellitesToEvaluate.get(i);
         List<Task> orderedTasks = precomputedOrderedTasks.get(sat.getId());
         futures[i] = CompletableFuture.runAsync(() -> {
           try {
@@ -1347,12 +1413,14 @@ public class TaskAllocationCoordinator {
                 orderedTasks,
                 config,
                 readOnlyStateSnapshot,
-                true
+                true,
+                useExitEda
               );
               deterministicResults.put(sat.getId(), result);
               parallelPlans.put(sat.getId(), result.plan);
             } else {
-              SchedulingPlan plan = scheduleSingleSatellite(sat, orderedTasks, config);
+              SchedulingPlan plan = evaluateSingleSatellite(
+                sat, orderedTasks, config, satelliteStates, false, useExitEda).plan;
               parallelPlans.put(sat.getId(), plan);
             }
           } catch (Exception e) {
@@ -1438,12 +1506,17 @@ public class TaskAllocationCoordinator {
     assignmentDeltaEvaluator.validatePlanCoverage(plans, label);
   }
 
-  private SchedulingStats collectSchedulingStats(Map<Integer, SchedulingPlan> currentPlans) {
+  private Set<Integer> collectScheduledTaskIds(Map<Integer, SchedulingPlan> currentPlans) {
     Set<Integer> scheduledTaskIds = new LinkedHashSet<>();
     for (int i = 0; i < satellites.size(); i++) {
       SchedulingPlan plan = currentPlans.get(satellites.get(i).getId());
       scheduledTaskIds.addAll(getScheduledTaskIds(plan));
     }
+    return scheduledTaskIds;
+  }
+
+  private SchedulingStats collectSchedulingStats(Map<Integer, SchedulingPlan> currentPlans) {
+    Set<Integer> scheduledTaskIds = collectScheduledTaskIds(currentPlans);
     Set<Task> unscheduledTasks = new LinkedHashSet<>();
     for (Task task : allTasks) {
       if (scheduledTaskIds.contains(task.getId())) {

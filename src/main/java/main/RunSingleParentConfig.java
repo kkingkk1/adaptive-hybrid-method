@@ -599,7 +599,7 @@ public class RunSingleParentConfig {
     return builder.toString();
   }
 
-  private static Properties createBaselineProperties(
+  static Properties createBaselineProperties(
     String dataDir,
     int numTasks,
     int numSatellites,
@@ -624,6 +624,8 @@ public class RunSingleParentConfig {
     properties.setProperty("nRun", String.valueOf(nRun));
     properties.setProperty("nPop", String.valueOf(nPop));
     properties.setProperty("maxFes", String.valueOf(maxFes));
+    properties.setProperty(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY,
+      Boolean.toString(Boolean.getBoolean(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY)));
     properties.setProperty("metricLabel", metricLabel);
     properties.setProperty("metricValue", String.valueOf(metricValue));
     properties.setProperty("bestProfit", String.valueOf(bestProfit));
@@ -636,7 +638,7 @@ public class RunSingleParentConfig {
     return properties;
   }
 
-  private static boolean baselineContextMatches(
+  static boolean baselineContextMatches(
     Properties properties,
     String dataDir,
     int numTasks,
@@ -652,7 +654,9 @@ public class RunSingleParentConfig {
       && configToCsv(config).equals(properties.getProperty("configCsv"))
       && String.valueOf(nRun).equals(properties.getProperty("nRun"))
       && String.valueOf(nPop).equals(properties.getProperty("nPop"))
-      && String.valueOf(maxFes).equals(properties.getProperty("maxFes"));
+      && String.valueOf(maxFes).equals(properties.getProperty("maxFes"))
+      && Boolean.toString(Boolean.getBoolean(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY))
+        .equals(properties.getProperty(TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY, "false"));
   }
 
   private static Properties loadBaselineProperties(Path baselineFile) throws IOException {

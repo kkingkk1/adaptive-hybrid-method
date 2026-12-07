@@ -252,6 +252,64 @@ class RunSingleHybridConfigTest {
   }
 
   @Test
+  void baselineContextSeparatesExitCalibrationModesAndAcceptsLegacyDisabledBaseline() {
+    int[] config = {4, 1, 0, 0, 0, 0};
+    String property = TaskAllocationCoordinator.PER_SATELLITE_EXIT_CALIBRATION_PROPERTY;
+    String edaProperty = TaskAllocationCoordinator.EXIT_CALIBRATION_EDA_PROPERTY;
+    String previous = System.getProperty(property);
+    String previousEda = System.getProperty(edaProperty);
+    try {
+      System.clearProperty(property);
+      System.clearProperty(edaProperty);
+      Properties legacy = RunSingleHybridConfig.createBaselineProperties(
+        "sceneA", 500, 5, config, 1, 25, 250, "optimizedProfit", 123.0, 123L, 45.6, 789L, 500, 320, 999, "42"
+      );
+      assertEquals("false", legacy.remove(property));
+      assertEquals("false", legacy.remove(edaProperty));
+      assertTrue(RunSingleHybridConfig.baselineContextMatches(legacy, "sceneA", 500, 5, config, 1, 25, 250, "42"));
+
+      System.setProperty(property, "true");
+      assertFalse(RunSingleHybridConfig.baselineContextMatches(legacy, "sceneA", 500, 5, config, 1, 25, 250, "42"));
+      Properties enabled = RunSingleHybridConfig.createBaselineProperties(
+        "sceneA", 500, 5, config, 1, 25, 250, "optimizedProfit", 123.0, 123L, 45.6, 789L, 500, 320, 999, "42"
+      );
+      assertEquals("true", enabled.getProperty(property));
+      assertEquals("false", enabled.remove(edaProperty));
+      assertTrue(RunSingleHybridConfig.baselineContextMatches(enabled, "sceneA", 500, 5, config, 1, 25, 250, "42"));
+
+      System.setProperty(edaProperty, "true");
+      assertFalse(RunSingleHybridConfig.baselineContextMatches(enabled, "sceneA", 500, 5, config, 1, 25, 250, "42"));
+      Properties eda = RunSingleHybridConfig.createBaselineProperties(
+        "sceneA", 500, 5, config, 1, 25, 250, "optimizedProfit", 123.0, 123L, 45.6, 789L, 500, 320, 999, "42"
+      );
+      assertEquals("true", eda.getProperty(edaProperty));
+      assertEquals("unscheduledAssigned", eda.getProperty("exitCalibrationEdaPolicy"));
+      assertTrue(RunSingleHybridConfig.baselineContextMatches(eda, "sceneA", 500, 5, config, 1, 25, 250, "42"));
+      Properties previousEdaBaseline = new Properties();
+      previousEdaBaseline.putAll(eda);
+      previousEdaBaseline.remove("exitCalibrationEdaPolicy");
+      assertFalse(RunSingleHybridConfig.baselineContextMatches(
+        previousEdaBaseline, "sceneA", 500, 5, config, 1, 25, 250, "42"));
+      System.clearProperty(edaProperty);
+      assertFalse(RunSingleHybridConfig.baselineContextMatches(eda, "sceneA", 500, 5, config, 1, 25, 250, "42"));
+
+      System.setProperty(property, "false");
+      assertFalse(RunSingleHybridConfig.baselineContextMatches(enabled, "sceneA", 500, 5, config, 1, 25, 250, "42"));
+    } finally {
+      if (previous == null) {
+        System.clearProperty(property);
+      } else {
+        System.setProperty(property, previous);
+      }
+      if (previousEda == null) {
+        System.clearProperty(edaProperty);
+      } else {
+        System.setProperty(edaProperty, previousEda);
+      }
+    }
+  }
+
+  @Test
   void validateArgsRejectsOutOfRangeOperationOrderAndSurvivorCodes() throws Exception {
     Method validateArgs = RunSingleHybridConfig.class.getDeclaredMethod(
       "validateArgs",

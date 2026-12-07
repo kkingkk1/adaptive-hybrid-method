@@ -1,0 +1,633 @@
+{
+  "experimentId": "p2-split-calibration-20261201",
+  "gitHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "data": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-split-calibration-20261201\\data.csv",
+    "sha256": "0b29b26c54c6a303ca16b57aa9a46e0ad9e498fe4de04d012044f991085a8e36"
+  },
+  "sourceData": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\results.csv",
+    "sha256": "0b29b26c54c6a303ca16b57aa9a46e0ad9e498fe4de04d012044f991085a8e36"
+  },
+  "archiveScript": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\verify_archive.py",
+    "sha256": "79d3b5c567769bb6f6532594d6e5a78b4df1cc444e1a40337c62a9d03007092c"
+  },
+  "archiveCommand": [
+    "C:\\Users\\a_wei\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\verify_archive.py"
+  ],
+  "commands": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\commands.json",
+    "sha256": "68d9a8f5e668195aa56d28cde89060995cf2c50150397ba1362fd5e9a9968742"
+  },
+  "runner": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\run.py",
+    "sha256": "1599235363cd63fa33ffd7379274c17b7bd59938d0b6054042a19b0953c67ff5"
+  },
+  "buildLog": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\build.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "seedTable": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\scene-seeds-native290002.properties",
+    "sha256": "3cbbdd92cdeb2646ca7fa52a6d51e0ba472fcd74576e4f1416b23d7cf559d1d6"
+  },
+  "preflight": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\preflight.json",
+    "sha256": "8cd1a46f54b7563d0674c7d2e3b116ea76b5302704cc4f1f38574d8db134d904"
+  },
+  "upstreamFullU10Commands": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\commands.json",
+    "sha256": "28e3386d2aed31d42d8d2d4732777978b158a9dd5c38f4414fbe3749e452141b"
+  },
+  "verifiedFrozenInputs": 449,
+  "trialOnlyFlags": [
+    "trial.splitCalibration",
+    "trial.fullEdaCalibration"
+  ],
+  "trialSources": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\TaskAllocationCoordinator.java",
+      "sha256": "e8e5010fcbd751c7df2c1c351cc6a42a6f2545b1b0cc9fee19469d65cac4cfc9"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\HybCec.java",
+      "sha256": "6bdc65ca8b8e8e9fc4c0917fc23672309a88f6449c7afa21dc35d076d7e08210"
+    }
+  ],
+  "productionSourcesObserved": [
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\src\\main\\java\\main\\TaskAllocationCoordinator.java",
+      "sha256": "a02d31840eae27817a5acf01a753e590879b2cd2f95ea20078f4abd0e9d82ec3"
+    },
+    {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\src\\main\\java\\core\\HybCec.java",
+      "sha256": "ba0d37c1e3db6a001daf78ad54d984d5e4fd49e368643c8df0a78ba64aeac07a"
+    }
+  ],
+  "scope": {
+    "newJvmRuns": 10,
+    "archivedControlsInMatrix": 2,
+    "archivedReplayReferenceOnly": 2,
+    "pairedSceneSeedCellsPerContrast": 4,
+    "normalization": "100 times paired integer terminal difference divided by scene total priority, followed by an equal scene mean",
+    "paidBudget": "same 19,600 initial and 9,800 exit FEs per active satellite; two 4,900-FE branches in split",
+    "materializations": "final exit candidate schedules; counted separately from paid evaluations",
+    "bounds": "same initial U10 and exit input, descriptive four-cell observations; no wall/CPU benefit claim"
+  },
+  "cases": [
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 16,
+      "mode": "full-u10",
+      "source": "same-batch-replay",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__full-u10.log",
+        "sha256": "74944a5ff85f95cac650506e39d4b7bb861f970044669e0968135bc0ed12313e"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__full-u10.json",
+        "sha256": "83088055b00dccd1915a84b95ef6d9c3de72cfcc471e92e0175f28c5472fb7c6"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__full-u10.process.json",
+        "sha256": "7aee69d2cd9267a9efa98d7673778fab09bd542b8c8dd63068b4057cff1631d0"
+      },
+      "manualPreflight": true,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1138252824073999"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 16,
+      "mode": "split",
+      "source": "same-batch-trial",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__split.log",
+        "sha256": "69c9cdcea237f4529c461755d1fef3835244ac5394976c85a5f35c847ef8f7e1"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__split.json",
+        "sha256": "4d1cc4e490319936af3fefe931c03f95239b6e6b977f9b91cd8de87fcf6c421d"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__split.process.json",
+        "sha256": "ae3beb8713f31d4d25897c423282be2f334c5ab07c3657e895be98f51b947ce4"
+      },
+      "manualPreflight": true,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1138252824073999"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 16,
+      "mode": "full-eda",
+      "source": "same-batch-trial",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__full-eda.log",
+        "sha256": "efca184f3b7319c153035af64174a9d109ef31c4609da8a9da90b2f83fe89114"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__full-eda.json",
+        "sha256": "8903fcf3302a6d4d382989c7ea9b1ae4fd00753f70adc61562f8669f45329159"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r16__full-eda.process.json",
+        "sha256": "70e0604bc7a4768458920c9d3ae3912554068f7a57788ea385d7ba3ca73b31d9"
+      },
+      "manualPreflight": true,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1138252824073999"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 19,
+      "mode": "full-u10",
+      "source": "same-batch-replay",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__full-u10.log",
+        "sha256": "0c7431a85a16b9c06f66e83a2990228fe2af17c81d1df87b880341f57ea34f83"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__full-u10.json",
+        "sha256": "3dd441ce941529569828f5b655487420708b533411cc2d4e2d32f44f88ac0700"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__full-u10.process.json",
+        "sha256": "cce39945f12a368fbc8078f9546cc4719158c2a411bc1bfa6ea753c0ddac86fa"
+      },
+      "manualPreflight": true,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1138252824074002"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 19,
+      "mode": "split",
+      "source": "same-batch-trial",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__split.log",
+        "sha256": "61daf9d0e40ae9c6d7c6ae65883d0a705b974c1ea3a8a393b68e152685fb3cc6"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__split.json",
+        "sha256": "4f9cf8a5548307b8f0c3da0bc6105877f6f8e8bbf83f7d5d4c1fae5a2c992771"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__split.process.json",
+        "sha256": "1b18efbb6dea808579dc2b047c6640dd1ba1b10b1932089d76c5f1cd9c2cf821"
+      },
+      "manualPreflight": true,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1138252824074002"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 19,
+      "mode": "full-eda",
+      "source": "same-batch-trial",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__full-eda.log",
+        "sha256": "9ce6d7d49c11b572681d935d7965040d5449cca61db0aac714021bfce84f6cc1"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__full-eda.json",
+        "sha256": "3451f4997fd5a23ac3669688b332d424dc51376b605a4ac0b87e35cb2a1b233a"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\1000-10-0-0-12__r19__full-eda.process.json",
+        "sha256": "b3f029e2a78a1e526690757a3f3679c7bb526a4dda6233edd2ec4552bc211b00"
+      },
+      "manualPreflight": true,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1138252824074002"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 16,
+      "mode": "full-u10",
+      "source": "archived-reuse",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-on.log",
+        "sha256": "284e6bf9e0c08abc9ef08450d5fb65fb13571ad6faac9a7433178c1318a1b332"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-on.json",
+        "sha256": "c43c9a008645eb1ecc9d5ba9fb78f18c594404413333c889396147fefbed46f1"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-on.process.json",
+        "sha256": "364e20ea01326893e38ed301d0b34b3ae89bfb056b9f017980114f620bb3433b"
+      },
+      "manualPreflight": false,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1162391149189837"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 16,
+      "mode": "split",
+      "source": "same-batch-trial",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r16__split.log",
+        "sha256": "a9eaad163859fbfb467ef038914b65310292f2210931594395060736b8a6d5bb"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r16__split.json",
+        "sha256": "b81a6cbe7f4689e85af7cde21fcf901ded9e8d70d634dc4962d65818c61796ff"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r16__split.process.json",
+        "sha256": "7dca698f5ad1a8ec47c99cfdbdaaa1e98458b8227dd4a79019e9d544ea11423b"
+      },
+      "manualPreflight": false,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1162391149189837"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 16,
+      "mode": "full-eda",
+      "source": "same-batch-trial",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r16__full-eda.log",
+        "sha256": "26a71e6262fd83126fed35383b8c00969df3ab1813b2e79c8b55e4fd1001a726"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r16__full-eda.json",
+        "sha256": "a045a50e91183f47155dd1327ff4065d9b132b636fd44b9dc8873205f9536c44"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r16__full-eda.process.json",
+        "sha256": "3b42ab07abce909538b393799c5e47ee47c80cd83bc7d800ed5ed206e35aa004"
+      },
+      "manualPreflight": false,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1162391149189837"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 19,
+      "mode": "full-u10",
+      "source": "archived-reuse",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-on.log",
+        "sha256": "17483b52cf2b625ab4995fb192076143fe0b38e415779ce427a68c6dd88167d5"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-on.json",
+        "sha256": "cd824a5ef592bed15830ad5751a566f3930521353162cd22e9c843b3a6f286c9"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-on.process.json",
+        "sha256": "e5d72f7c5a9f7b374ca72c18d8e4d5aa36e3819253e09eb684d70558ab104fe6"
+      },
+      "manualPreflight": false,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1162391149189840"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 19,
+      "mode": "split",
+      "source": "same-batch-trial",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r19__split.log",
+        "sha256": "aa3a7deeeb9cd74c4e52ea3c53a0b8ae8a7fd8d72f7543cd500327f207c96d98"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r19__split.json",
+        "sha256": "107b0f9c05b7b61b700b911586c210999f5fc920c5825eb54320a4033cb0049f"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r19__split.process.json",
+        "sha256": "16268234c102ffa99f0cd7ae1265f38febf864be38c7b5848df08ab128b472cd"
+      },
+      "manualPreflight": false,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1162391149189840"
+      }
+    },
+    {
+      "scene": "4000-40-0-0-6",
+      "perRun": 19,
+      "mode": "full-eda",
+      "source": "same-batch-trial",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r19__full-eda.log",
+        "sha256": "623adfec1392de6d0933c2e4a983cc6c3b5d887b5ebc79f86fb4ea78799b9f36"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r19__full-eda.json",
+        "sha256": "0e3d7d101d404ce490a2cc76cdf939f193a0be84f76a014bca794d1ffc3f2562"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-split-calibration-20261201\\4000-40-0-0-6__r19__full-eda.process.json",
+        "sha256": "f27de196307f708a542ecc05d2be1da34de3a3d67b44cd83e8d4dce08a955ecb"
+      },
+      "manualPreflight": false,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "4000-40-0-0-6",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1162391149189840"
+      }
+    }
+  ],
+  "replayReferencesExcludedFromMatrix": [
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 16,
+      "scope": "replay-check-only",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-on.log",
+        "sha256": "db16aded505567e2766e359aabd6125527eb6d8f895534c5acacf08132f8c36b"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-on.json",
+        "sha256": "40e69c85a6a7cece229fe770ba92930ead4b2853c594f0d7e2af9a357e250f7f"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-on.process.json",
+        "sha256": "dc0cf0b5636d465ee54caede7837011e2821f57fd14aded8ef8f53a436894f27"
+      },
+      "manualPreflight": true,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "16",
+        "seedId": "26",
+        "seed": "1138252824073999"
+      }
+    },
+    {
+      "scene": "1000-10-0-0-12",
+      "perRun": 19,
+      "scope": "replay-check-only",
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-on.log",
+        "sha256": "a3fb8ca116490abd7e93b9d4a3ebb10935a86d66f41ec308653c93b31cf0f3b7"
+      },
+      "receipt": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-on.json",
+        "sha256": "935096b410c68843a43c556cbceaa745d32f59564047c6dddc57d9ebc8fec69e"
+      },
+      "process": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-on.process.json",
+        "sha256": "809a75fe8e72af0e90a2ef290a62da4e884301735d13e5f3fe77215aed304a3f"
+      },
+      "manualPreflight": true,
+      "actualRunSeed": {
+        "source": "custom",
+        "table": "scene-seeds-native290002.properties",
+        "scene": "1000-10-0-0-12",
+        "perRun": "19",
+        "seedId": "29",
+        "seed": "1138252824074002"
+      }
+    }
+  ],
+  "effects": [
+    {
+      "trial": "split",
+      "control": "full-u10",
+      "scenes": {
+        "1000-10-0-0-12": {
+          "meanIntegerDelta": -3.5,
+          "meanDeltaPercentagePoints": -0.06282534553940047,
+          "extraExitPlanMaterializations": 20
+        },
+        "4000-40-0-0-6": {
+          "meanIntegerDelta": -40,
+          "meanDeltaPercentagePoints": -0.18308311973636032,
+          "extraExitPlanMaterializations": 78
+        }
+      },
+      "integerDeltasByCell": [
+        -4,
+        -3,
+        -37,
+        -43
+      ],
+      "winsTiesLosses": [
+        0,
+        0,
+        4
+      ],
+      "equalSceneMeanDeltaPercentagePoints": -0.1229542326378804,
+      "extraExitPlanMaterializations": 98,
+      "splitBranchOutcomes": {
+        "edaWins": 34,
+        "u10Wins": 33,
+        "ties": 31
+      }
+    },
+    {
+      "trial": "full-eda",
+      "control": "full-u10",
+      "scenes": {
+        "1000-10-0-0-12": {
+          "meanIntegerDelta": 9,
+          "meanDeltaPercentagePoints": 0.16155088852988692,
+          "extraExitPlanMaterializations": 0
+        },
+        "4000-40-0-0-6": {
+          "meanIntegerDelta": 52.5,
+          "meanDeltaPercentagePoints": 0.2402965946539729,
+          "extraExitPlanMaterializations": 0
+        }
+      },
+      "integerDeltasByCell": [
+        14,
+        4,
+        46,
+        59
+      ],
+      "winsTiesLosses": [
+        4,
+        0,
+        0
+      ],
+      "equalSceneMeanDeltaPercentagePoints": 0.2009237415919299,
+      "extraExitPlanMaterializations": 0,
+      "splitBranchOutcomes": null
+    }
+  ],
+  "descriptiveLinkedCumulativeEffect": {
+    "scope": "exploratory linked across runs via matched or replayed U10 with per-satellite selection; not a separate holdout",
+    "pairs": [
+      {
+        "scene": "1000-10-0-0-12",
+        "perRun": 16,
+        "seed": 1138252824073999,
+        "u10AggregateProfit": 2622,
+        "linkedU10PerSatelliteProfit": 2629,
+        "fullEdaPerSatelliteProfit": 2643,
+        "integerDelta": 21,
+        "deltaPercentagePoints": 0.3769520732364028,
+        "u10AggregateReference": {
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-off.log",
+            "sha256": "7db86813bee8df11276dc94242454b7a5590ada2cd99dc81778543377583c78a"
+          },
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-off.json",
+            "sha256": "caa3f1c541748439b630ac5cd38148e74987dd51d676d3b12216ef9af236c75d"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r16__u10-off.process.json",
+            "sha256": "facebc18df1339d463ceee4a681ebac62de70aee716033427cc293e4f870c4b8"
+          },
+          "manualPreflight": true
+        }
+      },
+      {
+        "scene": "1000-10-0-0-12",
+        "perRun": 19,
+        "seed": 1138252824074002,
+        "u10AggregateProfit": 2628,
+        "linkedU10PerSatelliteProfit": 2630,
+        "fullEdaPerSatelliteProfit": 2634,
+        "integerDelta": 6,
+        "deltaPercentagePoints": 0.10770059235325795,
+        "u10AggregateReference": {
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-off.log",
+            "sha256": "148ffae9416c39e82eac8d47a9ab6844a62c9e180c46924c6577d0a7dbf56a31"
+          },
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-off.json",
+            "sha256": "3b30913267fffa26781d8a6a281909c4573d4296e82f4dc07c2566e8e31f8ab2"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\1000-10-0-0-12__r19__u10-off.process.json",
+            "sha256": "431130cbe720809560d44694022e85ac64e389fa49a47199d1539e79f5af067c"
+          },
+          "manualPreflight": true
+        }
+      },
+      {
+        "scene": "4000-40-0-0-6",
+        "perRun": 16,
+        "seed": 1162391149189837,
+        "u10AggregateProfit": 14955,
+        "linkedU10PerSatelliteProfit": 15012,
+        "fullEdaPerSatelliteProfit": 15058,
+        "integerDelta": 103,
+        "deltaPercentagePoints": 0.4714390333211278,
+        "u10AggregateReference": {
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-off.log",
+            "sha256": "864ebaf1dcd2ea495b4b1a02724ce7d7a419f195485dd67fa07d229937bff087"
+          },
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-off.json",
+            "sha256": "10a7b3499b8a3d1f823e6017a6f757799b83fbf0ef354e7a400a5b10ad117fff"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r16__u10-off.process.json",
+            "sha256": "9f2949b598deeb4f0a6730a9e6565b63e72c4729edb1c60746c1340a11431b0d"
+          },
+          "manualPreflight": false
+        }
+      },
+      {
+        "scene": "4000-40-0-0-6",
+        "perRun": 19,
+        "seed": 1162391149189840,
+        "u10AggregateProfit": 14944,
+        "linkedU10PerSatelliteProfit": 15001,
+        "fullEdaPerSatelliteProfit": 15060,
+        "integerDelta": 116,
+        "deltaPercentagePoints": 0.5309410472354449,
+        "u10AggregateReference": {
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-off.log",
+            "sha256": "a56d06ca5ac98ac4da7c7728a751db6ec57f1bdd055f524be083b53bc7c96bf4"
+          },
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-off.json",
+            "sha256": "dd854b8cd4aa1f3644e1a20e36903fd81d641192d57b1b760ab87e5f33618363"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-fixed-arm-calibration-20261201\\4000-40-0-0-6__r19__u10-off.process.json",
+            "sha256": "c4be10d5cb591df4bfcc19296fb46c74cb401bc2cf1b676075305af5a99bab40"
+          },
+          "manualPreflight": false
+        }
+      }
+    ],
+    "equalSceneMeanDeltaPercentagePoints": 0.37175818653655834
+  }
+}

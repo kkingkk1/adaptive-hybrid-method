@@ -1,0 +1,1136 @@
+{
+  "experimentId": "p2-per-satellite-calibration-20261201",
+  "currentGitHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "currentCoordinatorSource": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\src\\main\\java\\main\\TaskAllocationCoordinator.java",
+    "sha256": "a02d31840eae27817a5acf01a753e590879b2cd2f95ea20078f4abd0e9d82ec3"
+  },
+  "headCoordinatorGitBlob": "3cd364a4f2d3a980fa8be4eba419af77419885ba",
+  "data": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-per-satellite-calibration-20261201\\data.csv",
+    "sha256": "ad7ca779978b5abfba632280257cfbfca2862adeeacfdf90088dfacc03c7b4df"
+  },
+  "archiveCommand": [
+    "C:\\Users\\a_wei\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\verify_archive.py"
+  ],
+  "archiveScript": {
+    "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\verify_archive.py",
+    "sha256": "3c6a7d4da26d195853b1bec393154f34b2b633a3526c1ea485e06e9a01639fdd"
+  },
+  "workingDirectory": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method",
+  "csvContract": {
+    "shadow": "archived whole-ensemble terminal profit versus legal per-satellite shadow merge",
+    "live": "actual flag-off versus actual flag-on, identical initial and calibration parent FE",
+    "blankFields": "field not measured or not applicable in that scope"
+  },
+  "shadow": {
+    "runtimeHead": "3888ef113a05d79d9d4a3d4b26200f78b95267d6",
+    "runner": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\run.py",
+      "sha256": "dbcd3ddbdde49ce58ba1a3b9cbf283da5730d26a6dc6ef1e1082300e8052c29d"
+    },
+    "commands": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\commands.json",
+      "sha256": "55fbc324974db18e2cfd3c05f71bfda2795ad0d248954da19f3f2b8b0036eaf2"
+    },
+    "sourceRows": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\results.csv",
+      "sha256": "a75e5f0dfedf7aef64aebe41a661120f4962ca04f93a878c0e75ebdfa8d89900"
+    },
+    "frozenBaselineCommands": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\commands.json",
+      "sha256": "58c971bd39c481b277b6135ed082aa3118d70ba2171d95413cf186879e821c2c"
+    },
+    "overlayCoordinatorSource": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\TaskAllocationCoordinator.java",
+      "sha256": "a072a1feb3cfb6e0d0049094938e967daaad6576e76e1999fd8fe366357b4345"
+    },
+    "overlayBuildLog": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\build-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verifiedFrozenInputs": 756,
+    "cases": [
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 0,
+        "seed": 1103879922877097658,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "p2-scene-seeds.properties",
+          "scene": "2000-20-0-0-12",
+          "perRun": "0",
+          "seedId": "10",
+          "seed": "1103879922877097658"
+        },
+        "shadow": {
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\2000-20-0-0-12__r0.json",
+            "sha256": "46c46fb1de5c5cf3dd6e4ddd004a6a25c5f6f6536a5d64a02e81f5c57972f23c"
+          },
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\2000-20-0-0-12__r0__try01.log",
+            "sha256": "ffc742ef375ae7bd1784246ca6f54d4b4fe44cdba93a4d4190f0aa7ed70d78ed"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\2000-20-0-0-12__r0__try01.process.json",
+            "sha256": "e93aa04ed8c91d99a294367e242b591624e6516b514e73377e3966c68a19089a"
+          }
+        },
+        "archivedU10": {
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__U10.json",
+            "sha256": "23f0f01c5831272db0046d5a7d3e99eafe28b8f9ed55337dd841af3b2e39b207"
+          },
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__U10__try01.log",
+            "sha256": "4b3576554a04afaddd32e09c21f902410481c421ff138dc6e5efd7acade7b5a3"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r0__U10__try01.process.json",
+            "sha256": "5775b6b8e984359683435f78246fd5f254ef6cba13a1497e9cb78db895de010e"
+          }
+        }
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 1,
+        "seed": 1103879922877097674,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "p2-scene-seeds.properties",
+          "scene": "2000-20-0-0-12",
+          "perRun": "1",
+          "seedId": "11",
+          "seed": "1103879922877097674"
+        },
+        "shadow": {
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\2000-20-0-0-12__r1.json",
+            "sha256": "a71832e2e4e593e687e22932a724bd8e9422bd8f859d2a37de960c04095e8cca"
+          },
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\2000-20-0-0-12__r1__try01.log",
+            "sha256": "1e9e5e19dbaa9bb7a586c044efdb28258a9b0dab19a7e34b59384c882ec2e1f6"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\2000-20-0-0-12__r1__try01.process.json",
+            "sha256": "77a3c2073695d3c6f6bab374b7302a1f5098e706b29ecd65c654f67bcc34bac1"
+          }
+        },
+        "archivedU10": {
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__U10.json",
+            "sha256": "15a0f9e243ce3768c5f4d108f578935950b6398bf83fd6b33af32ace8cb56893"
+          },
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__U10__try01.log",
+            "sha256": "22fc5ade5ffbae509e5bd9fa6b075167dc4cd59bd35ccbd7a762362aece984bd"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\2000-20-0-0-12__r1__U10__try01.process.json",
+            "sha256": "8678ab7d0961d9c54f09c6a0833fa1787e787eac06043c9d73accd8c9c9ba21a"
+          }
+        }
+      },
+      {
+        "scene": "10000-100-0-6-12",
+        "perRun": 0,
+        "seed": 1103879922877097658,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "p2-scene-seeds.properties",
+          "scene": "10000-100-0-6-12",
+          "perRun": "0",
+          "seedId": "10",
+          "seed": "1103879922877097658"
+        },
+        "shadow": {
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\10000-100-0-6-12__r0.json",
+            "sha256": "8e1a60c404184a73da31e1c889243ee22850836570f1575bd729806158ed9ec6"
+          },
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\10000-100-0-6-12__r0__try01.log",
+            "sha256": "eb7b4396145180fb90b7468043ced091f5afa4fbff225347868f1f353a296e19"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-20261201\\10000-100-0-6-12__r0__try01.process.json",
+            "sha256": "71b788fec0f81360d564d51c6cc6dcca1432c8b3b0ea88dba5c88645e6c0bdae"
+          }
+        },
+        "archivedU10": {
+          "receipt": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__U10.json",
+            "sha256": "bb59dc4777c8d5ce5df4485973b7a0200ad98ee001e2cd2b6d62eb9871083d98"
+          },
+          "log": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__U10__try01.log",
+            "sha256": "891a137bb48aa1be141f8609169323b3abc5cd2fc12549d71fb0870adb2cc13c"
+          },
+          "process": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-initial-parent-continuation-20261130\\10000-100-0-6-12__r0__U10__try01.process.json",
+            "sha256": "968b556e894aed046c89441be7ac44a192aa2754e0e89e08c7b1d76619b3c599"
+          }
+        }
+      }
+    ]
+  },
+  "live": {
+    "gitHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+    "runner": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\run.py",
+      "sha256": "a987cf1eca64c67890c4c2d4a63b6c0d1162fb47f591b4528c1ee7b13ce4ec96"
+    },
+    "commands": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\commands.json",
+      "sha256": "402cf5ccd7b32729b3e4c01befb585f0deb383fd7882d5d2959d150a5a0336f4"
+    },
+    "sourceRows": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\results.csv",
+      "sha256": "a9713c08cfec228902a2aecac3247fee5488f54d82a9b78555fd265cfa4db789"
+    },
+    "auditorBuildLog": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auditorSource": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\P1TerminalAudit.java",
+      "sha256": "c77b53fc5a372006dfc4b6836a49025c5a527775210d196bac3c9e0658ceb520"
+    },
+    "inputState": {
+      "inputCount": 436,
+      "currentByteMatches": 372,
+      "runtimeClassesRebuiltAfterRun": [
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\common\\EliteConfigArchive$ArchiveContext.class",
+          "testedSha256": "5b2ced51a4c4510f163febc56198205f8dc4d8d0db2e680c24dfdbad589e5ddb",
+          "observedSha256": "f7171e8ed57f5737aae3a61d3464ae5a2b61eaf8911f62e21318574702eef1bf"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\common\\EliteConfigArchive.class",
+          "testedSha256": "9c35483eb7d05c404a3c82398e05549d1bf19d8cb38aab998f8a559baf726e07",
+          "observedSha256": "67d27d530d698fbc490deb737d4b286cbb25314687254190b224a34a62b2624e"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\common\\HybridInitial.class",
+          "testedSha256": "298ba1948439de32d0291ca7ca27a4515f697b276d23a5522eae7e712c9a3783",
+          "observedSha256": "c7979178778d82fc29b16617000372853b78d8941d3b1f67d2845fca3eb34e43"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\AssignmentDeltaEvaluator$Context.class",
+          "testedSha256": "8344627dab66a2915f1ec0afd2a375ca07b5302ef817fa3521b94135e69430d4",
+          "observedSha256": "06f74c3091d6d15017cc6b91718f572edd7244a083c045d1cfd13af435958f5e"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\AssignmentDeltaEvaluator.class",
+          "testedSha256": "e8327262e39da26b6ebe67fb47bec52ad2ec61e54b5ad86d2e3414a5b9119e38",
+          "observedSha256": "de20e2e644027a4db5afb6ecf8be25528077d1f29d9b2ee1d70faafea84211b6"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\BundleMoveEvaluator.class",
+          "testedSha256": "0d232903e5e4b143c59c9ded4fe9181bbd36295f36974db45cc8b8030a0c2517",
+          "observedSha256": "89cb0b9250ae19fe0a8a4d3a9a63714aa8741de89e4189d9698b4bc0fc4a71b1"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\EvaluationHyb$EvaluationResult.class",
+          "testedSha256": "6266e815c5fba5403a43db4010cecd92ab7712042a2ac1d6022f856100b02905",
+          "observedSha256": "ddd903080bc45a8fcc37c462bdb2b68aa8dd44c5becbd33e99ad6a107b19fdaf"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\EvaluationHyb$PerRunResult.class",
+          "testedSha256": "32d990a71e113d40f98fbe2a56d72d3f9356c8f51bfd00e11dca37fe51bf4079",
+          "observedSha256": "bb4817c7481d0e99b8ae3fae8fc695c44899240cfd591e7bb1bddf258ac4a217"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\EvaluationHyb$RunMetrics.class",
+          "testedSha256": "1e046c9de22b25d2089b83d54546329342dc109d6c3af1a2295ea6a529156fde",
+          "observedSha256": "dde9e0d60bc28b04fb51bdfb4330d83c1733e9cc20a2a5b6bb42d7ef74834ffc"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\EvaluationHyb.class",
+          "testedSha256": "39edb94cc3eafc86bbf4300713841d0261c5447da52c2f36899ed25869e93a15",
+          "observedSha256": "921b308c48c6ee79f897be1b08ea0d51da1c6f6fe8f56ba743a182a730e298a1"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMOPHOA$CacheKey.class",
+          "testedSha256": "72be57e80466e797ee03c1966e47d69993f7d76b294a2cf06c4b8568188dcc42",
+          "observedSha256": "7757f5aa36268ac7f97055e9394a30d93abba8edd8b5f76036b48aa152c8f21b"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMOPHOA$EvaluationCache.class",
+          "testedSha256": "891d13d3cf0154e42446ea3b3c901ea037adcffa39b9875f3d4241d84d739800",
+          "observedSha256": "fd838da890d8008f7e1f9867c96ce00b0660179267d8a8398d86edb62970f406"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMOPHOA$GlobalOptimizationResult.class",
+          "testedSha256": "e46dd1286ef5c62eb51f5d865e2c42bd3c18f5489e31efba707762b73322c136",
+          "observedSha256": "89fdf39573b59f5635b9c76790641125a2077c0a9310209b8b332db8ff532256"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMOPHOA$MainArguments.class",
+          "testedSha256": "e760b0d869188aff680a6dc600ac529aed48f1f5b870381fc4117760a25ff5b6",
+          "observedSha256": "c63cf7fcd67655db112d205ab2bd7c2771a8a5de85edd6209b961453169cae7e"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMOPHOA.class",
+          "testedSha256": "735aa2249f4dcd4b7e7c7cae146d8c5051c76b62ff9c75b314a27f002d983f2d",
+          "observedSha256": "764efa5b9ca125d401563a660588abc30c862dd07f403d9fa43642ff51f48648"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMultiScene$LoadedScene.class",
+          "testedSha256": "8541659b8183a623e48061a34e7c54d972c0de9b7b34ad28b60220433169e9a5",
+          "observedSha256": "364499f318e2406788cbadf2df2381fb0c25f35b4a61e8869c4b323da7ae7d62"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMultiScene$SceneConfig.class",
+          "testedSha256": "caa213eb6458faa2d456b6d869b6029c500c24923d43bb8c2b5c70f8ec5dcd8b",
+          "observedSha256": "3c55e3b9e2d70c575a05522d7db1c9cf0a5b3f76212a9fdf43a8da99d7dd7821"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\MainMFEAMultiScene.class",
+          "testedSha256": "2c0bc4eaf2f6782281c6735b3526679b62a312b994eaf1b8a6ca585397fffee2",
+          "observedSha256": "90f34900ecb97706df1fffeff3941067c2c2f12bc9ce59ec88db8be71c9b8add"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\PrioritizedTask.class",
+          "testedSha256": "6fdee9da1af43da8435c4799ed29be4c0313137f0294377441a89a6b6089fa4e",
+          "observedSha256": "619aab8cf0e471b157007b0baa2e2fb9dd3f70d57d4c409e0ce0850ff6d0e0fe"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReassignmentMoveEvaluator$Context.class",
+          "testedSha256": "9be88046fe88fd7671aaca720713751961db6ab4c2162d5bf1ef84bb6ba085b7",
+          "observedSha256": "6b74e14745879d703d5d05bfbf345ce95a5cbc2e42c12a5ef9a772cd761f52cb"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReassignmentMoveEvaluator.class",
+          "testedSha256": "96ebdc4d30ef325262583357f17cd90f534ebaaef1b78fa33368ab82c94443fe",
+          "observedSha256": "6713a08b7541d2be02bf553b3c5fb6863a56fa3ba360e6d4f7ea4cf60e92c004"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReassignmentMoveServices.class",
+          "testedSha256": "99dffa01717e9e714ac820aec553fd0bd89f5c0f2f012fbec932b75906c45cb8",
+          "observedSha256": "2ddcc8c3c8924640330a960d5d79b3fe3f3bfe352a53ccf3266baeaf25ac5898"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReassignmentOrchestrator$Context.class",
+          "testedSha256": "aa5125011fb80cb93a583258b2ad3f174c941d0c89eebac072ca3c667c3d847d",
+          "observedSha256": "6c46737b01f554d16dfb7acd9db5b0447e8e40c7a4fe8474b38bbcbcb040e5c6"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReassignmentOrchestrator$StandardMoveSelection.class",
+          "testedSha256": "f68a99eb5ed82f84678e9859ebd3413db0ea5e7b948c7a0964621b18c74c45de",
+          "observedSha256": "191ba19c88eb9eeca69ee632a1d66447eb83c23c1bef4f0b3891570cc5701b90"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReassignmentOrchestrator.class",
+          "testedSha256": "1d67e75fa53c122dbcb72fe8ba725d4f0e08781f16e4ab7d5c69cffa5ae1e133",
+          "observedSha256": "dc3c07a625013ecd11ce2fa93f07dca24fdafb8201aa0aed7bffd0bc017dc558"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReassignmentStats.class",
+          "testedSha256": "eabe46bdea58406ea2d308a7d06d18cb1708be713356bf4181986280fa315c5f",
+          "observedSha256": "f806911848ec92d936db28254f93779ac1ed4f76b309658e7b1264897ca775e8"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReassignmentWorkingState.class",
+          "testedSha256": "60252c2107bd88f8aa57e311a0d1c4f6e2a6136c5ec3b80669a2814ce79ae8b6",
+          "observedSha256": "e573d42f852c170439824fad7958511d48483f15bcb62f0beed1cb1a13413d9f"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReplacementMoveEvaluator$ReplacementBestMove.class",
+          "testedSha256": "56c2a8502713187c3d54cc7c704399b17d20d98b18f4810365e17fa759e3674b",
+          "observedSha256": "e9765596a4efc98c05e9ef2b74041accb62fbd374c13091889bf60a0f63f93b4"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\ReplacementMoveEvaluator.class",
+          "testedSha256": "3ef76c3960e6329b645cb133979c06282e48793c786cee21105c84006a2e4526",
+          "observedSha256": "0ea94717445e0642fe74c6d589e4fe15fc0749bc9c4d30b3e731da82f5f769d4"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleHybridConfig$BaselineOptions.class",
+          "testedSha256": "52ea697b14f4553506fce6d89a3538f87568e239d612f292420b4e219f95ed4a",
+          "observedSha256": "735ba44d03a2387b1f9a385edccd36b4806945e46e33ca47fe5607f5fef1ff54"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleHybridConfig$LoggingOptions.class",
+          "testedSha256": "a683d5d506ef25f3c40f0045e6a8cf06253cf0213c05107b905597a8e679b143",
+          "observedSha256": "2eaa76a54a1f9426978c3b92da5327738869e4cc90d4b8c5600ea958abb1635b"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleHybridConfig$ParsedConfig.class",
+          "testedSha256": "955e2d81fa44fb9846a2f6ea5cb3ed8c4142244c706e5ae014d86b6958a6dc42",
+          "observedSha256": "1363f2de788f04b2c429c8a9090d8eec7fe3463336fe6aa65b0f7fc5ceedcda5"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleHybridConfig$RunArguments.class",
+          "testedSha256": "f0b8015e4520cffe251e4e586890d37789d7e9990389f7946e24440c4b43e7c4",
+          "observedSha256": "2d7ad5dda2ff69682147f1f3ed3f3d4bd452e91996c2aab254acf989d3b19823"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleHybridConfig$RunSummary.class",
+          "testedSha256": "9f9e6d48655495b21318891e2a770f2270ec152180406157b161551654020ff5",
+          "observedSha256": "064031c3e1dbf674aa8ad676e4bc54bfa53d0e9b0fcf3fe7112d8d61ff5bdf21"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleHybridConfig.class",
+          "testedSha256": "02d1ffc0ddaf805715f2c6cbaa87d2bef7610f7cf3adbe018c38fee0f9988ade",
+          "observedSha256": "6651e80aedda94b86a96995cab90efa0b12acb64c60b48b11d0a1ea03715aaec"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig$BaselineOptions.class",
+          "testedSha256": "9575b97b5d7b663c1111bcf3ffd1beca745203960afba9fecadd1d9cf0aad6ec",
+          "observedSha256": "3e9873bd39c7baf48132fea71a42f144b09ed0c67bb1aa142646901a17fabcfe"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig$ConvergenceOptions.class",
+          "testedSha256": "08d803d308460fa43b491500698626a0f69a39009726bf748743395ba7dfa180",
+          "observedSha256": "25d2420162d26a6c3c1c1e9892562f7ae3cb4dccb1df3812cd83ab5908c2be4c"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig$ParsedConfig.class",
+          "testedSha256": "87bafe8074c83f40a4a046ee60ae4da6926eaa263046900c480d9386dae8bf03",
+          "observedSha256": "1c838ca2277860f21022d200c14754ea014539ee1d73c172fcfbe036094629c8"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig$RunArguments.class",
+          "testedSha256": "dbabfc5400e6b98d9c92eee7bbe3c285a24c4d1a6220fa803d218763375b1f31",
+          "observedSha256": "566c4e19e4b4fd17b65bbea7c33bc1f48c3f5a08e29fbaf6c8cab6284f79aecc"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig$RunConvergenceTrace.class",
+          "testedSha256": "14f395ffd4b99bfb6826a360d2e4b18a86c2f5228312c84aef12b92e5d707331",
+          "observedSha256": "9c0d7a4fd93819dfe1dc2bf5dc302b721f3bcc0c5588bc7cd47451a70e434dad"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig$RunOptions.class",
+          "testedSha256": "c85aecbc66e9b40e274eed449a395d76eb25bfc77eb1b6ff0e7ac7841b9cffb7",
+          "observedSha256": "8486d9a7e53758a6482b8d82e33ceee509d69c10f615682eaf12d55ec0136552"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig$RunResult.class",
+          "testedSha256": "3591e2ca793326886a2ba5ce8ea2fbab3dbc23d305179cb93e0e522f48535755",
+          "observedSha256": "8f983082d6213f1558f449a1dd8dad6b91631d2049f7e736c75c6c3b4f071296"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig$RunSummary.class",
+          "testedSha256": "2dcad3715dc7b6292c8060e265ea77c9b302a13c54cca3beaff59cf79c4eec11",
+          "observedSha256": "bbc7680168c2bb7b0979425ad74cfb27301d8beccb75c6afe6ff08bf026f4a45"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\RunSingleParentConfig.class",
+          "testedSha256": "fe726393b82717150cde9763615692fdcb02964d6a5281b10426b2d4cab65200",
+          "observedSha256": "4e6bd4ca12c60ed117a564c6070b8e220a8e9c789c097ce91bf7588ae089a125"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\SatelliteCandidateSelection.class",
+          "testedSha256": "385f9b3da30c8f3093f59eeb68941ed18989918b1a10d2841a31afcf34756bb4",
+          "observedSha256": "97383ea0ee7e2328c4bdbc2dd43f40bc7512daa083e4111cb524d5729b2c928c"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\SatelliteEvaluationResult.class",
+          "testedSha256": "15cd5e924e7352ca976eb65df75ecf0d29c2a05a2389a3c98273d89e59342867",
+          "observedSha256": "58b515d6fe9bcb06ff7e64e9d3e4e2ea30b1f3fce2e408eff29dc1066815cbef"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\SatelliteState.class",
+          "testedSha256": "c07dbb7b6dfc270cff3695a6c0a70e79720589ba1379f3195489b12e0d5e4c4b",
+          "observedSha256": "3e60aac2cf1c4985162a6d7d53154b062792dff46565f14a3281c57a0451123a"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\SchedulingStats.class",
+          "testedSha256": "1fb14a7c27aeb0255e312fb31c64e2c49dfe675ded907df64e6d327c4fede03f",
+          "observedSha256": "9560343980ccd206394645a1a2a67a9f49ba972e41373cd3fa4f1ab47f5d2ad6"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\SingleAlgorithmOptimizer$Result.class",
+          "testedSha256": "7b8165c669b103623c9a323f45c54e3f2c23edf9cfeacb2362a0c6e6b1e2f11e",
+          "observedSha256": "4dd4c854e824d5797a31c161cca1527d5725009ab594ec7cfb0285de22038ca7"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\SingleAlgorithmOptimizer.class",
+          "testedSha256": "1fb103c28c723cff4be83e0f21d94f3e8f150b27ffe3b725f5ae51ad4f357cf2",
+          "observedSha256": "96f1c79677fdf442eae07f05093fc410ea7b18374a9dfa3413705380d1b54cad"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\SwapMoveEvaluator$SwapBestMove.class",
+          "testedSha256": "30ecc7d74119e77bf8df0ab2293829f3ed29adde1d5c9a30c8d6d2c8d3a711bd",
+          "observedSha256": "33e3f95aa0f1310e6b630a66e341d6feb2e9bd0315f8019e683fe9f005427f14"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\SwapMoveEvaluator.class",
+          "testedSha256": "2bec5ab92b7b0a22e1e1372b30281842135dbab9bcdbfea275e62c6c566d47d2",
+          "observedSha256": "c8d2914a3e009f8166cb16785c655bb786f60c74182c0b6acfd421b5cc10ece1"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$1.class",
+          "testedSha256": "5c8d31eb88021146f74a3cf599af181c428b55f954a6fb3918aa68f9ece44dcc",
+          "observedSha256": "d30f80bea203c4604ae4364bce0cb639d40c6882e56781255914fa2566371587"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$2.class",
+          "testedSha256": "90ef10594a36c2a8ad4082b4b6daddbdd814b3bc78306807134d7dbbe0deb51a",
+          "observedSha256": "3dd66459829b5d4468dafb7a16238ea3e19c6be3082d76fd997fa9c6d27316a0"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$3.class",
+          "testedSha256": "e3d0da591a13e34bf6a77992f4029fc93a456c713fcc412a25f3b7632b83a8dc",
+          "observedSha256": "158d7d1285f32b62cdef6c167fbef184b76b8f0a772ef1ad215a5dbcaec70eee"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$4.class",
+          "testedSha256": "8b216ef87d5bc4ccaf01f7d7f06ddfc65a6310c8cc7a7a3318c7c62deee4a149",
+          "observedSha256": "029e3feb7741dce8d6062f35a4bb2146f8ecdb9b69cd09550fede8892cc1e290"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$5.class",
+          "testedSha256": "91a7e6a311b112f62a72a1e1bd98108dbe8e8ed9cd0e64bdd6292c682ef5eb14",
+          "observedSha256": "307078842c6768da8b11904be2f71f80f9267864d0b9cd0a7f3b36edea8c5073"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$ConvergenceTrace.class",
+          "testedSha256": "8697135103c141e89bb9f8d87cf78d2fd6aec1923fdb755c205293ff69ba3ff4",
+          "observedSha256": "4c0a522c6896633d5f4b211e634d5b1b873351c2e1cd713ccb90c1c72d25e4ea"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator$HybCecConfig.class",
+          "testedSha256": "1737e6408935629e615b816023ad55cf7ac9ded9d68e6cfb4ba707914ea52aeb",
+          "observedSha256": "2f8e65cc5aca546c6fe796e6bcb4df783167cb4b97fc21140793efd14bc1ee14"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskAllocationCoordinator.class",
+          "testedSha256": "c1d9fcbdbca9280c92ec88dc7b0ab5f39c960ad94200771dd6ac1406438c1bd9",
+          "observedSha256": "17ec1b5c6e386a9455b4631e3bd83f28e6229b675134cb57d76908e1a3f41c4e"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TaskDelta.class",
+          "testedSha256": "d220faddccb8aa0b82b3250ae708a0744169272b495773cfe79776399389fa6e",
+          "observedSha256": "ded34f6efb8b871adaf416f20202ed4dc8d873e15c4a0f2a6a5f7688ed1ff75d"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\main\\TrialMoveResult.class",
+          "testedSha256": "f87bf2bd763bf5ec0ad072d5fb44823967db5d59dac67d4a9b4cd37c72f778ac",
+          "observedSha256": "841e4eb06e2256bdfcd5713aefbc3921e2dced8e666b6d68003baed09128e418"
+        },
+        {
+          "classFile": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\classes\\utils\\Initialize.class",
+          "testedSha256": "be17b5d3b3bb0c55d8118ad413e33920a2a0ca90c15847d41617cf4e813c8f16",
+          "observedSha256": "49d30e0906d1882796f5b13363ac46e314cd15f3b6ceace36d819c2e7541f976"
+        }
+      ],
+      "testedCoordinatorSourceSha256": "1c6ee1a13278349a36452ec10c8218ba6305edc3f158651677997ed1c441ffa8",
+      "currentCoordinatorSource": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\src\\main\\java\\main\\TaskAllocationCoordinator.java",
+        "sha256": "a02d31840eae27817a5acf01a753e590879b2cd2f95ea20078f4abd0e9d82ec3"
+      },
+      "testedCoordinatorSourceReconstructed": true,
+      "testedCoordinatorClassSha256": "c1d9fcbdbca9280c92ec88dc7b0ab5f39c960ad94200771dd6ac1406438c1bd9"
+    },
+    "cases": [
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 5,
+        "mode": "off",
+        "seed": 3107233381930019545,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "scene-seeds.properties",
+          "scene": "2000-20-0-0-12",
+          "perRun": "5",
+          "seedId": "15",
+          "seed": "3107233381930019545"
+        },
+        "manualPreflight": true,
+        "parentTraceSignature": "744eeed3ab8c1d6792d519ee447693dd99bd35aaf69b713d7f2de53d2b0c6b61",
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r5__off.json",
+          "sha256": "ef67c9200119659f20ad6222dec254bdbdd4268454a701e430489eac6b390107"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r5__off.log",
+          "sha256": "cf55a645e247713f90fafd74afc02a040e3ba33054bbffa601447d292d396008"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r5__off.process.json",
+          "sha256": "2e28853a7b49a8965336156dcea580feb629de220acad77261c86669cee73556"
+        }
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 5,
+        "mode": "on",
+        "seed": 3107233381930019545,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "scene-seeds.properties",
+          "scene": "2000-20-0-0-12",
+          "perRun": "5",
+          "seedId": "15",
+          "seed": "3107233381930019545"
+        },
+        "manualPreflight": true,
+        "parentTraceSignature": "744eeed3ab8c1d6792d519ee447693dd99bd35aaf69b713d7f2de53d2b0c6b61",
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r5__on.json",
+          "sha256": "e5d2661dca261daee97987d96e2eb4b630da1a9b5ffb56b36e1cc438fd25d236"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r5__on.log",
+          "sha256": "fdba2fb0eb2ee6eb91783282235b076ecb144bcab47430ec42962f4615e181e3"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r5__on.process.json",
+          "sha256": "c2f2ab3c30495173b45c228e639fd8f3fd128620fae16fc53807a76332cb20e3"
+        }
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 9,
+        "mode": "off",
+        "seed": 4102075528550436875,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "scene-seeds.properties",
+          "scene": "2000-20-0-0-12",
+          "perRun": "9",
+          "seedId": "19",
+          "seed": "4102075528550436875"
+        },
+        "manualPreflight": true,
+        "parentTraceSignature": "e127bf16ea06c7ae2bdbf183d4012974eeddc4cd1d6c0e4abb5da268d766913e",
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r9__off.json",
+          "sha256": "ed8d1650bad9658cff926e0bd8555b5daa6bed756f479511852a47860ba02fa6"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r9__off.log",
+          "sha256": "33ac44195d8ec9c53b26720e270c135062bc73f4a65810823b740d7e06841186"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r9__off.process.json",
+          "sha256": "212ec31a04bbb064351c53b8b3328bf188f0db7618e4832e01fd99509216ea4e"
+        }
+      },
+      {
+        "scene": "2000-20-0-0-12",
+        "perRun": 9,
+        "mode": "on",
+        "seed": 4102075528550436875,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "scene-seeds.properties",
+          "scene": "2000-20-0-0-12",
+          "perRun": "9",
+          "seedId": "19",
+          "seed": "4102075528550436875"
+        },
+        "manualPreflight": true,
+        "parentTraceSignature": "e127bf16ea06c7ae2bdbf183d4012974eeddc4cd1d6c0e4abb5da268d766913e",
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r9__on.json",
+          "sha256": "04227c9797d07ecfea23512d5bdceaf362c356693192ba29fb714bc1f6626d5e"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r9__on.log",
+          "sha256": "68606d1140f02163d16977ee612c01409addf01a46105261d9d45c88e32ba9f3"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\2000-20-0-0-12__r9__on.process.json",
+          "sha256": "4b8578f78e589cd2a675827ad8457e0cd773a7896fa71c51c66e44be765822ad"
+        }
+      },
+      {
+        "scene": "4000-40-0-0-6",
+        "perRun": 5,
+        "mode": "off",
+        "seed": 1162391149189826,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "scene-seeds-native290002.properties",
+          "scene": "4000-40-0-0-6",
+          "perRun": "5",
+          "seedId": "15",
+          "seed": "1162391149189826"
+        },
+        "manualPreflight": false,
+        "parentTraceSignature": "e75381d510afcc726b3807670a4e213b9a3ae3fe3e41c6bcbc66cc4c0dcf236e",
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r5__off.json",
+          "sha256": "5af515b2290fbd666c442fac9135c6c126d685b75f924f03c5b8d451c3ca7bcf"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r5__off.log",
+          "sha256": "6a5e4e74447da711c2f0baf1d9633abe53620cb87f214752a075bdd6bef77df6"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r5__off.process.json",
+          "sha256": "b69ec81782550b5d835ac0ef3f5c50944cd30cc7811d937fb2f8c705f652b4b4"
+        }
+      },
+      {
+        "scene": "4000-40-0-0-6",
+        "perRun": 5,
+        "mode": "on",
+        "seed": 1162391149189826,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "scene-seeds-native290002.properties",
+          "scene": "4000-40-0-0-6",
+          "perRun": "5",
+          "seedId": "15",
+          "seed": "1162391149189826"
+        },
+        "manualPreflight": false,
+        "parentTraceSignature": "e75381d510afcc726b3807670a4e213b9a3ae3fe3e41c6bcbc66cc4c0dcf236e",
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r5__on.json",
+          "sha256": "66f74eb9d30e9819fec8d748394dcec06e02d8649520b148b1c4a1d652fbd943"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r5__on.log",
+          "sha256": "394dfa0d76424ea23406847d41ca6496fc8bd6af30d6fe16153804389841eb17"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r5__on.process.json",
+          "sha256": "ab5c64ec77d7ac85fff8960be701c80ecf6e562c01000ed3d92638d809c1b358"
+        }
+      },
+      {
+        "scene": "4000-40-0-0-6",
+        "perRun": 9,
+        "mode": "off",
+        "seed": 1162391149189830,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "scene-seeds-native290002.properties",
+          "scene": "4000-40-0-0-6",
+          "perRun": "9",
+          "seedId": "19",
+          "seed": "1162391149189830"
+        },
+        "manualPreflight": false,
+        "parentTraceSignature": "632c60a01e3cf74e8b9b6b26888cca041bf683cc1a8b61be11ecaa2a34fb662c",
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r9__off.json",
+          "sha256": "172566b4930be26c88fb94b085fe62e31abec010812e6b3a9cb4e75230c7ae6f"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r9__off.log",
+          "sha256": "3a4e784be5af9a559790e892c5a277e63af45999892b3221d35009d71413e2e9"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r9__off.process.json",
+          "sha256": "4101ad96be6b01ed7c4593b2170f50d0efc69400c67f716384085c5ed408bad2"
+        }
+      },
+      {
+        "scene": "4000-40-0-0-6",
+        "perRun": 9,
+        "mode": "on",
+        "seed": 1162391149189830,
+        "actualRunSeed": {
+          "source": "custom",
+          "table": "scene-seeds-native290002.properties",
+          "scene": "4000-40-0-0-6",
+          "perRun": "9",
+          "seedId": "19",
+          "seed": "1162391149189830"
+        },
+        "manualPreflight": false,
+        "parentTraceSignature": "632c60a01e3cf74e8b9b6b26888cca041bf683cc1a8b61be11ecaa2a34fb662c",
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r9__on.json",
+          "sha256": "ac2393d24e65f5e4016e6a0563969b88a6a4b0e0074437c7187ae8b8203de757"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r9__on.log",
+          "sha256": "4a879e237192b981612be71e7ba4d6023a07bd6b3fbd3540127388bda32b2fd8"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\4000-40-0-0-6__r9__on.process.json",
+          "sha256": "fa412abbb47876c3c38a46d56e6d08ac4df0927ee7ed449a250217bb34bac433"
+        }
+      }
+    ],
+    "postRunMaven": {
+      "command": [
+        "mvn",
+        "-o",
+        "-q",
+        "test"
+      ],
+      "log": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-per-satellite-calibration-live-20261201\\post-run-maven.log",
+        "sha256": "d791d3b33b64637a3bc38b718e38b22bb3bfe50f775d8f1a45d2ae72248e2f68"
+      },
+      "suiteReports": [
+        {
+          "testSuite": "algorithm.aco.ACOGaussGenerateTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\algorithm.aco.ACOGaussGenerateTest.txt",
+            "sha256": "bf8dd1eaf855b905527c7b7f143b1f3d7146f68f45bd552c33b371ba6bca8fed"
+          }
+        },
+        {
+          "testSuite": "algorithm.de.DEWorkspaceCandidateOwnershipTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\algorithm.de.DEWorkspaceCandidateOwnershipTest.txt",
+            "sha256": "7addda5f750054608d020b8d2dee9f1170938b9e69f873f284a30968afa73b7c"
+          }
+        },
+        {
+          "testSuite": "algorithm.de.DEWorkspaceTailVariantsTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\algorithm.de.DEWorkspaceTailVariantsTest.txt",
+            "sha256": "a23637314b7f455be59808c5e5d56d1a2bb349e26e0903968c3d82bde14fe11d"
+          }
+        },
+        {
+          "testSuite": "algorithm.ga.GeneticAlgorithmNoSelectTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\algorithm.ga.GeneticAlgorithmNoSelectTest.txt",
+            "sha256": "40544aa6735f980a434dffeca92eee2933f028688732a7519ffb9f94e86d4b4c"
+          }
+        },
+        {
+          "testSuite": "algorithm.sa.SAContWorkspaceTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\algorithm.sa.SAContWorkspaceTest.txt",
+            "sha256": "2f86bd28c817a8a31f1fa5b94d8379a4c38ab933a912e1b7f292c75925e2c336"
+          }
+        },
+        {
+          "testSuite": "algorithm.shade.SHADELoopBriefWorkspaceTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\algorithm.shade.SHADELoopBriefWorkspaceTest.txt",
+            "sha256": "f680ca8cf22d9813b053c12688acd4bf4fe51964d8f7f8e1cb9e1ec0148b8b8b"
+          }
+        },
+        {
+          "testSuite": "common.EliteConfigArchiveTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\common.EliteConfigArchiveTest.txt",
+            "sha256": "5f19f48982249172c929638b14a8e176204afa251f00bb311fad3e3f6905eca7"
+          }
+        },
+        {
+          "testSuite": "common.HybridInitialTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\common.HybridInitialTest.txt",
+            "sha256": "f211073fdddc28db8f8d58b5671bd99c5528a9b415bf5fd3e78e4a22c4e76169"
+          }
+        },
+        {
+          "testSuite": "core.calculator.HybridLevelCalculatorRegressionTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.calculator.HybridLevelCalculatorRegressionTest.txt",
+            "sha256": "fbc9a6001a1055c906e43cd88d577d9f50abea56306fd7395971158d42200054"
+          }
+        },
+        {
+          "testSuite": "core.config.HybCecConfigManagerTest",
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.config.HybCecConfigManagerTest.txt",
+            "sha256": "8e4c66cae98265e7f05cf3979edb5fc4f24130d13fb5b0557a2433978166dae5"
+          }
+        },
+        {
+          "testSuite": "core.config.HybCecConfigSerializationTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.config.HybCecConfigSerializationTest.txt",
+            "sha256": "262081a26285318851e35c40932dbfa7a42ba273468f160e2ec8033afda6e40a"
+          }
+        },
+        {
+          "testSuite": "core.HybCecAlnsRegressionTest",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.HybCecAlnsRegressionTest.txt",
+            "sha256": "c37ed9f881d6e29d8feda54a9487f722bf94af30a33e86f3125881248e1d5065"
+          }
+        },
+        {
+          "testSuite": "core.HybCecFixedDeScaleRegressionTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.HybCecFixedDeScaleRegressionTest.txt",
+            "sha256": "933c13f18c6009843ef5e0dbd38ffd0f9087ca058830c9733da5159581368653"
+          }
+        },
+        {
+          "testSuite": "core.HybCecOperationOrderRegressionTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.HybCecOperationOrderRegressionTest.txt",
+            "sha256": "646ae27d306d2d7e1355b56c7f3d5f59a4adff38568df3d00fc99522408eff13"
+          }
+        },
+        {
+          "testSuite": "core.HybCecParentSelectionTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.HybCecParentSelectionTest.txt",
+            "sha256": "ea4c781462977b40d928de809fa8ad16de9e128fcb6caaa79ff1f4739731103d"
+          }
+        },
+        {
+          "testSuite": "core.manager.CreditManagerRegressionTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.manager.CreditManagerRegressionTest.txt",
+            "sha256": "c1b55c4639ec50d747c634951559f6a73268146c79cd81f783a6d6cac2d08d8e"
+          }
+        },
+        {
+          "testSuite": "core.manager.FitnessManagerLandscapeRegressionTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\core.manager.FitnessManagerLandscapeRegressionTest.txt",
+            "sha256": "07d8d1837bffdbe1e825c219592e9b9e71105f4a98877061266416f50971a16b"
+          }
+        },
+        {
+          "testSuite": "main.AssignmentDeltaEvaluatorTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.AssignmentDeltaEvaluatorTest.txt",
+            "sha256": "ec3155397f8e4b1f2eb1c838e1f4d4866092057976f101eab7a970388a21e5d4"
+          }
+        },
+        {
+          "testSuite": "main.DeltaFastRefinerTest",
+          "tests": 25,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.DeltaFastRefinerTest.txt",
+            "sha256": "9799cc9dd587b659cb6938e552787df5b7f0dfdf5b01cf00a54ed026ebba5264"
+          }
+        },
+        {
+          "testSuite": "main.EvaluationHybTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.EvaluationHybTest.txt",
+            "sha256": "29399f76cd241bd8bfad6dfb94df1336c7185e7c0c0e17d9cefbf913be2e99e9"
+          }
+        },
+        {
+          "testSuite": "main.MainMFEAMultiSceneTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.MainMFEAMultiSceneTest.txt",
+            "sha256": "648a1e3469976f6528ff202c5d6cab6bd9d182b476484620a646ab6454f35e12"
+          }
+        },
+        {
+          "testSuite": "main.RunSingleHybridConfigTest",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.RunSingleHybridConfigTest.txt",
+            "sha256": "4022fc6754b3f359a1d2ae87c668d97777d19e046a755d928df45dc6e6659146"
+          }
+        },
+        {
+          "testSuite": "main.RunSingleParentConfigTest",
+          "tests": 14,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.RunSingleParentConfigTest.txt",
+            "sha256": "72ee99b7de429a185ad8b7d4451ff8d4eed199e22dfc25cafeeab3ed40be9008"
+          }
+        },
+        {
+          "testSuite": "main.ScenePathResolverTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.ScenePathResolverTest.txt",
+            "sha256": "fae5e0a3253ac798ba99619d37898e132b326b9bc62ce772793f1ecc0d792834"
+          }
+        },
+        {
+          "testSuite": "main.SceneSeedTableTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.SceneSeedTableTest.txt",
+            "sha256": "b315d49b8e56318d9b72a5752d7b162eac9a63099a602f2c8da75630ba56b90f"
+          }
+        },
+        {
+          "testSuite": "main.SingleAlgorithmOptimizerTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.SingleAlgorithmOptimizerTest.txt",
+            "sha256": "ae275e93b08d1403e1248f69e9660b3a7e82cad48a99d22b8a05ebb12164e20e"
+          }
+        },
+        {
+          "testSuite": "main.TaskAllocationCoordinatorMigrationTemplateRegressionTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\main.TaskAllocationCoordinatorMigrationTemplateRegressionTest.txt",
+            "sha256": "69f020c672f8873ddd057ab1e6bc872c1e9fc82c81e57a2bad660cd37e40d493"
+          }
+        },
+        {
+          "testSuite": "model.TimeWindowTest",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\model.TimeWindowTest.txt",
+            "sha256": "71faf65ff20fc0cdc3f74747896aaccb562621733e668b3efc58b67c44e45a13"
+          }
+        },
+        {
+          "testSuite": "operator.insertion.GreedyInsertionTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\operator.insertion.GreedyInsertionTest.txt",
+            "sha256": "96a92ea17fd4544c7e537863993d9b1286ca7603f53db1a7e3b26e05e5530a1a"
+          }
+        },
+        {
+          "testSuite": "operator.mutation.MutationHybTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\operator.mutation.MutationHybTest.txt",
+            "sha256": "2f1a32c474a748fe4e86a972ddbace37201b40d752134e32b1806e0ee7e170a8"
+          }
+        },
+        {
+          "testSuite": "operator.selection.SurvivorSelectRegressionTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\operator.selection.SurvivorSelectRegressionTest.txt",
+            "sha256": "55c34d5784b3e896f5b7cf4a1e2efa352ee159049463be59314850eafb3b7526"
+          }
+        },
+        {
+          "testSuite": "utils.DecodeFastVsLegacyTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\utils.DecodeFastVsLegacyTest.txt",
+            "sha256": "1cf3ffe3aab9e3078f79ecc9ccbdeb6fb09e351d6891edc5b0295872c67203ff"
+          }
+        },
+        {
+          "testSuite": "utils.PlanUtilsLimitedInsertionTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "report": {
+            "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\target\\surefire-reports\\utils.PlanUtilsLimitedInsertionTest.txt",
+            "sha256": "f8130ed7720aeedcce2a1e053628a3e82fb05b9f88c26fac984441c2940bb781"
+          }
+        }
+      ],
+      "tests": 183
+    }
+  }
+}

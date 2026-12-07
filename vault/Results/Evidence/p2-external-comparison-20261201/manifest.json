@@ -1,0 +1,3548 @@
+{
+  "experiment": "p2-external-comparison-20261201",
+  "gitHead": "f844ffe393ee62895cd4b1e2400900eef1f85ae3",
+  "preparedUtc": "2026-12-01T15:36:53.209772+00:00",
+  "panel": {
+    "scenes": [
+      "1000-10-0-0-12",
+      "3000-20-0-0-8",
+      "5000-50-0-0-12",
+      "10000-100-0-6-12"
+    ],
+    "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "staged-eda",
+      "rk-hma",
+      "aalns"
+    ],
+    "verifiedCells": 60,
+    "manualPreflightCellsReused": 6,
+    "actualSeeds": [
+      5647531314251584573,
+      6712405132541145285,
+      5924742798356344020,
+      6037809071420887861,
+      1694800776784211402
+    ]
+  },
+  "contracts": {
+    "seedDerivation": "SHA-256 tag in seed_for; complete slots 0..19; positive low 63 bits, shared by scene",
+    "buildCommands": [
+      [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "21",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\frozen-production-classes;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "-d",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\production-adapter-classes",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-uniform-vs-standalone-de-20261126\\P1TerminalAudit.java",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\CandidateAudit.java"
+      ],
+      [
+        "C:\\Program Files\\Eclipse Adoptium\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\java-21-openjdk-21.0.4.0.7-1.win.jdk.x86_64\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "21",
+        "-cp",
+        "F:\\OneDrive\\project\\static_determine\\6D_dynamic_version_mfea - 副本\\outputs\\fig8-ten-regional-20261006\\classes;C:\\Users\\a_wei\\.m2\\repository\\org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+        "-d",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\external-adapter-classes",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\ExternalBaselineAudit.java",
+        "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\AALNS.java"
+      ]
+    ],
+    "frozenInputHashesVerified": 1215,
+    "nominalHybCecBudgetInput": {
+      "methods": [
+        "staged-eda",
+        "rk-hma"
+      ],
+      "initialPopulation": 196,
+      "maxFes": 19600,
+      "wholeInstanceEvaluationsMeasured": false
+    },
+    "timing": {
+      "measure": "JVM process CPU for algorithm-specific initial allocation and solve",
+      "externalBudget": "same scene+seed staged-eda measured CPU",
+      "externalIncumbent": "last complete result within budget, max 5000 iterations",
+      "excludes": [
+        "raw input",
+        "schedule export",
+        "independent validation"
+      ],
+      "wall": "reported separately; panel cells can run concurrently"
+    },
+    "cpuTargetMethods": [
+      "staged-eda",
+      "aalns"
+    ],
+    "rkHmaPairedCpuTarget": false,
+    "workers": 4
+  },
+  "statistics": {
+    "estimand": "Equal-weighted scene means of matched scene-seed priority differences",
+    "percentagePoints": "100 * priority difference / shared input total priority",
+    "signTestUnits": "Five actual seed blocks, each averaging four fixed scenes in percentage points",
+    "signTest": "Two-sided exact sign test conditional on nonzero seed-block contrasts; Holm across two tests",
+    "bootstrap": "Descriptive 95% percentile interval using all ordered seed-block resamples, with linear quantile interpolation",
+    "scope": "Fixed four-scene panel; descriptive magnitudes and exploratory inference over seeds",
+    "sensitivity": "A-ALNS checkpoint, overshoot, iteration, and boundary filters are descriptive selections"
+  },
+  "methods": {
+    "staged-eda": {
+      "byScene": {
+        "1000-10-0-0-12": {
+          "profit": {
+            "n": 5,
+            "min": 2609,
+            "median": 2627.0,
+            "mean": 2628.0,
+            "max": 2650
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 19375000000,
+              "median": 19500000000.0,
+              "mean": 20084375000.0,
+              "max": 21781250000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 1208850500,
+              "median": 1455546400.0,
+              "mean": 1486773480.0,
+              "max": 1846609700
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 1896686900,
+              "median": 2248180500.0,
+              "mean": 2315610880.0,
+              "max": 2895512200
+            }
+          }
+        },
+        "3000-20-0-0-8": {
+          "profit": {
+            "n": 5,
+            "min": 4416,
+            "median": 4427.0,
+            "mean": 4423.6,
+            "max": 4430
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 43812500000,
+              "median": 45968750000.0,
+              "mean": 46890625000.0,
+              "max": 52656250000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 6862729300,
+              "median": 7856798500.0,
+              "mean": 8809230340.0,
+              "max": 13018715300
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 8816791100,
+              "median": 11292093900.0,
+              "mean": 11267985120.0,
+              "max": 14828996000
+            }
+          }
+        },
+        "5000-50-0-0-12": {
+          "profit": {
+            "n": 5,
+            "min": 23086,
+            "median": 23113.0,
+            "mean": 23119.0,
+            "max": 23174
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 132906250000,
+              "median": 135406250000.0,
+              "mean": 140518750000.0,
+              "max": 150781250000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 26743413100,
+              "median": 29797180100.0,
+              "mean": 32719340300.0,
+              "max": 42267664500
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 43884414700,
+              "median": 49914168600.0,
+              "mean": 52746964800.0,
+              "max": 64010315400
+            }
+          }
+        },
+        "10000-100-0-6-12": {
+          "profit": {
+            "n": 5,
+            "min": 19253,
+            "median": 19290.0,
+            "mean": 19296.8,
+            "max": 19343
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 316078125000,
+              "median": 373578125000.0,
+              "mean": 369459375000.0,
+              "max": 408218750000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 115565943100,
+              "median": 165131767200.0,
+              "mean": 155353424600.0,
+              "max": 185184002200
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 132405859800,
+              "median": 184160102800.0,
+              "mean": 177934433980.0,
+              "max": 222295609800
+            }
+          }
+        }
+      },
+      "timing": {
+        "cpuNanos": {
+          "n": 20,
+          "min": 19375000000,
+          "median": 92781250000.0,
+          "mean": 144238281250.0,
+          "max": 408218750000
+        },
+        "solverNanos": {
+          "n": 20,
+          "min": 1208850500,
+          "median": 19881064200.0,
+          "mean": 49592192180.0,
+          "max": 185184002200
+        },
+        "processWallNanos": {
+          "n": 20,
+          "min": 1896686900,
+          "median": 29356705350.0,
+          "mean": 61066248695.0,
+          "max": 222295609800
+        }
+      },
+      "firstAttitudeStarts": 0,
+      "lastAttitudeEnds": 0,
+      "casesUsingAttitudeEndpoints": 0
+    },
+    "rk-hma": {
+      "byScene": {
+        "1000-10-0-0-12": {
+          "profit": {
+            "n": 5,
+            "min": 2581,
+            "median": 2589.0,
+            "mean": 2596.6,
+            "max": 2630
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 16125000000,
+              "median": 16921875000.0,
+              "mean": 16784375000.0,
+              "max": 17453125000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 1152947100,
+              "median": 1375864300.0,
+              "mean": 1330984980.0,
+              "max": 1521000100
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 1831199000,
+              "median": 2157771300.0,
+              "mean": 2121536220.0,
+              "max": 2494686300
+            }
+          }
+        },
+        "3000-20-0-0-8": {
+          "profit": {
+            "n": 5,
+            "min": 4232,
+            "median": 4242.0,
+            "mean": 4268.2,
+            "max": 4353
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 39250000000,
+              "median": 41078125000.0,
+              "mean": 41043750000.0,
+              "max": 43671875000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 7185662700,
+              "median": 8502598100.0,
+              "mean": 8912677180.0,
+              "max": 11503051100
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 8881596600,
+              "median": 10620314000.0,
+              "mean": 11508931920.0,
+              "max": 17103649500
+            }
+          }
+        },
+        "5000-50-0-0-12": {
+          "profit": {
+            "n": 5,
+            "min": 22691,
+            "median": 22768.0,
+            "mean": 22772.6,
+            "max": 22836
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 130453125000,
+              "median": 133890625000.0,
+              "mean": 136309375000.0,
+              "max": 143859375000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 26988629000,
+              "median": 31476521600.0,
+              "mean": 32944105000.0,
+              "max": 37709423800
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 43488852400,
+              "median": 51243122300.0,
+              "mean": 58564351680.0,
+              "max": 74991046100
+            }
+          }
+        },
+        "10000-100-0-6-12": {
+          "profit": {
+            "n": 5,
+            "min": 18913,
+            "median": 18979.0,
+            "mean": 18969.8,
+            "max": 18994
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 342640625000,
+              "median": 358062500000.0,
+              "mean": 370178125000.0,
+              "max": 434281250000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 144125055800,
+              "median": 156564007600.0,
+              "mean": 168102497980.0,
+              "max": 230509422900
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 164544691500,
+              "median": 182452540300.0,
+              "mean": 192433693760.0,
+              "max": 255068052200
+            }
+          }
+        }
+      },
+      "timing": {
+        "cpuNanos": {
+          "n": 20,
+          "min": 16125000000,
+          "median": 87062500000.0,
+          "mean": 141078906250.0,
+          "max": 434281250000
+        },
+        "solverNanos": {
+          "n": 20,
+          "min": 1152947100,
+          "median": 19245840050.0,
+          "mean": 52822566285.0,
+          "max": 230509422900
+        },
+        "processWallNanos": {
+          "n": 20,
+          "min": 1831199000,
+          "median": 30296250950.0,
+          "mean": 66157128395.0,
+          "max": 255068052200
+        }
+      },
+      "firstAttitudeStarts": 0,
+      "lastAttitudeEnds": 0,
+      "casesUsingAttitudeEndpoints": 0
+    },
+    "aalns": {
+      "byScene": {
+        "1000-10-0-0-12": {
+          "profit": {
+            "n": 5,
+            "min": 2246,
+            "median": 2348.0,
+            "mean": 2325.0,
+            "max": 2397
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 19375000000,
+              "median": 19500000000.0,
+              "mean": 20084375000.0,
+              "max": 21781250000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 16186069800,
+              "median": 17499132800.0,
+              "mean": 17829014260.0,
+              "max": 19937976600
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 16921761600,
+              "median": 18443223400.0,
+              "mean": 18672314260.0,
+              "max": 20740070200
+            },
+            "budgetCpuNanos": {
+              "n": 5,
+              "min": 19375000000,
+              "median": 19500000000.0,
+              "mean": 20084375000.0,
+              "max": 21781250000
+            },
+            "incumbentCpuNanos": {
+              "n": 5,
+              "min": 19375000000,
+              "median": 19500000000.0,
+              "mean": 20084375000.0,
+              "max": 21781250000
+            },
+            "checkpointCpuNanos": {
+              "n": 5,
+              "min": 19375000000,
+              "median": 19500000000.0,
+              "mean": 20084375000.0,
+              "max": 21781250000
+            },
+            "overshootCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 0.0,
+              "mean": 0.0,
+              "max": 0
+            },
+            "incumbentSlackCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 0.0,
+              "mean": 0.0,
+              "max": 0
+            },
+            "checkpointGapCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 0.0,
+              "mean": 0.0,
+              "max": 0
+            },
+            "stopCounts": {
+              "cpu": 5
+            },
+            "completedIterations": {
+              "n": 5,
+              "min": 3075,
+              "median": 3449.0,
+              "mean": 3665.0,
+              "max": 4385
+            },
+            "attemptedIterations": {
+              "n": 5,
+              "min": 3075,
+              "median": 3449.0,
+              "mean": 3665.0,
+              "max": 4385
+            },
+            "assignmentCalls": {
+              "n": 5,
+              "min": 50,
+              "median": 62.0,
+              "mean": 59.8,
+              "max": 66
+            },
+            "cpuTargetRatio": {
+              "n": 5,
+              "min": 1.0,
+              "median": 1.0,
+              "mean": 1.0,
+              "max": 1.0
+            },
+            "overshootCases": 0,
+            "rejectedCheckpointCases": 0
+          }
+        },
+        "3000-20-0-0-8": {
+          "profit": {
+            "n": 5,
+            "min": 3816,
+            "median": 3845.0,
+            "mean": 3861.4,
+            "max": 3948
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 43828125000,
+              "median": 45984375000.0,
+              "mean": 46900000000.0,
+              "max": 52671875000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 43068997200,
+              "median": 44900205100.0,
+              "mean": 47934851520.0,
+              "max": 59275962600
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 45153578800,
+              "median": 46930156500.0,
+              "mean": 50581446480.0,
+              "max": 62809826400
+            },
+            "budgetCpuNanos": {
+              "n": 5,
+              "min": 43812500000,
+              "median": 45968750000.0,
+              "mean": 46890625000.0,
+              "max": 52656250000
+            },
+            "incumbentCpuNanos": {
+              "n": 5,
+              "min": 43796875000,
+              "median": 45953125000.0,
+              "mean": 46881250000.0,
+              "max": 52640625000
+            },
+            "checkpointCpuNanos": {
+              "n": 5,
+              "min": 43828125000,
+              "median": 45984375000.0,
+              "mean": 46900000000.0,
+              "max": 52671875000
+            },
+            "overshootCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 15625000.0,
+              "mean": 9375000.0,
+              "max": 15625000
+            },
+            "incumbentSlackCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 15625000.0,
+              "mean": 9375000.0,
+              "max": 15625000
+            },
+            "checkpointGapCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 31250000.0,
+              "mean": 18750000.0,
+              "max": 31250000
+            },
+            "stopCounts": {
+              "cpu": 5
+            },
+            "completedIterations": {
+              "n": 5,
+              "min": 932,
+              "median": 1472.0,
+              "mean": 1402.6,
+              "max": 1660
+            },
+            "attemptedIterations": {
+              "n": 5,
+              "min": 932,
+              "median": 1473.0,
+              "mean": 1403.2,
+              "max": 1661
+            },
+            "assignmentCalls": {
+              "n": 5,
+              "min": 12,
+              "median": 22.0,
+              "mean": 20.6,
+              "max": 26
+            },
+            "cpuTargetRatio": {
+              "n": 5,
+              "min": 1.0,
+              "median": 1.0002967359050445,
+              "mean": 1.0001986548225155,
+              "max": 1.0003566333808844
+            },
+            "overshootCases": 3,
+            "rejectedCheckpointCases": 3
+          }
+        },
+        "5000-50-0-0-12": {
+          "profit": {
+            "n": 5,
+            "min": 17981,
+            "median": 18328.0,
+            "mean": 18535.2,
+            "max": 19100
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 0,
+          "casesUsingAttitudeEndpoints": 0,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 132906250000,
+              "median": 135406250000.0,
+              "mean": 140534375000.0,
+              "max": 150812500000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 111466301600,
+              "median": 116371646300.0,
+              "mean": 118341031620.0,
+              "max": 126436968900
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 131419877700,
+              "median": 136026238900.0,
+              "mean": 140753431560.0,
+              "max": 156079303400
+            },
+            "budgetCpuNanos": {
+              "n": 5,
+              "min": 132906250000,
+              "median": 135406250000.0,
+              "mean": 140518750000.0,
+              "max": 150781250000
+            },
+            "incumbentCpuNanos": {
+              "n": 5,
+              "min": 132906250000,
+              "median": 135406250000.0,
+              "mean": 140503125000.0,
+              "max": 150750000000
+            },
+            "checkpointCpuNanos": {
+              "n": 5,
+              "min": 132906250000,
+              "median": 135406250000.0,
+              "mean": 140534375000.0,
+              "max": 150812500000
+            },
+            "overshootCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 0.0,
+              "mean": 15625000.0,
+              "max": 46875000
+            },
+            "incumbentSlackCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 0.0,
+              "mean": 15625000.0,
+              "max": 46875000
+            },
+            "checkpointGapCpuNanos": {
+              "n": 5,
+              "min": 0,
+              "median": 0.0,
+              "mean": 31250000.0,
+              "max": 93750000
+            },
+            "stopCounts": {
+              "cpu": 5
+            },
+            "completedIterations": {
+              "n": 5,
+              "min": 743,
+              "median": 976.0,
+              "mean": 931.6,
+              "max": 1009
+            },
+            "attemptedIterations": {
+              "n": 5,
+              "min": 743,
+              "median": 977.0,
+              "mean": 932.0,
+              "max": 1010
+            },
+            "assignmentCalls": {
+              "n": 5,
+              "min": 7,
+              "median": 12.0,
+              "mean": 13.2,
+              "max": 19
+            },
+            "cpuTargetRatio": {
+              "n": 5,
+              "min": 1.0,
+              "median": 1.0,
+              "mean": 1.000104310913399,
+              "max": 1.0003143006809847
+            },
+            "overshootCases": 2,
+            "rejectedCheckpointCases": 2
+          }
+        },
+        "10000-100-0-6-12": {
+          "profit": {
+            "n": 5,
+            "min": 16553,
+            "median": 16800.0,
+            "mean": 16945.4,
+            "max": 17628
+          },
+          "firstAttitudeStarts": 0,
+          "lastAttitudeEnds": 1,
+          "casesUsingAttitudeEndpoints": 1,
+          "timing": {
+            "cpuNanos": {
+              "n": 5,
+              "min": 316140625000,
+              "median": 373687500000.0,
+              "mean": 369550000000.0,
+              "max": 408328125000
+            },
+            "solverNanos": {
+              "n": 5,
+              "min": 251129301000,
+              "median": 279346907900.0,
+              "mean": 278746119300.0,
+              "max": 306713933200
+            },
+            "processWallNanos": {
+              "n": 5,
+              "min": 274518811700,
+              "median": 303418229800.0,
+              "mean": 301456783880.0,
+              "max": 325667787400
+            },
+            "budgetCpuNanos": {
+              "n": 5,
+              "min": 316078125000,
+              "median": 373578125000.0,
+              "mean": 369459375000.0,
+              "max": 408218750000
+            },
+            "incumbentCpuNanos": {
+              "n": 5,
+              "min": 315937500000,
+              "median": 373562500000.0,
+              "mean": 369328125000.0,
+              "max": 408203125000
+            },
+            "checkpointCpuNanos": {
+              "n": 5,
+              "min": 316140625000,
+              "median": 373687500000.0,
+              "mean": 369546875000.0,
+              "max": 408312500000
+            },
+            "overshootCpuNanos": {
+              "n": 5,
+              "min": 15625000,
+              "median": 109375000.0,
+              "mean": 90625000.0,
+              "max": 156250000
+            },
+            "incumbentSlackCpuNanos": {
+              "n": 5,
+              "min": 15625000,
+              "median": 140625000.0,
+              "mean": 131250000.0,
+              "max": 296875000
+            },
+            "checkpointGapCpuNanos": {
+              "n": 5,
+              "min": 109375000,
+              "median": 203125000.0,
+              "mean": 218750000.0,
+              "max": 453125000
+            },
+            "stopCounts": {
+              "cpu": 5
+            },
+            "completedIterations": {
+              "n": 5,
+              "min": 878,
+              "median": 1163.0,
+              "mean": 1163.0,
+              "max": 1384
+            },
+            "attemptedIterations": {
+              "n": 5,
+              "min": 879,
+              "median": 1164.0,
+              "mean": 1164.0,
+              "max": 1385
+            },
+            "assignmentCalls": {
+              "n": 5,
+              "min": 13,
+              "median": 16.0,
+              "mean": 16.2,
+              "max": 21
+            },
+            "cpuTargetRatio": {
+              "n": 5,
+              "min": 1.0000399952005758,
+              "median": 1.000267932327949,
+              "mean": 1.000246796060101,
+              "max": 1.0004355400696865
+            },
+            "overshootCases": 5,
+            "rejectedCheckpointCases": 5
+          }
+        }
+      },
+      "timing": {
+        "cpuNanos": {
+          "n": 20,
+          "min": 19375000000,
+          "median": 92789062500.0,
+          "mean": 144267187500.0,
+          "max": 408328125000
+        },
+        "solverNanos": {
+          "n": 20,
+          "min": 16186069800,
+          "median": 85371132100.0,
+          "mean": 115712754175.0,
+          "max": 306713933200
+        },
+        "processWallNanos": {
+          "n": 20,
+          "min": 16921761600,
+          "median": 97114852050.0,
+          "mean": 127865994045.0,
+          "max": 325667787400
+        },
+        "budgetCpuNanos": {
+          "n": 20,
+          "min": 19375000000,
+          "median": 92781250000.0,
+          "mean": 144238281250.0,
+          "max": 408218750000
+        },
+        "incumbentCpuNanos": {
+          "n": 20,
+          "min": 19375000000,
+          "median": 92773437500.0,
+          "mean": 144199218750.0,
+          "max": 408203125000
+        },
+        "checkpointCpuNanos": {
+          "n": 20,
+          "min": 19375000000,
+          "median": 92789062500.0,
+          "mean": 144266406250.0,
+          "max": 408312500000
+        },
+        "overshootCpuNanos": {
+          "n": 20,
+          "min": 0,
+          "median": 7812500.0,
+          "mean": 28906250.0,
+          "max": 156250000
+        },
+        "incumbentSlackCpuNanos": {
+          "n": 20,
+          "min": 0,
+          "median": 7812500.0,
+          "mean": 39062500.0,
+          "max": 296875000
+        },
+        "checkpointGapCpuNanos": {
+          "n": 20,
+          "min": 0,
+          "median": 15625000.0,
+          "mean": 67187500.0,
+          "max": 453125000
+        },
+        "stopCounts": {
+          "cpu": 20
+        },
+        "completedIterations": {
+          "n": 20,
+          "min": 743,
+          "median": 1329.0,
+          "mean": 1790.55,
+          "max": 4385
+        },
+        "attemptedIterations": {
+          "n": 20,
+          "min": 743,
+          "median": 1330.0,
+          "mean": 1791.05,
+          "max": 4385
+        },
+        "assignmentCalls": {
+          "n": 20,
+          "min": 7,
+          "median": 19.0,
+          "mean": 27.45,
+          "max": 66
+        },
+        "cpuTargetRatio": {
+          "n": 20,
+          "min": 1.0,
+          "median": 1.000019997600288,
+          "mean": 1.0001374404490038,
+          "max": 1.0004355400696865
+        },
+        "overshootCases": 10,
+        "rejectedCheckpointCases": 10
+      },
+      "firstAttitudeStarts": 0,
+      "lastAttitudeEnds": 1,
+      "casesUsingAttitudeEndpoints": 1
+    }
+  },
+  "contrastsStagedEdaMinus": {
+    "rk-hma": {
+      "n": 20,
+      "nScenes": 4,
+      "byScene": {
+        "1000-10-0-0-12": {
+          "raw": {
+            "n": 5,
+            "min": -3,
+            "median": 34.0,
+            "mean": 31.4,
+            "max": 64
+          },
+          "percentagePoints": {
+            "n": 5,
+            "min": -0.053850296176628974,
+            "median": 0.6103033566684617,
+            "mean": 0.5636330999820499,
+            "max": 1.1488063184347515
+          },
+          "wins": 4,
+          "ties": 0,
+          "losses": 1
+        },
+        "3000-20-0-0-8": {
+          "raw": {
+            "n": 5,
+            "min": 77,
+            "median": 176.0,
+            "mean": 155.4,
+            "max": 185
+          },
+          "percentagePoints": {
+            "n": 5,
+            "min": 0.4773713577185369,
+            "median": 1.0911345319280843,
+            "mean": 0.9634221946683199,
+            "max": 1.1469311841289522
+          },
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        },
+        "5000-50-0-0-12": {
+          "raw": {
+            "n": 5,
+            "min": 253,
+            "median": 348.0,
+            "mean": 346.4,
+            "max": 483
+          },
+          "percentagePoints": {
+            "n": 5,
+            "min": 0.9170986334142893,
+            "median": 1.2614637329176785,
+            "mean": 1.2556638996628846,
+            "max": 1.750824663790916
+          },
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        },
+        "10000-100-0-6-12": {
+          "raw": {
+            "n": 5,
+            "min": 261,
+            "median": 311.0,
+            "mean": 327.0,
+            "max": 411
+          },
+          "percentagePoints": {
+            "n": 5,
+            "min": 0.4730746225372025,
+            "median": 0.563701944862337,
+            "mean": 0.5927026880063802,
+            "max": 0.7449565895126062
+          },
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "equalSceneMeanDeltaPriority": 215.04999999999998,
+      "equalSceneMeanDeltaPercentagePoints": 0.8438554705799086,
+      "wins": 19,
+      "ties": 0,
+      "losses": 1,
+      "exactSignTest": {
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "nonTied": 5,
+        "smallestAttainableP": 0.0625,
+        "twoSidedP": 0.0625,
+        "holmP": 0.125
+      },
+      "seedBlockBootstrap95PercentagePoints": {
+        "confidenceLevel": 0.95,
+        "resamples": 3125,
+        "lower": 0.7362640832230132,
+        "upper": 0.9632671072459228
+      },
+      "seedBlocks": [
+        {
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "meanPriority": 229.25,
+          "meanPercentagePoints": 0.9235553067289397
+        },
+        {
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "meanPriority": 208.5,
+          "meanPercentagePoints": 0.786277498937567
+        },
+        {
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "meanPriority": 190.5,
+          "meanPercentagePoints": 0.8124887605634933
+        },
+        {
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "meanPriority": 247.5,
+          "meanPercentagePoints": 1.0397932498533569
+        },
+        {
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "meanPriority": 199.5,
+          "meanPercentagePoints": 0.6571625368161865
+        }
+      ],
+      "pairs": [
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "candidateProfit": 2650,
+          "baselineProfit": 2586,
+          "deltaPriority": 64,
+          "deltaPercentagePoints": 1.1488063184347515
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "candidateProfit": 2609,
+          "baselineProfit": 2589,
+          "deltaPriority": 20,
+          "deltaPercentagePoints": 0.3590019745108598
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "candidateProfit": 2631,
+          "baselineProfit": 2597,
+          "deltaPriority": 34,
+          "deltaPercentagePoints": 0.6103033566684617
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "candidateProfit": 2623,
+          "baselineProfit": 2581,
+          "deltaPriority": 42,
+          "deltaPercentagePoints": 0.7539041464728056
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "candidateProfit": 2627,
+          "baselineProfit": 2630,
+          "deltaPriority": -3,
+          "deltaPercentagePoints": -0.053850296176628974
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "candidateProfit": 4430,
+          "baselineProfit": 4353,
+          "deltaPriority": 77,
+          "deltaPercentagePoints": 0.4773713577185369
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "candidateProfit": 4427,
+          "baselineProfit": 4272,
+          "deltaPriority": 155,
+          "deltaPercentagePoints": 0.9609423434593924
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "candidateProfit": 4416,
+          "baselineProfit": 4232,
+          "deltaPriority": 184,
+          "deltaPercentagePoints": 1.1407315561066336
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "candidateProfit": 4427,
+          "baselineProfit": 4242,
+          "deltaPriority": 185,
+          "deltaPercentagePoints": 1.1469311841289522
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "candidateProfit": 4418,
+          "baselineProfit": 4242,
+          "deltaPriority": 176,
+          "deltaPercentagePoints": 1.0911345319280843
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "candidateProfit": 23133,
+          "baselineProfit": 22768,
+          "deltaPriority": 365,
+          "deltaPercentagePoints": 1.3230869612498641
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "candidateProfit": 23113,
+          "baselineProfit": 22765,
+          "deltaPriority": 348,
+          "deltaPercentagePoints": 1.2614637329176785
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "candidateProfit": 23086,
+          "baselineProfit": 22803,
+          "deltaPriority": 283,
+          "deltaPercentagePoints": 1.0258455069416754
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "candidateProfit": 23174,
+          "baselineProfit": 22691,
+          "deltaPriority": 483,
+          "deltaPercentagePoints": 1.750824663790916
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "candidateProfit": 23089,
+          "baselineProfit": 22836,
+          "deltaPriority": 253,
+          "deltaPercentagePoints": 0.9170986334142893
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "candidateProfit": 19324,
+          "baselineProfit": 18913,
+          "deltaPriority": 411,
+          "deltaPercentagePoints": 0.7449565895126062
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "candidateProfit": 19290,
+          "baselineProfit": 18979,
+          "deltaPriority": 311,
+          "deltaPercentagePoints": 0.563701944862337
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "candidateProfit": 19253,
+          "baselineProfit": 18992,
+          "deltaPriority": 261,
+          "deltaPercentagePoints": 0.4730746225372025
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "candidateProfit": 19274,
+          "baselineProfit": 18994,
+          "deltaPriority": 280,
+          "deltaPercentagePoints": 0.5075130050207537
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "candidateProfit": 19343,
+          "baselineProfit": 18971,
+          "deltaPriority": 372,
+          "deltaPercentagePoints": 0.6742672780990013
+        }
+      ]
+    },
+    "aalns": {
+      "n": 20,
+      "nScenes": 4,
+      "byScene": {
+        "1000-10-0-0-12": {
+          "raw": {
+            "n": 5,
+            "min": 253,
+            "median": 271.0,
+            "mean": 303.0,
+            "max": 385
+          },
+          "percentagePoints": {
+            "n": 5,
+            "min": 4.541374977562376,
+            "median": 4.86447675462215,
+            "mean": 5.438879913839526,
+            "max": 6.910788009334051
+          },
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        },
+        "3000-20-0-0-8": {
+          "raw": {
+            "n": 5,
+            "min": 470,
+            "median": 585.0,
+            "mean": 562.2,
+            "max": 611
+          },
+          "percentagePoints": {
+            "n": 5,
+            "min": 2.9138251704897704,
+            "median": 3.6267823930564167,
+            "mean": 3.4854308741475513,
+            "max": 3.787972721636702
+          },
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        },
+        "5000-50-0-0-12": {
+          "raw": {
+            "n": 5,
+            "min": 3986,
+            "median": 4785.0,
+            "mean": 4583.8,
+            "max": 5108
+          },
+          "percentagePoints": {
+            "n": 5,
+            "min": 14.448834596005366,
+            "median": 17.345126327618082,
+            "mean": 16.615797295827743,
+            "max": 18.515967665929605
+          },
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        },
+        "10000-100-0-6-12": {
+          "raw": {
+            "n": 5,
+            "min": 1715,
+            "median": 2453.0,
+            "mean": 2351.4,
+            "max": 2727
+          },
+          "percentagePoints": {
+            "n": 5,
+            "min": 3.108517155752116,
+            "median": 4.446176433271103,
+            "mean": 4.262021714306429,
+            "max": 4.94281415961284
+          },
+          "wins": 5,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "equalSceneMeanDeltaPriority": 1950.1000000000001,
+      "equalSceneMeanDeltaPercentagePoints": 7.4505324495303125,
+      "wins": 20,
+      "ties": 0,
+      "losses": 0,
+      "exactSignTest": {
+        "wins": 5,
+        "ties": 0,
+        "losses": 0,
+        "nonTied": 5,
+        "smallestAttainableP": 0.0625,
+        "twoSidedP": 0.0625,
+        "holmP": 0.125
+      },
+      "seedBlockBootstrap95PercentagePoints": {
+        "confidenceLevel": 0.95,
+        "resamples": 3125,
+        "lower": 7.270952866834571,
+        "upper": 7.630112032226055
+      },
+      "seedBlocks": [
+        {
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "meanPriority": 2113,
+          "meanPercentagePoints": 7.706459306960706
+        },
+        {
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "meanPriority": 1934.5,
+          "meanPercentagePoints": 7.331689769311161
+        },
+        {
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "meanPriority": 1854.5,
+          "meanPercentagePoints": 7.372094520966951
+        },
+        {
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "meanPriority": 1939,
+          "meanPercentagePoints": 7.159645137291789
+        },
+        {
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "meanPriority": 1909.5,
+          "meanPercentagePoints": 7.682773513120956
+        }
+      ],
+      "pairs": [
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "candidateProfit": 2650,
+          "baselineProfit": 2397,
+          "deltaPriority": 253,
+          "deltaPercentagePoints": 4.541374977562376
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "candidateProfit": 2609,
+          "baselineProfit": 2348,
+          "deltaPriority": 261,
+          "deltaPercentagePoints": 4.684975767366721
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "candidateProfit": 2631,
+          "baselineProfit": 2246,
+          "deltaPriority": 385,
+          "deltaPercentagePoints": 6.910788009334051
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "candidateProfit": 2623,
+          "baselineProfit": 2352,
+          "deltaPriority": 271,
+          "deltaPercentagePoints": 4.86447675462215
+        },
+        {
+          "scene": "1000-10-0-0-12",
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "candidateProfit": 2627,
+          "baselineProfit": 2282,
+          "deltaPriority": 345,
+          "deltaPercentagePoints": 6.192784060312332
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "candidateProfit": 4430,
+          "baselineProfit": 3845,
+          "deltaPriority": 585,
+          "deltaPercentagePoints": 3.6267823930564167
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "candidateProfit": 4427,
+          "baselineProfit": 3876,
+          "deltaPriority": 551,
+          "deltaPercentagePoints": 3.4159950402975823
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "candidateProfit": 4416,
+          "baselineProfit": 3822,
+          "deltaPriority": 594,
+          "deltaPercentagePoints": 3.6825790452572846
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "candidateProfit": 4427,
+          "baselineProfit": 3816,
+          "deltaPriority": 611,
+          "deltaPercentagePoints": 3.787972721636702
+        },
+        {
+          "scene": "3000-20-0-0-8",
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "candidateProfit": 4418,
+          "baselineProfit": 3948,
+          "deltaPriority": 470,
+          "deltaPercentagePoints": 2.9138251704897704
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "candidateProfit": 23133,
+          "baselineProfit": 18246,
+          "deltaPriority": 4887,
+          "deltaPercentagePoints": 17.714865697611195
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "candidateProfit": 23113,
+          "baselineProfit": 18328,
+          "deltaPriority": 4785,
+          "deltaPercentagePoints": 17.345126327618082
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "candidateProfit": 23086,
+          "baselineProfit": 19100,
+          "deltaPriority": 3986,
+          "deltaPercentagePoints": 14.448834596005366
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "candidateProfit": 23174,
+          "baselineProfit": 19021,
+          "deltaPriority": 4153,
+          "deltaPercentagePoints": 15.054192191974481
+        },
+        {
+          "scene": "5000-50-0-0-12",
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "candidateProfit": 23089,
+          "baselineProfit": 17981,
+          "deltaPriority": 5108,
+          "deltaPercentagePoints": 18.515967665929605
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 0,
+          "seed": 5647531314251584573,
+          "candidateProfit": 19324,
+          "baselineProfit": 16597,
+          "deltaPriority": 2727,
+          "deltaPercentagePoints": 4.94281415961284
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 1,
+          "seed": 6712405132541145285,
+          "candidateProfit": 19290,
+          "baselineProfit": 17149,
+          "deltaPriority": 2141,
+          "deltaPercentagePoints": 3.8806619419622628
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 2,
+          "seed": 5924742798356344020,
+          "candidateProfit": 19253,
+          "baselineProfit": 16800,
+          "deltaPriority": 2453,
+          "deltaPercentagePoints": 4.446176433271103
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 3,
+          "seed": 6037809071420887861,
+          "candidateProfit": 19274,
+          "baselineProfit": 16553,
+          "deltaPriority": 2721,
+          "deltaPercentagePoints": 4.931938880933824
+        },
+        {
+          "scene": "10000-100-0-6-12",
+          "perRun": 4,
+          "seed": 1694800776784211402,
+          "candidateProfit": 19343,
+          "baselineProfit": 17628,
+          "deltaPriority": 1715,
+          "deltaPercentagePoints": 3.108517155752116
+        }
+      ],
+      "descriptiveSensitivity": {
+        "withInBudgetInitialization": {
+          "n": 20,
+          "nScenes": 4,
+          "byScene": {
+            "1000-10-0-0-12": {
+              "raw": {
+                "n": 5,
+                "min": 253,
+                "median": 271.0,
+                "mean": 303.0,
+                "max": 385
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 4.541374977562376,
+                "median": 4.86447675462215,
+                "mean": 5.438879913839526,
+                "max": 6.910788009334051
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            },
+            "3000-20-0-0-8": {
+              "raw": {
+                "n": 5,
+                "min": 470,
+                "median": 585.0,
+                "mean": 562.2,
+                "max": 611
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 2.9138251704897704,
+                "median": 3.6267823930564167,
+                "mean": 3.4854308741475513,
+                "max": 3.787972721636702
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            },
+            "5000-50-0-0-12": {
+              "raw": {
+                "n": 5,
+                "min": 3986,
+                "median": 4785.0,
+                "mean": 4583.8,
+                "max": 5108
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 14.448834596005366,
+                "median": 17.345126327618082,
+                "mean": 16.615797295827743,
+                "max": 18.515967665929605
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            },
+            "10000-100-0-6-12": {
+              "raw": {
+                "n": 5,
+                "min": 1715,
+                "median": 2453.0,
+                "mean": 2351.4,
+                "max": 2727
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 3.108517155752116,
+                "median": 4.446176433271103,
+                "mean": 4.262021714306429,
+                "max": 4.94281415961284
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "equalSceneMeanDeltaPriority": 1950.1000000000001,
+          "equalSceneMeanDeltaPercentagePoints": 7.4505324495303125,
+          "wins": 20,
+          "ties": 0,
+          "losses": 0,
+          "cells": [
+            [
+              "1000-10-0-0-12",
+              0
+            ],
+            [
+              "1000-10-0-0-12",
+              1
+            ],
+            [
+              "1000-10-0-0-12",
+              2
+            ],
+            [
+              "1000-10-0-0-12",
+              3
+            ],
+            [
+              "1000-10-0-0-12",
+              4
+            ],
+            [
+              "3000-20-0-0-8",
+              0
+            ],
+            [
+              "3000-20-0-0-8",
+              1
+            ],
+            [
+              "3000-20-0-0-8",
+              2
+            ],
+            [
+              "3000-20-0-0-8",
+              3
+            ],
+            [
+              "3000-20-0-0-8",
+              4
+            ],
+            [
+              "5000-50-0-0-12",
+              0
+            ],
+            [
+              "5000-50-0-0-12",
+              1
+            ],
+            [
+              "5000-50-0-0-12",
+              2
+            ],
+            [
+              "5000-50-0-0-12",
+              3
+            ],
+            [
+              "5000-50-0-0-12",
+              4
+            ],
+            [
+              "10000-100-0-6-12",
+              0
+            ],
+            [
+              "10000-100-0-6-12",
+              1
+            ],
+            [
+              "10000-100-0-6-12",
+              2
+            ],
+            [
+              "10000-100-0-6-12",
+              3
+            ],
+            [
+              "10000-100-0-6-12",
+              4
+            ]
+          ]
+        },
+        "withoutRejectedCheckpoint": {
+          "n": 10,
+          "nScenes": 3,
+          "byScene": {
+            "1000-10-0-0-12": {
+              "raw": {
+                "n": 5,
+                "min": 253,
+                "median": 271.0,
+                "mean": 303.0,
+                "max": 385
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 4.541374977562376,
+                "median": 4.86447675462215,
+                "mean": 5.438879913839526,
+                "max": 6.910788009334051
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            },
+            "3000-20-0-0-8": {
+              "raw": {
+                "n": 2,
+                "min": 470,
+                "median": 510.5,
+                "mean": 510.5,
+                "max": 551
+              },
+              "percentagePoints": {
+                "n": 2,
+                "min": 2.9138251704897704,
+                "median": 3.1649101053936763,
+                "mean": 3.1649101053936763,
+                "max": 3.4159950402975823
+              },
+              "wins": 2,
+              "ties": 0,
+              "losses": 0
+            },
+            "5000-50-0-0-12": {
+              "raw": {
+                "n": 3,
+                "min": 3986,
+                "median": 4153.0,
+                "mean": 4308.0,
+                "max": 4785
+              },
+              "percentagePoints": {
+                "n": 3,
+                "min": 14.448834596005366,
+                "median": 15.054192191974481,
+                "mean": 15.616051038532643,
+                "max": 17.345126327618082
+              },
+              "wins": 3,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "equalSceneMeanDeltaPriority": 1707.1666666666667,
+          "equalSceneMeanDeltaPercentagePoints": 8.073280352588615,
+          "wins": 10,
+          "ties": 0,
+          "losses": 0,
+          "cells": [
+            [
+              "1000-10-0-0-12",
+              0
+            ],
+            [
+              "1000-10-0-0-12",
+              1
+            ],
+            [
+              "1000-10-0-0-12",
+              2
+            ],
+            [
+              "1000-10-0-0-12",
+              3
+            ],
+            [
+              "1000-10-0-0-12",
+              4
+            ],
+            [
+              "3000-20-0-0-8",
+              1
+            ],
+            [
+              "3000-20-0-0-8",
+              4
+            ],
+            [
+              "5000-50-0-0-12",
+              1
+            ],
+            [
+              "5000-50-0-0-12",
+              2
+            ],
+            [
+              "5000-50-0-0-12",
+              3
+            ]
+          ]
+        },
+        "withRejectedCheckpoint": {
+          "n": 10,
+          "nScenes": 3,
+          "byScene": {
+            "3000-20-0-0-8": {
+              "raw": {
+                "n": 3,
+                "min": 585,
+                "median": 594.0,
+                "mean": 596.6666666666666,
+                "max": 611
+              },
+              "percentagePoints": {
+                "n": 3,
+                "min": 3.6267823930564167,
+                "median": 3.6825790452572846,
+                "mean": 3.6991113866501344,
+                "max": 3.787972721636702
+              },
+              "wins": 3,
+              "ties": 0,
+              "losses": 0
+            },
+            "5000-50-0-0-12": {
+              "raw": {
+                "n": 2,
+                "min": 4887,
+                "median": 4997.5,
+                "mean": 4997.5,
+                "max": 5108
+              },
+              "percentagePoints": {
+                "n": 2,
+                "min": 17.714865697611195,
+                "median": 18.115416681770398,
+                "mean": 18.115416681770398,
+                "max": 18.515967665929605
+              },
+              "wins": 2,
+              "ties": 0,
+              "losses": 0
+            },
+            "10000-100-0-6-12": {
+              "raw": {
+                "n": 5,
+                "min": 1715,
+                "median": 2453.0,
+                "mean": 2351.4,
+                "max": 2727
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 3.108517155752116,
+                "median": 4.446176433271103,
+                "mean": 4.262021714306429,
+                "max": 4.94281415961284
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "equalSceneMeanDeltaPriority": 2648.5222222222224,
+          "equalSceneMeanDeltaPercentagePoints": 8.692183260908987,
+          "wins": 10,
+          "ties": 0,
+          "losses": 0,
+          "cells": [
+            [
+              "3000-20-0-0-8",
+              0
+            ],
+            [
+              "3000-20-0-0-8",
+              2
+            ],
+            [
+              "3000-20-0-0-8",
+              3
+            ],
+            [
+              "5000-50-0-0-12",
+              0
+            ],
+            [
+              "5000-50-0-0-12",
+              4
+            ],
+            [
+              "10000-100-0-6-12",
+              0
+            ],
+            [
+              "10000-100-0-6-12",
+              1
+            ],
+            [
+              "10000-100-0-6-12",
+              2
+            ],
+            [
+              "10000-100-0-6-12",
+              3
+            ],
+            [
+              "10000-100-0-6-12",
+              4
+            ]
+          ]
+        },
+        "withoutObservedCpuOvershoot": {
+          "n": 10,
+          "nScenes": 3,
+          "byScene": {
+            "1000-10-0-0-12": {
+              "raw": {
+                "n": 5,
+                "min": 253,
+                "median": 271.0,
+                "mean": 303.0,
+                "max": 385
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 4.541374977562376,
+                "median": 4.86447675462215,
+                "mean": 5.438879913839526,
+                "max": 6.910788009334051
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            },
+            "3000-20-0-0-8": {
+              "raw": {
+                "n": 2,
+                "min": 470,
+                "median": 510.5,
+                "mean": 510.5,
+                "max": 551
+              },
+              "percentagePoints": {
+                "n": 2,
+                "min": 2.9138251704897704,
+                "median": 3.1649101053936763,
+                "mean": 3.1649101053936763,
+                "max": 3.4159950402975823
+              },
+              "wins": 2,
+              "ties": 0,
+              "losses": 0
+            },
+            "5000-50-0-0-12": {
+              "raw": {
+                "n": 3,
+                "min": 3986,
+                "median": 4153.0,
+                "mean": 4308.0,
+                "max": 4785
+              },
+              "percentagePoints": {
+                "n": 3,
+                "min": 14.448834596005366,
+                "median": 15.054192191974481,
+                "mean": 15.616051038532643,
+                "max": 17.345126327618082
+              },
+              "wins": 3,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "equalSceneMeanDeltaPriority": 1707.1666666666667,
+          "equalSceneMeanDeltaPercentagePoints": 8.073280352588615,
+          "wins": 10,
+          "ties": 0,
+          "losses": 0,
+          "cells": [
+            [
+              "1000-10-0-0-12",
+              0
+            ],
+            [
+              "1000-10-0-0-12",
+              1
+            ],
+            [
+              "1000-10-0-0-12",
+              2
+            ],
+            [
+              "1000-10-0-0-12",
+              3
+            ],
+            [
+              "1000-10-0-0-12",
+              4
+            ],
+            [
+              "3000-20-0-0-8",
+              1
+            ],
+            [
+              "3000-20-0-0-8",
+              4
+            ],
+            [
+              "5000-50-0-0-12",
+              1
+            ],
+            [
+              "5000-50-0-0-12",
+              2
+            ],
+            [
+              "5000-50-0-0-12",
+              3
+            ]
+          ]
+        },
+        "withObservedCpuOvershoot": {
+          "n": 10,
+          "nScenes": 3,
+          "byScene": {
+            "3000-20-0-0-8": {
+              "raw": {
+                "n": 3,
+                "min": 585,
+                "median": 594.0,
+                "mean": 596.6666666666666,
+                "max": 611
+              },
+              "percentagePoints": {
+                "n": 3,
+                "min": 3.6267823930564167,
+                "median": 3.6825790452572846,
+                "mean": 3.6991113866501344,
+                "max": 3.787972721636702
+              },
+              "wins": 3,
+              "ties": 0,
+              "losses": 0
+            },
+            "5000-50-0-0-12": {
+              "raw": {
+                "n": 2,
+                "min": 4887,
+                "median": 4997.5,
+                "mean": 4997.5,
+                "max": 5108
+              },
+              "percentagePoints": {
+                "n": 2,
+                "min": 17.714865697611195,
+                "median": 18.115416681770398,
+                "mean": 18.115416681770398,
+                "max": 18.515967665929605
+              },
+              "wins": 2,
+              "ties": 0,
+              "losses": 0
+            },
+            "10000-100-0-6-12": {
+              "raw": {
+                "n": 5,
+                "min": 1715,
+                "median": 2453.0,
+                "mean": 2351.4,
+                "max": 2727
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 3.108517155752116,
+                "median": 4.446176433271103,
+                "mean": 4.262021714306429,
+                "max": 4.94281415961284
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "equalSceneMeanDeltaPriority": 2648.5222222222224,
+          "equalSceneMeanDeltaPercentagePoints": 8.692183260908987,
+          "wins": 10,
+          "ties": 0,
+          "losses": 0,
+          "cells": [
+            [
+              "3000-20-0-0-8",
+              0
+            ],
+            [
+              "3000-20-0-0-8",
+              2
+            ],
+            [
+              "3000-20-0-0-8",
+              3
+            ],
+            [
+              "5000-50-0-0-12",
+              0
+            ],
+            [
+              "5000-50-0-0-12",
+              4
+            ],
+            [
+              "10000-100-0-6-12",
+              0
+            ],
+            [
+              "10000-100-0-6-12",
+              1
+            ],
+            [
+              "10000-100-0-6-12",
+              2
+            ],
+            [
+              "10000-100-0-6-12",
+              3
+            ],
+            [
+              "10000-100-0-6-12",
+              4
+            ]
+          ]
+        },
+        "withIterationCap": {
+          "n": 0,
+          "nScenes": 0,
+          "byScene": {},
+          "cells": []
+        },
+        "withoutUsedAttitudeEndpoints": {
+          "n": 19,
+          "nScenes": 4,
+          "byScene": {
+            "1000-10-0-0-12": {
+              "raw": {
+                "n": 5,
+                "min": 253,
+                "median": 271.0,
+                "mean": 303.0,
+                "max": 385
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 4.541374977562376,
+                "median": 4.86447675462215,
+                "mean": 5.438879913839526,
+                "max": 6.910788009334051
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            },
+            "3000-20-0-0-8": {
+              "raw": {
+                "n": 5,
+                "min": 470,
+                "median": 585.0,
+                "mean": 562.2,
+                "max": 611
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 2.9138251704897704,
+                "median": 3.6267823930564167,
+                "mean": 3.4854308741475513,
+                "max": 3.787972721636702
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            },
+            "5000-50-0-0-12": {
+              "raw": {
+                "n": 5,
+                "min": 3986,
+                "median": 4785.0,
+                "mean": 4583.8,
+                "max": 5108
+              },
+              "percentagePoints": {
+                "n": 5,
+                "min": 14.448834596005366,
+                "median": 17.345126327618082,
+                "mean": 16.615797295827743,
+                "max": 18.515967665929605
+              },
+              "wins": 5,
+              "ties": 0,
+              "losses": 0
+            },
+            "10000-100-0-6-12": {
+              "raw": {
+                "n": 4,
+                "min": 1715,
+                "median": 2431.0,
+                "mean": 2326.0,
+                "max": 2727
+              },
+              "percentagePoints": {
+                "n": 4,
+                "min": 3.108517155752116,
+                "median": 4.4063004114480435,
+                "mean": 4.2159830345652605,
+                "max": 4.94281415961284
+              },
+              "wins": 4,
+              "ties": 0,
+              "losses": 0
+            }
+          },
+          "equalSceneMeanDeltaPriority": 1943.75,
+          "equalSceneMeanDeltaPercentagePoints": 7.43902277959502,
+          "wins": 19,
+          "ties": 0,
+          "losses": 0,
+          "cells": [
+            [
+              "1000-10-0-0-12",
+              0
+            ],
+            [
+              "1000-10-0-0-12",
+              1
+            ],
+            [
+              "1000-10-0-0-12",
+              2
+            ],
+            [
+              "1000-10-0-0-12",
+              3
+            ],
+            [
+              "1000-10-0-0-12",
+              4
+            ],
+            [
+              "3000-20-0-0-8",
+              0
+            ],
+            [
+              "3000-20-0-0-8",
+              1
+            ],
+            [
+              "3000-20-0-0-8",
+              2
+            ],
+            [
+              "3000-20-0-0-8",
+              3
+            ],
+            [
+              "3000-20-0-0-8",
+              4
+            ],
+            [
+              "5000-50-0-0-12",
+              0
+            ],
+            [
+              "5000-50-0-0-12",
+              1
+            ],
+            [
+              "5000-50-0-0-12",
+              2
+            ],
+            [
+              "5000-50-0-0-12",
+              3
+            ],
+            [
+              "5000-50-0-0-12",
+              4
+            ],
+            [
+              "10000-100-0-6-12",
+              0
+            ],
+            [
+              "10000-100-0-6-12",
+              1
+            ],
+            [
+              "10000-100-0-6-12",
+              3
+            ],
+            [
+              "10000-100-0-6-12",
+              4
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "descriptiveStagedEdaToRkHmaCpuRatioByScene": {
+    "1000-10-0-0-12": {
+      "n": 5,
+      "min": 1.1481140754369825,
+      "median": 1.1787072243346008,
+      "mean": 1.1968722192933654,
+      "max": 1.2871652816251153
+    },
+    "3000-20-0-0-8": {
+      "n": 5,
+      "min": 1.0583184257602862,
+      "median": 1.1148725751236213,
+      "mean": 1.1446094052168776,
+      "max": 1.313328137178488
+    },
+    "5000-50-0-0-12": {
+      "n": 5,
+      "min": 0.9238622787009884,
+      "median": 1.0299437058330339,
+      "mean": 1.0321607571979565,
+      "max": 1.1261524098494573
+    },
+    "10000-100-0-6-12": {
+      "n": 5,
+      "min": 0.8602216305677485,
+      "median": 0.9996516893068618,
+      "mean": 1.0033583896690552,
+      "max": 1.1433698030634574
+    }
+  },
+  "files": {
+    "canonicalData": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\vault\\Results\\Evidence\\p2-external-comparison-20261201\\data.csv",
+      "sha256": "db22eafb789ca70d673184bef45bd67bf09f014e2604aefb3895f011595662bc"
+    },
+    "analysis": {
+      "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\analyze.py",
+      "sha256": "6cac343b74fc7a00b6a599e40cf69b0cedb211761659db5238f5d4e92a83932a"
+    },
+    "run": {
+      "commands.json": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\commands.json",
+        "sha256": "031dd925062df56cf6dc03deca75527e79bd1a3339be6ced4885e5073de361dc"
+      },
+      "results.csv": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\results.csv",
+        "sha256": "320787d42de82c13d3ebc44803e056827dbc790e712251c298da74168836708f"
+      },
+      "raw-audit.json": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\raw-audit.json",
+        "sha256": "efc898d8a144372caf2b6cf32da4246b8b686fe5ab97750bc6583a2314e8f375"
+      },
+      "preflight.json": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\preflight.json",
+        "sha256": "d44c995ea74978ee2d4d7832fd127bc5b633c9793ddf1e01a0f4b47f2b22bf41"
+      },
+      "batch-status.json": {
+        "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\batch-status.json",
+        "sha256": "dddcc3b011ce1beb6b0a1fc324f0b992f0adb3202c0bcacee359e06e3916069b"
+      }
+    },
+    "cases": {
+      "1000-10-0-0-12__r0__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__staged-eda.csv",
+          "sha256": "61b9280f63df43efc9e2ee886ca0177bf9b1d7ee1c21dd19f82223a729e3c686"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__staged-eda.log",
+          "sha256": "4321b90ac516d2b5f8588ecf25ea797ac057f1bf89af9484867d7809646156ed"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__staged-eda.json",
+          "sha256": "38a44d1075f5e99feaa4e91edb8a45d014c839b5473c4bfc8b82cde4f8fdeb4b"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__staged-eda.process.json",
+          "sha256": "bf382bd01cea5dc5e8ab0b4a84c8af6b983ef312af600d6e199e6a8c60d5d4b7"
+        }
+      },
+      "1000-10-0-0-12__r0__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__rk-hma.csv",
+          "sha256": "85570f9350d2b5ca93e2c10348c5d87e1954b7efc1bd0f87842e2854e590db12"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__rk-hma.log",
+          "sha256": "6ee264adf91157356379c5a316ce817fe233832454c56b78e43c4058d414a212"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__rk-hma.json",
+          "sha256": "38f5b74a02ce4a3917be88c706f7f35bde932411f87d84d8e75e4dfd8a137641"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__rk-hma.process.json",
+          "sha256": "728f8811536e4d85d21bae909a18aec0f3d5bc75c30ce61bd108f620e4607f90"
+        }
+      },
+      "1000-10-0-0-12__r0__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__aalns.csv",
+          "sha256": "5a57d960bcf3e9709869aabe25bd9bad7f8216b66ef5aeb2a794150d335e44fe"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__aalns.log",
+          "sha256": "a011898b56aa25b88b340237bcbc1c5bf85182fb6163661aa57a559e21acb855"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__aalns.json",
+          "sha256": "9ebf58843a053ff600355078c6ccf9ce782434b69691757b4e2828f5cb9f72a2"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r0__aalns.process.json",
+          "sha256": "dd8ff54af974418242e49049246ead82e50bbfe3657e600580bbe44ae762b339"
+        }
+      },
+      "1000-10-0-0-12__r1__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__staged-eda.csv",
+          "sha256": "7d3d028f548b3e43a6a28ec370518a5e680e72063c0aa068a7bd914b48ccce6b"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__staged-eda.log",
+          "sha256": "de2d6d2cd492ba206d9dcd621df91007bbced9e77e4689f574c632f226168341"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__staged-eda.json",
+          "sha256": "4b041a8662cb1975de99ed006b2a211b9c5e7e142815810f0079daafed441d20"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__staged-eda.process.json",
+          "sha256": "6f8ea9622dda7b8958e3ba5cfc33f934fb2d6940d99b5f7c6b4c9da2a76c73a8"
+        }
+      },
+      "1000-10-0-0-12__r1__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__rk-hma.csv",
+          "sha256": "a59752c6ce1471db4c7c3e0c704221693d26ef7b79e60caee3eff9a00d36ab64"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__rk-hma.log",
+          "sha256": "c88b82f30cf5df3956da19a235cbea0ef643a09d04e27d18d81af35c15a8a648"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__rk-hma.json",
+          "sha256": "e35cda1efb1c05f48998a8a3230ee5ffeb4ad6053857e79c2ede462f3b818865"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__rk-hma.process.json",
+          "sha256": "e3cfef577c5b5cfb1be7319355d4c2d02cd427273df51d51718a049a005796e8"
+        }
+      },
+      "1000-10-0-0-12__r1__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__aalns.csv",
+          "sha256": "d9d28b2b26b3a9fff8096635c7bbe02b45e24156c273de259283f53e2eb7618a"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__aalns.log",
+          "sha256": "6dcce9cfd13d0843b449022ba868acaaf6a105fdb6b7392d23364da9d1078f88"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__aalns.json",
+          "sha256": "bb0577a5578b8d1abe1b8c626ef0f80642a99680714001d21348dc9a4af23a5c"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r1__aalns.process.json",
+          "sha256": "e61c35555e9e852775eb37ed98409eb70417ec5b46788e3cc0efc77c7fbba90b"
+        }
+      },
+      "1000-10-0-0-12__r2__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__staged-eda.csv",
+          "sha256": "f49ef34e99098468558ab08f8180eeb346065528db3aee35b5318492263f815f"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__staged-eda.log",
+          "sha256": "d7e284a75e91011f4a0c723e972e28db8277a6f1a84dc1227471d0a02342b2e4"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__staged-eda.json",
+          "sha256": "7449fb7de007f6a271f70e51bbf33c165459a9e428becd0d950f887710f1ece4"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__staged-eda.process.json",
+          "sha256": "eaf479374eef20ab2fbff62a7026dfc12adeefd2d129c367d9e4c81db22d8ae4"
+        }
+      },
+      "1000-10-0-0-12__r2__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__rk-hma.csv",
+          "sha256": "4156a8227d20de89b72ca68b4139170c0f3bc73c98f2510d2cc949b0eafe9c1c"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__rk-hma.log",
+          "sha256": "74b32f937d35f4f0136bc93ee919301b374472d82142d9f4257a7ee5de3077af"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__rk-hma.json",
+          "sha256": "5b76224190f9a029099cd6bbdb6206e10383ca7b405296dc802668486f37d642"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__rk-hma.process.json",
+          "sha256": "620ffb44e9edbb7318befe888a0ca5cea8ecc06de35135e4106675412eb1c185"
+        }
+      },
+      "1000-10-0-0-12__r2__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__aalns.csv",
+          "sha256": "b451d445fdb0a7a84ed8683b24845570e3e8bc783c47d3f6279a2782f2bd21ef"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__aalns.log",
+          "sha256": "6bdf81889ca7256947ac6256418ed6afef73776e01b295864cbba9862d83fc6a"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__aalns.json",
+          "sha256": "66e15da220421d10325b691d8ae7ab238e53171b2892dcc57ebe92dd7f61b687"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r2__aalns.process.json",
+          "sha256": "09cfc7c7347f6f33ef720ace8b7839c287a7aafd6f9bf7d014ceef3541ce4f29"
+        }
+      },
+      "1000-10-0-0-12__r3__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__staged-eda.csv",
+          "sha256": "78bc5345aa29cefbe896fa0988e89429f8701d4e61517191bbbcd42f47b7ea85"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__staged-eda.log",
+          "sha256": "5b90eca75f1bb69fc0bdf38e0bcb7b7244e93bb73f12c59a7344835470d0234a"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__staged-eda.json",
+          "sha256": "86aea0507c5ddf7dc6c8095d774f2de41f240d5f4beb2a9f5f684e2e3d9f008c"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__staged-eda.process.json",
+          "sha256": "79adc967077e230cc726999aca88cc14f7401792f5a17013d3ca064bd03b44c3"
+        }
+      },
+      "1000-10-0-0-12__r3__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__rk-hma.csv",
+          "sha256": "43b8f5c4964c3ee5b8bac182a61cc81fa9d225904b258e74a5f36b4293a975a5"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__rk-hma.log",
+          "sha256": "caaaa7cb02354739b9903b570a366123e72e9fefafa866dac94c0006654c723e"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__rk-hma.json",
+          "sha256": "a61a5fc37661e348614b026ceacefe3aa0f84669acfcbb2d0f9163510e76f128"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__rk-hma.process.json",
+          "sha256": "a43d39daf94f1e4852b164279de9879b397ed0047e7a988aec87b6d574e8d90b"
+        }
+      },
+      "1000-10-0-0-12__r3__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__aalns.csv",
+          "sha256": "5fb58cd9e4237bd821ad21641eb8db8b419b55df23d23326323df7f681e79960"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__aalns.log",
+          "sha256": "b1908f62c63918f72c884c81f86616380c6022f2acac9b3bc20f34bf6909e8c0"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__aalns.json",
+          "sha256": "c06b8861ba65077635bb6bae3d2e6d9676e714f16883d0dd0785970d6672fdff"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r3__aalns.process.json",
+          "sha256": "d81599cf7245b2541bbd0ff985c37774dffc7bf9bf5a9e2b3f6ddbe289679436"
+        }
+      },
+      "1000-10-0-0-12__r4__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__staged-eda.csv",
+          "sha256": "c055ee933f58bac4d9645f853a0529f9773e2d02a843402e6da491803283572d"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__staged-eda.log",
+          "sha256": "dc038f90ea0822471ff1619262591c43d96251b5f2d4e9c90377337a53ee6417"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__staged-eda.json",
+          "sha256": "9a91f8f3b7b9e1582d941c2e815c06cbe10a2950d221e5cbb13659d03a70d252"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__staged-eda.process.json",
+          "sha256": "16c3a3da3466d8542c592296ba690bf24747713cff17b57f9d5e9b79a2fe61ef"
+        }
+      },
+      "1000-10-0-0-12__r4__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__rk-hma.csv",
+          "sha256": "ac319c67fab5b30c1a6b35f2d482f0b3efee8e10c45f3a692346c18cd0c5dbb4"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__rk-hma.log",
+          "sha256": "092f8e99b1606c871d236ac0df039d94fd09dd61cbb21b658a9eda79ee3f4e07"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__rk-hma.json",
+          "sha256": "aa2fd404f62714b10acec498ccdb17ad6ff690dd9461f928322bd74915246ab0"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__rk-hma.process.json",
+          "sha256": "e9a5d603002083dbe4c67c59f7958f6243106e669a4b61de099e0d93bc1cebdc"
+        }
+      },
+      "1000-10-0-0-12__r4__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__aalns.csv",
+          "sha256": "031ae7d2000f1f17470e33e9756e317b5d6a87b9e80cfa81943592b3c6e8f522"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__aalns.log",
+          "sha256": "180473ec5c8a65f825f75041213650bb4594a9442f0c6e7c2a3231836d169718"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__aalns.json",
+          "sha256": "00ab103854e60c2dcc3269f739ba94be1ad1d701d582e30ed72b01047597899c"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\1000-10-0-0-12__r4__aalns.process.json",
+          "sha256": "3d1c0fa7504f230733e83af4470424bdb122da7f548227d5c9d1d860afe342ec"
+        }
+      },
+      "3000-20-0-0-8__r0__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__staged-eda.csv",
+          "sha256": "1168d7e8ce312473847463ab234983fd5a438b7540eade09251cbbace2d850fc"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__staged-eda.log",
+          "sha256": "3daeea29dbe50ed9d9e51424aa5119f64f4551f936b5859efb3b98ec37168018"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__staged-eda.json",
+          "sha256": "b27574a150388cd6eb6052f5f19fa9883b21d5d389e94306e6a69661f7c6a285"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__staged-eda.process.json",
+          "sha256": "d07e37723c09e2bf35abcfffb32a41682b62a33cfbfbb0f0a1ae732adacde8ae"
+        }
+      },
+      "3000-20-0-0-8__r0__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__rk-hma.csv",
+          "sha256": "1484f63619fc69478f5528ee0244cdd47311aefab6153f72b63a8dbab4beb591"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__rk-hma.log",
+          "sha256": "7b567b755a8c00ad22a91e6f27ebe13b6d19271321b86bd6c3b6b68c55cf508a"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__rk-hma.json",
+          "sha256": "be5a0e44d8a7b143a8f6f6384abe75117a9450e7bec40f955fcc79cb6edd7242"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__rk-hma.process.json",
+          "sha256": "d64b3658e8d174ef47b8d0a6770fe9ae3a0af9154a27806eb1a64c5650c1b635"
+        }
+      },
+      "3000-20-0-0-8__r0__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__aalns.csv",
+          "sha256": "b7f611cc205b4f897d453e6f580586efbbf5574b95130c8d142b3e2d1a3990ae"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__aalns.log",
+          "sha256": "6c4b19ef076d31524fa5a887f70fe87f0e3a1cdc6cd54de6f20644f8d2191f3e"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__aalns.json",
+          "sha256": "9961ad496b2f8304ec40949679f4b344f25de8ec979ce59ccab3fc905395f20c"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r0__aalns.process.json",
+          "sha256": "e69d764af2376f124b60443d6e08a75714eb13d3d85b4d490fddaf5cca141fb8"
+        }
+      },
+      "3000-20-0-0-8__r1__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__staged-eda.csv",
+          "sha256": "9da46377cdb31edef072c7421b27991d470f12a3f30916f10d1b5808ee093f6f"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__staged-eda.log",
+          "sha256": "cbc68d43776c71852059f849b3c5feb3329cceec12e0bc0c5770a98ce0db9a27"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__staged-eda.json",
+          "sha256": "9562f3c399ea74163bf5bce6148b0281de3c25e98549762a63e35fafcbd444aa"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__staged-eda.process.json",
+          "sha256": "e80f67d88d8552127a9549cb35d979d36da9da78885fab1e7d888e420e6ce994"
+        }
+      },
+      "3000-20-0-0-8__r1__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__rk-hma.csv",
+          "sha256": "a7f883ec989f377aa96bae32e9faf9592636074e55379081901446b2ba463615"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__rk-hma.log",
+          "sha256": "ea5b0f97728f19143362a9c85505894f8c84962753f6a75f0c4b165df95556e4"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__rk-hma.json",
+          "sha256": "93257e88129eddbbdc0cd3fd6be95489b572dcf3a23dd6d977c164dc0cfd9824"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__rk-hma.process.json",
+          "sha256": "111f9259d43ce9a65b91ec20ec0a125d0b41bc39992b87111dd74c2ce022ef97"
+        }
+      },
+      "3000-20-0-0-8__r1__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__aalns.csv",
+          "sha256": "1b4f0930f03480b078ec7e8946345183d71e5b770b97669b1141747257142dad"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__aalns.log",
+          "sha256": "3189b16dcc9315fa3567dbd9138e601a2d572adb5c0c9893d72169a9c4ad40b2"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__aalns.json",
+          "sha256": "6522e9eece645e5089e58c830d4cb71a5c205f6eb471c718b0442ec403938ecc"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r1__aalns.process.json",
+          "sha256": "e1f90271fef74a5898857068e760f19c55141faa8f69c4bef8375d00ce398de5"
+        }
+      },
+      "3000-20-0-0-8__r2__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__staged-eda.csv",
+          "sha256": "b6b0319f4315d752298f76af59f29c7e5ac48b0a2e1a87b3c7193e4ccbf1c33a"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__staged-eda.log",
+          "sha256": "8a2d02ec79ec5d650409d7a8d76ce4126f1252671867ad9c1fac34709b6cea09"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__staged-eda.json",
+          "sha256": "779f94040e400eaae2a57a5ee9a349f04faf02a05f412a9a3bd7180fcb6b2a5e"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__staged-eda.process.json",
+          "sha256": "1cc8b7f22b6eeccd46e9c1ca041887f2537d3144a7edd629ed60485962a1aa3d"
+        }
+      },
+      "3000-20-0-0-8__r2__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__rk-hma.csv",
+          "sha256": "5356130e41b211efb59e2ecaba11d128332750b2c158fd0592ed141f4b1f6613"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__rk-hma.log",
+          "sha256": "08a07a4bafd70f0a1889da30cc79f559d8e20bcbf698b4864a228ce602e48690"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__rk-hma.json",
+          "sha256": "41a3b4c51edf3b1186d5fb4cedf912b157a1aab907f52a89beebdcc17e559fe4"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__rk-hma.process.json",
+          "sha256": "e9d8629fd96defe8523d5f22a92abb31cf02839b5d6e86c9aaaf243f1f2abc00"
+        }
+      },
+      "3000-20-0-0-8__r2__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__aalns.csv",
+          "sha256": "dd518a9df46349020549c27c693e7556ae2f4b9026dede973bf23119bd9aa240"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__aalns.log",
+          "sha256": "7b9859cd80f52423e44db6acd14a235757ef3b0b281cacff48fd585bf2256553"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__aalns.json",
+          "sha256": "920f86e731ef77e5c22f11ac45a654afe80e024dac7bf4d3ac9a098b3b2eca32"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r2__aalns.process.json",
+          "sha256": "7c40560328e92686287f494d9cb2888ca113a98562b5dc0a5789f5bdc46d45bf"
+        }
+      },
+      "3000-20-0-0-8__r3__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__staged-eda.csv",
+          "sha256": "52a59b767fa89e5b1e59495fd1f425c1e78f74d62b9ccda14b5eee63dd71b174"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__staged-eda.log",
+          "sha256": "2f8774f73c3df50fba9b7a2f5393c21a17dc3a9551ec9b2317729f3197736d3c"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__staged-eda.json",
+          "sha256": "664a1252254b04d3c75448fa219189303f9e696bbe901642c7bcc8cad141c8f6"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__staged-eda.process.json",
+          "sha256": "4ae2da63ab6fa6e8cf0e119087e9a6d0a869fc04249ead440472c4010c0a2360"
+        }
+      },
+      "3000-20-0-0-8__r3__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__rk-hma.csv",
+          "sha256": "71fe76524026014a102b35e9e925749f7289c6fb82425d6523acaa97989f8074"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__rk-hma.log",
+          "sha256": "0d1f004c4e72fc396bf42c24535310d67b220b361b4b910996ee3c6a3cdfc797"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__rk-hma.json",
+          "sha256": "42abd34b7bfa3879b5231845e7e17bdd667200ca7c70ddf5ebd871226a1af41d"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__rk-hma.process.json",
+          "sha256": "2039126180be7dadb0859e8f489a14a4e39b4f634e149bf6d7530eb7f1a38386"
+        }
+      },
+      "3000-20-0-0-8__r3__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__aalns.csv",
+          "sha256": "00f5d95b225d9af65c34dc2d080ebadf11062b2cf7b91be5f9c66b01d82db85c"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__aalns.log",
+          "sha256": "6fe4e673b3527582bf4b660aa17651d8ec2d30268a4d6cb8036be71b8e5a887e"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__aalns.json",
+          "sha256": "c70b8e3c6f8823c3d1d7cd3ce4fa31b889ea889ab20fde8d378d2656047ed881"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r3__aalns.process.json",
+          "sha256": "75b8edb1f2ffd8d423beb0cc61b1ba5011addbb4e4f0f85963149b4e0500599b"
+        }
+      },
+      "3000-20-0-0-8__r4__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__staged-eda.csv",
+          "sha256": "a8c9f97ba7597e8edb6bc95ff8af001290d7ffc734cf8d20248018cdce550c73"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__staged-eda.log",
+          "sha256": "1fdbcecc8ea9accc5134c7a3bf730b42f3499a1f791c7f9342842aadf8e452f7"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__staged-eda.json",
+          "sha256": "9113a0728e1814fa962fb5751945f9703816bf34f1023904a60d9d439bb983f2"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__staged-eda.process.json",
+          "sha256": "5f0c5d0891ab5f5496c56cb19fe7e9d73ce1f4a88da3aa9b033c44bfad16a559"
+        }
+      },
+      "3000-20-0-0-8__r4__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__rk-hma.csv",
+          "sha256": "21a76befe1fc0f4deff8c430c756546ad1870c43763f0c37cf8abe6ed5847e2b"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__rk-hma.log",
+          "sha256": "90737a448ab012dec9df6bbe946c4458a5355bd27a233e10e5f4763fe1c5b569"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__rk-hma.json",
+          "sha256": "d440b3ad68301a1c2f03503d60da95cb39c322e97872d786cad9fc0902c26338"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__rk-hma.process.json",
+          "sha256": "c58e387bb555cb51eff35ea333c33a4fe4776f2e92b088d70e1b7c287f3c9e77"
+        }
+      },
+      "3000-20-0-0-8__r4__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__aalns.csv",
+          "sha256": "7d6843e0427d5d18922168b70a1c74a3cf9ed093739505cf11eaf84331967bfb"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__aalns.log",
+          "sha256": "55c27b6f2fbb1caaad34845189bac6c5e45bd269fa20b7bc8f88da82c46ee644"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__aalns.json",
+          "sha256": "e739452643a7f84073b32ed0963520a9b56ffaa8287907659513626cc47d2b95"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\3000-20-0-0-8__r4__aalns.process.json",
+          "sha256": "1ab9aafed80368ddddf945487cdebb289a3ad1e40b5c5f119cc70a3ac221ba50"
+        }
+      },
+      "5000-50-0-0-12__r0__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__staged-eda.csv",
+          "sha256": "5f7c2614736374eacbe43a21e5dab71a3fc3d0755301214f91d754520d679c59"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__staged-eda.log",
+          "sha256": "74b917a4287695e4442bfa7f8223044706275c8d6ccaa4b0966186b1dc40e447"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__staged-eda.json",
+          "sha256": "063a480036efe2b91dc1c53d89bb6a1257ccfd9b1532e5eaa0d578d48681453b"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__staged-eda.process.json",
+          "sha256": "00fe8d688d5148ce41d95227240f3943f11ae1c7cf03db871ff4412a824b907e"
+        }
+      },
+      "5000-50-0-0-12__r0__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__rk-hma.csv",
+          "sha256": "55aae73361d7e443a69bd21b1f7f824eb68f755d094a5552240d93b8be15fbc8"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__rk-hma.log",
+          "sha256": "d12370383a47f344f021b8a9728e3356cac05b2f970846da4c18bbaeff71aadc"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__rk-hma.json",
+          "sha256": "63a1bf36d2b74b716b7cfaee19cf59525ab987f9746255ffecde3172d4e0b267"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__rk-hma.process.json",
+          "sha256": "4493cc061823878920ee63820a8b00f7ad8a2831779894332328c62cd7b17d09"
+        }
+      },
+      "5000-50-0-0-12__r0__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__aalns.csv",
+          "sha256": "0fdd4b795529fc57748becc478c334071807c0f2ab4f5d494e9f7ef9d85427ea"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__aalns.log",
+          "sha256": "2d04ccfc195d2c90b909fdef75eb19614389621173375640d33b77bca947eb54"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__aalns.json",
+          "sha256": "277bdb9c81cb846162297094f516ca43d618609df77af915094d38ea2ee426e4"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r0__aalns.process.json",
+          "sha256": "6e5222d9194429526730d848bc7e7189ea5103f9f8e0a8d0a6525f10bcb1f3b5"
+        }
+      },
+      "5000-50-0-0-12__r1__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__staged-eda.csv",
+          "sha256": "5e297980aa209349fd68d3eee31af2f7f8c9840c890ce5de0f1687039b7a22c3"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__staged-eda.log",
+          "sha256": "c41c52ca83411405486340f40d23529d693f94ac60ab2efa6f1aec9ac9250f12"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__staged-eda.json",
+          "sha256": "f728ad11a1513bcdd9fdfa6bc105568be323c310c359b0ef54ede16da4cfafee"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__staged-eda.process.json",
+          "sha256": "88adb4c39b73e805c32bd37249fb70d1375787a48bfb1c17e97738ea834b6672"
+        }
+      },
+      "5000-50-0-0-12__r1__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__rk-hma.csv",
+          "sha256": "0638287cd12b47944859f36537fe2703203caa9298ae6f81ec8303e1530077e5"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__rk-hma.log",
+          "sha256": "fed145865109a6166b826c8c7f20e6d0b9c2ddc13e411f605b0c2b6298350e6e"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__rk-hma.json",
+          "sha256": "8fb9cef9a2acc6f45476ccbdd8b8f26da8a0aaf0acdda494740e7669af857479"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__rk-hma.process.json",
+          "sha256": "48fe7f278823e6ee6efd9ae6f1c7d43fa20ae570137457268d7230477015c022"
+        }
+      },
+      "5000-50-0-0-12__r1__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__aalns.csv",
+          "sha256": "62c36923739db11b7a9d78db43affc8289fb4173c19870f4dade27ea80887fd2"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__aalns.log",
+          "sha256": "18058df030f7307d61d1430c1c6e8d71402dac177c9f571dc0e9ccaaa3707cab"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__aalns.json",
+          "sha256": "367d39f6311ee88d9349964ad203ac4b29360399ab22fcdf97aa6408d3b29d13"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r1__aalns.process.json",
+          "sha256": "ccaaceaed23aa63d64ceef373120445b420f2e7e195d26d83336370d071a295d"
+        }
+      },
+      "5000-50-0-0-12__r2__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__staged-eda.csv",
+          "sha256": "6a854304a6038bfe2818d933ab3a3304289b8b26d2a38ce106dbcb9c07bdd86b"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__staged-eda.log",
+          "sha256": "c05632dadfb705ba7283887e6bfb958c45b80a48549b2e217e60666e9f285d03"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__staged-eda.json",
+          "sha256": "b5a626c59cd8b19011f4451588a586d5984a900d41a64a1fc808e6b3e2a65d09"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__staged-eda.process.json",
+          "sha256": "f63b88954aff260db27b2417734b723d74c8cb4ea63d1c5e7773f8179fc75921"
+        }
+      },
+      "5000-50-0-0-12__r2__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__rk-hma.csv",
+          "sha256": "b51229f5b8cf0bdc4217ca9205996a73b03f0f66e2a63a7f04d57d7689111c3f"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__rk-hma.log",
+          "sha256": "5011ddf39d8ec2feabf0864cddf5f498d50bb2329827591194e68da24c0e2f32"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__rk-hma.json",
+          "sha256": "d78761120232a976fdb65f152e7ba3c8beed639dede6af2d87197a87f2ae993f"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__rk-hma.process.json",
+          "sha256": "6b4ce7c2a9ce707836dc42bf38a0922c2a65aeedeb8840f953a690503247370d"
+        }
+      },
+      "5000-50-0-0-12__r2__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__aalns.csv",
+          "sha256": "a22d6eff2954d0db3596f0702c69159dc1e9299d4296b173039b0d964bfed1fd"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__aalns.log",
+          "sha256": "07b4ea28bbb1ea63e612cb13e2bf2813a7e13da156e281655459cc9f4f659f9a"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__aalns.json",
+          "sha256": "a3c82036af1103e2d7f736dc611138cca5d4e295ad7918e56a49ffc5d27d8171"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r2__aalns.process.json",
+          "sha256": "14621bf98e98e1da80c3c6b0ff537f3489ccd619696bd951c04b4d63372b49cd"
+        }
+      },
+      "5000-50-0-0-12__r3__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__staged-eda.csv",
+          "sha256": "c09dd3767dc1a6f90bb01b390bd704b324f7631c61e662f8a633c6af88a483d3"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__staged-eda.log",
+          "sha256": "2e1b4dfd438c962f840d70f1945727726111f06269d492acac5dda74f0c45b12"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__staged-eda.json",
+          "sha256": "56b68316db46178721fa710ac2b4c4529e259884843255b83ae7b347d9bdc09b"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__staged-eda.process.json",
+          "sha256": "42c88927173aef6c01649db83d2bb968087a2f5759ccb33b5d0bb07a99bf29f1"
+        }
+      },
+      "5000-50-0-0-12__r3__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__rk-hma.csv",
+          "sha256": "692fda444b3529588bf1f2cfe09c19994a40b2a963de9fe778aeaad4ae72744a"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__rk-hma.log",
+          "sha256": "736b11a247233d3deb51f6db394e56d1ff557ccf88572d5770a7ddc394b15305"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__rk-hma.json",
+          "sha256": "bf115267596c581868b36696b679d1dd6c619ac659d20c1d22a7788760b71cfa"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__rk-hma.process.json",
+          "sha256": "67f096b77a522401c1144fb7258085dc68b52a32f5c6ee5e0a084609f4543075"
+        }
+      },
+      "5000-50-0-0-12__r3__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__aalns.csv",
+          "sha256": "c0cb6c2bf9384261281bf138de0c2665563fa72b52c89b8df58dd54c7c5610b7"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__aalns.log",
+          "sha256": "8c1eb2263589a0e1c8b28e7bf0262bf32327ea515b3496e29c4c2595796b4516"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__aalns.json",
+          "sha256": "e70236e3bdc570629d483fd1fb996cb365a37df17fe8e08bad1e7973628a1e07"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r3__aalns.process.json",
+          "sha256": "809d160e66221b224829e726be319615b215c7a2be07d52baadecadc281109f4"
+        }
+      },
+      "5000-50-0-0-12__r4__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__staged-eda.csv",
+          "sha256": "3c49254fd08618ce3eb23ec57443e0024882bbfec214c9596c00b6bbb721b515"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__staged-eda.log",
+          "sha256": "263dc2a7bdfb705209103725c79734a672c5f79ddd15b1492a4bf5d20980c306"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__staged-eda.json",
+          "sha256": "5218d273cce74b39cdaec6ffcd7645e6df963f1af9f5e339c5b90fa928c705d4"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__staged-eda.process.json",
+          "sha256": "46554e85da7088476aacf874402f6b29a7009066e157ffe511d02128c95a370c"
+        }
+      },
+      "5000-50-0-0-12__r4__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__rk-hma.csv",
+          "sha256": "29ecb3fca89fe54595a1d26e6be44857256b85675951983e5547541511fdf929"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__rk-hma.log",
+          "sha256": "b3b861048c24161cd944357ecdc050c937b0b7c1dc0730e873a6620390f3f38b"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__rk-hma.json",
+          "sha256": "8ae91d46653d917f897d871cc3a20f7cc3946786c9c3832732067ec0cb7ac122"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__rk-hma.process.json",
+          "sha256": "6126f2c5f9c10ee258af235fff9341db61c00a024ea4eadbc75884ec865bd4c5"
+        }
+      },
+      "5000-50-0-0-12__r4__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__aalns.csv",
+          "sha256": "31081d49aa51939b3d0e2a71cfd34598da2ba3bdce7e25382dbcf1c8ed0fd99b"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__aalns.log",
+          "sha256": "4d4ccbd6c248f9c3e645ff284723cca3f3eda356512e47e809a3b0856fbd7cbe"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__aalns.json",
+          "sha256": "7456ee82cbae2e362f804e83a8ed28a956b3a8c9725b440f17bcafea53b7047e"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\5000-50-0-0-12__r4__aalns.process.json",
+          "sha256": "b2ea889c0302dfaf39a6ba1c6f29b6f22506b69008006696e1ae4026b6f3aea1"
+        }
+      },
+      "10000-100-0-6-12__r0__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__staged-eda.csv",
+          "sha256": "cf443c11e1b893bbbfee6193ae0423bbb611eae87517ca35549aacbad5a45f71"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__staged-eda.log",
+          "sha256": "8d92cc2b141fe16324c3fcd0b6be407d422b9042a897fdd5c5e0d2afaeb4002f"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__staged-eda.json",
+          "sha256": "95ad38e54c9b55ab5cfd728be01d513ac66fad9bfe0bfa6872ea1de655077d45"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__staged-eda.process.json",
+          "sha256": "a0fbbc5bd3ff357859dc1c2a1b551ceae3f10ef8d8702cef0019014d47e63434"
+        }
+      },
+      "10000-100-0-6-12__r0__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__rk-hma.csv",
+          "sha256": "e6ece831187167ce375e7ffab6dad7a7c345c1515d1bd2e34a0de69ffafa177f"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__rk-hma.log",
+          "sha256": "c5ad78c97f07f0f8189fe2e271d82dbc260878f47cdbb03ac5946f44ec412919"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__rk-hma.json",
+          "sha256": "84af32f7367b86f7299fbdba30652df6ac2bec64c6d726f257f48631d80597be"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__rk-hma.process.json",
+          "sha256": "4e276b254373e0acc168a7bd333581058b2c19cca034944396474497dde86115"
+        }
+      },
+      "10000-100-0-6-12__r0__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__aalns.csv",
+          "sha256": "eeb9d64e9f3f2846d252cee6942db1582c852cb043db31468318a153b01ac50f"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__aalns.log",
+          "sha256": "c1ace981c8d885fb5ed05f2d5fd06b96c4ee11b891f4781ca3fc7f8cce4598ef"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__aalns.json",
+          "sha256": "a2923a10c935f1b382b0d53cec601cfaed7381a7ddb25f761d8d60abc9980629"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r0__aalns.process.json",
+          "sha256": "54416ce3213fc116b3a3432dfa47def0feb3c26475b075126af3e19c248a573e"
+        }
+      },
+      "10000-100-0-6-12__r1__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__staged-eda.csv",
+          "sha256": "5c4800b75585774c82bca092568a84a0606bd27612e83ce641fa73b9d511057d"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__staged-eda.log",
+          "sha256": "a969768bea2e762dc6dd733d91045842f42e284f04097ce4165cdf1760f60de7"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__staged-eda.json",
+          "sha256": "4cfa4ee6430447259bc0a1cfe0ccd6e07aad4247555760b3dda2fdf957c2186e"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__staged-eda.process.json",
+          "sha256": "8ffb5c9ffb6810a90929f837fef00283880f0a705b3f7dbe9ee00ad25210473b"
+        }
+      },
+      "10000-100-0-6-12__r1__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__rk-hma.csv",
+          "sha256": "6ad20d22efc12d234dc87490e701860ed9c66131eeb993613a0139e911cf95eb"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__rk-hma.log",
+          "sha256": "53126466e76e01942f03302a82e3c504442c4de77ba67c01b4363b64ea8d8b85"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__rk-hma.json",
+          "sha256": "8d483a2d52d891b4a9a42d25c35cfc0a9c2e379a0700db0ad286ee0723bcdf50"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__rk-hma.process.json",
+          "sha256": "00762a186af359090fcc21ac75a4b365a59c0cbb2aa96ed29ebaa46aed4095f9"
+        }
+      },
+      "10000-100-0-6-12__r1__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__aalns.csv",
+          "sha256": "a490fbe2c709c24308fd8810ec6fbd0b6fa21a98a85fe05c32741e3fff4e3365"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__aalns.log",
+          "sha256": "893c590f3d74afc6994a8f92620a2853919af7b2f6a6c6dd31ec317c735e931a"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__aalns.json",
+          "sha256": "c9178fe5d77df272b19ade24491863880a722d222fe060153ae41402dc834602"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r1__aalns.process.json",
+          "sha256": "22092c82abc1dd8dd2dc168ac57c1b2627615565a87bf8a032503a51b39d3370"
+        }
+      },
+      "10000-100-0-6-12__r2__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__staged-eda.csv",
+          "sha256": "e3b4581fb670e2750a4d904436b6255084dc8c5c08a6de6761c2413191f87978"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__staged-eda.log",
+          "sha256": "64d5782743d93f0f80864001997dbf01b3d4efda32d6166400f6cf3dfe3adc95"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__staged-eda.json",
+          "sha256": "25bceac76ca5da2df67b25a611987896e8c7f83818a82bf70e81fc1e8c546b68"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__staged-eda.process.json",
+          "sha256": "6368a11deb24dd279e1bfe54e178ea751d84262943814d37208cb9b4f9d1cff5"
+        }
+      },
+      "10000-100-0-6-12__r2__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__rk-hma.csv",
+          "sha256": "215a8721b3b1736de56da2be0c372051eba83bc6d1e30acd13f2d1292040c1a4"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__rk-hma.log",
+          "sha256": "a86f3bc17ce8f25d779ca9130e1061130c261aefe9827f511f7a5dfe3d8c4fb0"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__rk-hma.json",
+          "sha256": "6e322a54b0ee14a7dd9b6bb9085f6e48cce88f0a9b72be441ea9e426e1e80843"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__rk-hma.process.json",
+          "sha256": "83838b1854c1cc1d9228a794c337b6a2b9d716ce2673b4cba883d6c79f48459f"
+        }
+      },
+      "10000-100-0-6-12__r2__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__aalns.csv",
+          "sha256": "89a4ef83e68e69409c0481108df0a952e7bfc56f6361e1a25725b8ca788f0921"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__aalns.log",
+          "sha256": "0b2ba378653f5222ea5b81ee083da74558e7f8a512bf5d8ac59882f3e61a9a61"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__aalns.json",
+          "sha256": "194afd0c4b662c47db03c1fa124b0e86ced8ec63411aca5f77d36b670eee8c3a"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r2__aalns.process.json",
+          "sha256": "9ecd365493ceb524b37c69f45f5b1dd2a74670da639d8876614f026cb9e299a7"
+        }
+      },
+      "10000-100-0-6-12__r3__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__staged-eda.csv",
+          "sha256": "20dc655140d8fc9cd0ccf2d41daf2301646b6b66476c6525ada014fe11be0d24"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__staged-eda.log",
+          "sha256": "baaa520703cb94186b5d4363e983636661209c91a1553b6361889d86a2f31727"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__staged-eda.json",
+          "sha256": "56db48eceaa977b665b32a638446381118f2321a28746cacbc60c1629190b8b8"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__staged-eda.process.json",
+          "sha256": "44aaad1cdb9fa29a44ead9838b931c8b403e5e7b358c0b94bcd39e9e7fdbd921"
+        }
+      },
+      "10000-100-0-6-12__r3__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__rk-hma.csv",
+          "sha256": "ba8f145561a39e1067a4d59dcb084a580a00193d47c511b9c9e7987d87d048e5"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__rk-hma.log",
+          "sha256": "6860581d08dea064fb693baef8fe1d9853dd5a7770443567db18b0b6475e42c9"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__rk-hma.json",
+          "sha256": "7ca9f7200849f3436d714305e292bdbc4096d0e3d74e38242386e2edd493a54d"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__rk-hma.process.json",
+          "sha256": "2e7c54ae82ad03b5e6c7656af516072d32c33c7ffe704fbbdc90e85eca37996e"
+        }
+      },
+      "10000-100-0-6-12__r3__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__aalns.csv",
+          "sha256": "387557b74fd7efa06eae23fa651793a822fe8664e4b1367be59b16bb37b24ce3"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__aalns.log",
+          "sha256": "ba048fa1b7484f8fd8a1f79baae58f8b042bb52ba7b548ad8885de74de4505e9"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__aalns.json",
+          "sha256": "bf6a121592c4d33a120e470902182c3c6edaa846e718e24c470143071a0fdaa6"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r3__aalns.process.json",
+          "sha256": "1604bd40bbfdd79b8f1a3299cc1a2b06e7626936ed44274bf6417521f9401ff1"
+        }
+      },
+      "10000-100-0-6-12__r4__staged-eda": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__staged-eda.csv",
+          "sha256": "e7d83db672858a04e8536d534db4a9ed37bea3c7861e117b79e653686f9e318e"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__staged-eda.log",
+          "sha256": "78672a858bd345e923dd56f9eddb1b55c83fd800dfd51ae01268bc596170f475"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__staged-eda.json",
+          "sha256": "28bf7a57948a2f536d0181cef95c60acf76ccdd463f3b6efa9a36dab6bc301b1"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__staged-eda.process.json",
+          "sha256": "9d501182d8b0d3699e4b926557ed4709de83025bcb771e7b03a825bfe8bc226a"
+        }
+      },
+      "10000-100-0-6-12__r4__rk-hma": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__rk-hma.csv",
+          "sha256": "a515d5146aa56bfbf8b59f1820edf8e3b035272a58da9c8c48d3c4f088ba5cfb"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__rk-hma.log",
+          "sha256": "24fb7f8ad6a1481dfe232c71a3488c530f5ee405972a4e6fe921cca958331fc3"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__rk-hma.json",
+          "sha256": "6f0a743cc1504cc26199b5befd6f24203ba6ce511e3b1b3794726db83f2a75b4"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__rk-hma.process.json",
+          "sha256": "d8f0f8f223e93b1e485618e3fd8c3a9622aae8c9504fb028ee9949710e3c9834"
+        }
+      },
+      "10000-100-0-6-12__r4__aalns": {
+        "schedule": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__aalns.csv",
+          "sha256": "2c35934a079b851526e08398a38a9e6930c0c2fb5d2d406afa1620d554fa55b4"
+        },
+        "log": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__aalns.log",
+          "sha256": "1374ff147161e47da4cb9fd00dc89e4c58a3baa459c63807bd22f79ca8b329d2"
+        },
+        "receipt": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__aalns.json",
+          "sha256": "cb10c50cdf2b6529f0f1891b33e6578d25310eeac21c45626dd8b7b610263fba"
+        },
+        "process": {
+          "path": "F:\\OneDrive\\project\\static_determine\\adaptive-hybrid-method\\outputs\\p2-external-comparison-20261201\\cases\\10000-100-0-6-12__r4__aalns.process.json",
+          "sha256": "51cd4ad832a73a7bb81e3498b14c7587119867ef83822f920d15227935404901"
+        }
+      }
+    }
+  }
+}

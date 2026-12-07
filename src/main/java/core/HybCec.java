@@ -1090,6 +1090,16 @@ public class HybCec implements StateUpdater {
    * Random previously used to build this instance's initial population.
    */
   public HybResult runWithParentSelection(ParentSelectionRule rule, long seed) throws HybCecExecutionException {
+    return runWithParentSelection(rule, seed, false);
+  }
+
+  /** Runs the retained pool's EDA arm with the pool's initialization, random streams, and evaluation budget. */
+  public HybResult runWithEdaFromUniformPool(long seed) throws HybCecExecutionException {
+    return runWithParentSelection(ParentSelectionRule.UNIFORM_POOL, seed, true);
+  }
+
+  private HybResult runWithParentSelection(ParentSelectionRule rule, long seed, boolean fixedEda)
+    throws HybCecExecutionException {
     Objects.requireNonNull(rule, "Parent selection rule");
     if (parent1 != AlgorithmConstants.ALGORITHM_INDEX_EDA || parent2 != AlgorithmConstants.ALGORITHM_INDEX_GA
       || oL[0] != AlgorithmConstants.UPDATE_RATIO_CODE_FULL || oL[1] != AlgorithmConstants.UPDATE_RATIO_CODE_FULL
@@ -1147,7 +1157,11 @@ public class HybCec implements StateUpdater {
       Random[] parentRandoms = new Random[parents.length];
       Arrays.setAll(parentRandoms, arm -> new Random(seeds.nextLong()));
       double[] probabilities = new double[parents.length];
-      Arrays.fill(probabilities, 1.0 / parents.length);
+      if (fixedEda) {
+        probabilities[0] = 1.0;
+      } else {
+        Arrays.fill(probabilities, 1.0 / parents.length);
+      }
       CreditManager poolCredit = rule == ParentSelectionRule.ADAPTIVE_CREDIT_DE_RAND_1
         ? new CreditManager(AlgorithmConstants.CREDIT_ASSIGNMENT_WINDOW, AlgorithmConstants.EPSILON, parents.length)
         : null;
